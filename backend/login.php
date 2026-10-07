@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    /* PRIMERO BUSCAMOS EN LA TABLA USUARIOS*/
+    // Si no se autenticó como administrador, comprobamos una cuenta común.
     $sql = "SELECT * FROM usuarios WHERE email = :email AND activo = 1";
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['email' => $email]);
@@ -20,6 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($usuario && password_verify($password, $usuario['password_hash'])) {
 
+        session_regenerate_id(true);
+        $_SESSION = [];
         $_SESSION['tipo'] = 'usuario';
         $_SESSION['id_usuario'] = $usuario['id_usuario'];
         $_SESSION['nombre'] = $usuario['nombre'];
@@ -30,26 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    /* SI NO ES USUARIO, BUSCAMOS EN ADMINISTRADORES*/
-    $sql = "SELECT * FROM administradores WHERE email = :email AND activo = 1";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute(['email' => $email]);
-
-    $admin = $stmt->fetch();
-
-    if ($admin && password_verify($password, $admin['password_hash'])) {
-
-        $_SESSION['tipo'] = 'administrador';
-        $_SESSION['id_administrador'] = $admin['id_administrador'];
-        $_SESSION['nombre'] = $admin['nombre'];
-        $_SESSION['email'] = $admin['email'];
-
-        // IMPORTANTE:
-        // El administrador NO va directamente al panel.
-        // También vuelve a la página principal.
-        header("Location: ../frontend/html/inicio.html");
-        exit;
-    }
     /* SI NO COINCIDE CON NINGUNA TABLA*/
     header("Location: ../frontend/html/formulario.html?error=Email o contraseña incorrectos.");
     exit;

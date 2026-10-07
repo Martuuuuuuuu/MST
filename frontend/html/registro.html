@@ -75,6 +75,17 @@
     <script>
         const params = new URLSearchParams(window.location.search);
         const error = params.get('error');
+
+        ['nombre', 'apellido', 'email', 'dni', 'telefono'].forEach((field) => {
+            const value = params.get(field);
+            if (value) {
+                const input = document.getElementById(field);
+                if (input) {
+                    input.value = value;
+                }
+            }
+        });
+
         if (error) {
             const box = document.getElementById('sesion-error');
             box.textContent = error;

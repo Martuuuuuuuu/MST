@@ -1,6 +1,6 @@
 <?php
 session_start();
 session_destroy();
-header("Location: ../frontend/html/formulario.html");
+header("Location: ../frontend/html/inicio.html");
 exit;
 ?>

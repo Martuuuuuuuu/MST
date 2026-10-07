@@ -1,20 +1,20 @@
 Escuela de Educación Técnica N°1 de Vicente López Eduardo Ader
---------------------------------------------------------------------
-                        Proyecto MST
---------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------------
+                                                                  Proyecto MST
+-------------------------------------------------------------------------------------------------------------------------------------
 
-## Integrantes:
+# Integrantes:
  - Araujo Martina
  - Goya Thiago
  - Salaberry Sofia
 
-## Ideas:
+# Ideas:
  - Videojuego 
  - Sitio web de ventas (articulos aleatorios)
  - Pagina de ventas del kiosco
  - Página web para la Cooperativa (definitiva)
 
-## Articulado con las siguientes materias:
+# Articulado con las siguientes materias:
 
  - Programación
  - Matemáticas
@@ -23,7 +23,7 @@ Escuela de Educación Técnica N°1 de Vicente López Eduardo Ader
  - Modelos y Sistemas
  - ingles
 
-## Lenguajes que se utilizará:
+# Lenguajes que se utilizará:
 
  - HTML: Base de nuestro proyecto (Página Web).
  - CSS: Diseño de la página web.
@@ -32,13 +32,13 @@ Escuela de Educación Técnica N°1 de Vicente López Eduardo Ader
 
 --------------------------------------------------------------------
 
-## Sobre Nosotros:
+# Sobre Nosotros:
 
 Somos un grupo de desarrollo llamado MST, integrado por 3 estudiantes, enfocados en crear soluciones digitales utiles para la comunidad educativa.
 
 --------------------------------------------------------------------
 
-## ¿De qué trata?
+# ¿De qué trata?
 
 Hacer, crear y confeccionar un sitio web independiente accesible para todos, que asista a la página principal de la Escuela llamada "Cooperativa", en donde se podrá acceder al catálogo de los productos disponibles que este puede ofrecer, entre otros. 
 
@@ -50,7 +50,7 @@ Lograr realizar una página web para ayudar a mejorar la coordinación y organiz
 
 --------------------------------------------------------------------
 
-## ¿Qué tendrá?
+# ¿Qué tendrá?
 
 ## Para los Usuarios:
 
@@ -69,18 +69,18 @@ Lograr realizar una página web para ayudar a mejorar la coordinación y organiz
  - Un apartado de gastos con sus categorías.
 
 
-## Ideas adicionales:
+# Ideas adicionales:
 
  - Agregar a la página web en el apartado de "productos" una sección en donde los alumnos puedan subir artículos que no utilicen y quieran vender. 
 
 --------------------------------------------------------------------
 
-## Estructura:
+# Estructura:
 
  Al entrar al sitio web se encontrarán en el inicio, el cual cuenta con una breve descripción de la Cooperativa, seguido de los integrantes que la componen. 
  En la parte superior se encontrará la barra de navegación la cual contará con 4 apartados, "Inicio", "Página principal", "Productos" y "Reservas", los cuales llevarán a sus respectivos apartados con su respectivo contenido.
  
-## Apartados:
+# Apartados:
 
  - Inicio:
    Este contará con una breve descripción sobre la Cooperativa.
@@ -98,7 +98,7 @@ Lograr realizar una página web para ayudar a mejorar la coordinación y organiz
 
    --------------------------------------------------------------------
 
-## Funcionamiento del login
+# Funcionamiento del login
 
 Este sistema permite a los estudiantes y familias de la cooperadora escolar:
 1. **Registrarse** con su información personal para contar con un mejor control de quienes nos reservan productos
@@ -108,7 +108,7 @@ Este sistema permite a los estudiantes y familias de la cooperadora escolar:
 
 --------------------------------------------------------------------
 
-## Flujo de Compra
+# Flujo de Compra
 
 <pre>
 Usuario intenta comprar
@@ -132,7 +132,7 @@ Usuario intenta comprar
         Confirmación y se espera a que venga la persona a buscar su reserva
 </pre>
 
-## Apartados del Login
+# Apartados del Login
 
 **Pestaña: iniciar sesion**
     - Correo Electronico
@@ -146,7 +146,7 @@ Usuario intenta comprar
     - Teléfono 
     - Validación de contraseñas coincidentes
 
-## Tienda Online
+# Tienda Online
 
 **Grid de Productos**
     - Nombre
@@ -163,18 +163,19 @@ Usuario intenta comprar
 
 --------------------------------------------------------------------
 
-## Estructura de las carpetas
+# Estructura de las carpetas
 
 <pre>
 MST/
 ├── backend/
-│   ├── carga_producto.php
-│   ├── conexion.php
-│   ├── listado.html
+│   ├── conexio.php
+│   ├── cooperadora.sql
 │   ├── login.php
 │   ├── logout.php
+│   ├── perfil.php
 │   ├── procesar.php
-│   ├── producto.php
+│   ├── productos.php
+│   ├── sesion.php
 │   └── setup.php
 ├──docs/
 │   ├──Informe/
@@ -193,6 +194,7 @@ MST/
 │   │   ├── tech_card
 │   │   ├── diagrama_flujo
 │   │   └── diagrama_gantt
+│   └──CHANGELOG.md
 ├── frontend/
       ├── html/
       │   ├── administrador.html
@@ -254,7 +256,7 @@ MST/
            └── script.js
 </pre>
 
-## Estructura de la base de datos
+# Estructura de la base de datos
 
 **Tabla: usuarios**
 - `id_usuario` - ID único del usuario

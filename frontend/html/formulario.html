@@ -48,9 +48,17 @@
         </div>
     </main>
     <script>
-        // Si el backend redirige con un mensaje de error, lo mostramos acá.
         const params = new URLSearchParams(window.location.search);
         const error = params.get('error');
+        const email = params.get('email');
+
+        if (email) {
+            const emailInput = document.getElementById('email');
+            if (emailInput) {
+                emailInput.value = email;
+            }
+        }
+
         if (error) {
             const box = document.getElementById('sesion-error');
             box.textContent = error;

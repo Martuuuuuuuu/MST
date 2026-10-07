@@ -341,8 +341,6 @@ body {
 	width: 310px;
 }
 
-/*SECCION NOSOTROS*/
-
 /*SECCION EQUIPO*/
 .team-section {
 	background:
@@ -491,14 +489,14 @@ body {
 }
 
 /**/
-@media (max-width: 650px) { 
+@media (max-width: 1024px) {
 	.site-header { 
 		align-items: center; 
 		flex-wrap: wrap; 
-		gap: 0; 
+		gap: 0;
 	}
 	.brand {
-		gap: 0;
+		gap: 10px;
 		margin-left: 0;
 		min-width: 0;
 	}
@@ -523,6 +521,7 @@ body {
 		border-radius: 14px;
 		display: none;
 		flex-basis: 100%;
+		flex-direction: column;
 		gap: 0;
 		margin-top: 18px;
 		padding: 6px;
@@ -531,9 +530,11 @@ body {
 	}
 	.site-header.menu-open .main-nav {
 		display: flex;
-		flex-direction: column;
 	}
-	.main-nav a {
+	.main-nav a,
+	.main-nav a:nth-last-child(2),
+	.main-nav a:last-child {
+		border: 0;
 		border-bottom: 1px solid rgba(245, 238, 221, .12);
 		border-radius: 8px;
 		padding: 13px 12px;
@@ -542,9 +543,9 @@ body {
 	.main-nav a:last-child {
 		border-bottom: 0;
 	}
-	.site-header {
-		position: absolute;
-	}
+}
+
+@media (max-width: 650px) {
 	.landing-shell {
 		align-items: center;
 		display: flex;

@@ -1,66 +1,85 @@
 <?php
 // Procesa el alta de una cuenta nueva (formulario registro.html).
-session_start();
 require_once 'conexion.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nombre    = trim($_POST['nombre'] ?? '');
-    $apellido  = trim($_POST['apellido'] ?? '');
-    $email     = trim($_POST['email'] ?? '');
-    $dni       = trim($_POST['dni'] ?? '');
-    $telefono  = trim($_POST['telefono'] ?? '');
-    $password  = $_POST['password'] ?? '';
-    $password2 = $_POST['password2'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../frontend/html/registro.html');
+    exit;
+}
 
-    $errores = [];
+$nombre    = trim($_POST['nombre'] ?? '');
+$apellido  = trim($_POST['apellido'] ?? '');
+$email     = trim($_POST['email'] ?? '');
+$dni       = trim($_POST['dni'] ?? '');
+$telefono  = trim($_POST['telefono'] ?? '');
+$password  = $_POST['password'] ?? '';
+$password2 = $_POST['password2'] ?? '';
 
-    if ($nombre === '' || $apellido === '' || $email === '' || $dni === '' || $telefono === '') {
-        $errores[] = 'Completá todos los campos.';
-    }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errores[] = 'El email ingresado no es válido.';
-    }
-    if (strlen($password) < 6) {
-        $errores[] = 'La contraseña debe tener al menos 6 caracteres.';
-    }
-    if ($password !== $password2) {
-        $errores[] = 'Las contraseñas no coinciden.';
-    }
+$datos = [
+    'nombre' => $nombre,
+    'apellido' => $apellido,
+    'email' => $email,
+    'dni' => $dni,
+    'telefono' => $telefono,
+];
 
-    if (empty($errores)) {
+$errores = [];
+
+if ($nombre === '' || $apellido === '' || $email === '' || $dni === '' || $telefono === '') {
+    $errores[] = 'Completá todos los campos.';
+}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errores[] = 'El email ingresado no es válido.';
+}
+if (strlen($password) < 6) {
+    $errores[] = 'La contraseña debe tener al menos 6 caracteres.';
+}
+if ($password !== $password2) {
+    $errores[] = 'Las contraseñas no coinciden.';
+}
+
+if (!empty($errores)) {
+    $datos['error'] = implode(' ', $errores);
+    header('Location: ../frontend/html/registro.html?' . http_build_query($datos));
+    exit;
+}
+
 try {
-    $sql = "INSERT INTO usuarios 
-    (nombre, apellido, dni, telefono, email, password_hash)
-    VALUES (:nombre, :apellido, :dni, :telefono, :email, :pass)";
+    $stmt = $pdo->prepare(
+        'SELECT id_usuario FROM usuarios WHERE email = :email OR dni = :dni LIMIT 1'
+    );
+    $stmt->execute([
+        ':email' => $email,
+        ':dni' => $dni,
+    ]);
 
-    $stmt = $pdo->prepare($sql);
+    if ($stmt->fetch()) {
+        $datos['error'] = 'Ya existe un usuario con ese email o DNI.';
+        header('Location: ../frontend/html/registro.html?' . http_build_query($datos));
+        exit;
+    }
 
+    $stmt = $pdo->prepare(
+        'INSERT INTO usuarios (nombre, apellido, dni, telefono, email, password_hash)
+         VALUES (:nombre, :apellido, :dni, :telefono, :email, :password_hash)'
+    );
     $stmt->execute([
         ':nombre' => $nombre,
         ':apellido' => $apellido,
         ':dni' => $dni,
         ':telefono' => $telefono,
         ':email' => $email,
-        ':pass' => password_hash($password, PASSWORD_DEFAULT)
+        ':password_hash' => password_hash($password, PASSWORD_DEFAULT),
     ]);
 
-    session_regenerate_id(true);
-
-    $_SESSION['tipo'] = 'usuario';
-    $_SESSION['id_usuario'] = $pdo->lastInsertId();
-    $_SESSION['nombre'] = $nombre;
-    $_SESSION['apellido'] = $apellido;
-    $_SESSION['email'] = $email;
-
-    header("Location: ../frontend/html/inicio.html?bienvenida=1");
+    header('Location: ../frontend/html/formulario.html?registro=ok&email=' . urlencode($email));
     exit;
-
 } catch (PDOException $e) {
-    die("ERROR DE MYSQL: " . $e->getMessage());
-}
+    $datos['error'] = 'No se pudo registrar la cuenta. Revisá los datos e intentá nuevamente.';
+    if ((int) $e->errorInfo[1] === 1062) {
+        $datos['error'] = 'El email o DNI ya están registrados.';
     }
 
-    $msg = implode(' ', $errores);
-    header("Location: ../frontend/html/registro.html?error=" . urlencode($msg));
+    header('Location: ../frontend/html/registro.html?' . http_build_query($datos));
     exit;
 }

@@ -16,18 +16,9 @@ if (empty($_SESSION['tipo']) || empty($_SESSION['nombre'])) {
     responder(['autenticado' => false]);
 }
 
-// La sesión de administrador no tiene los mismos datos editables que un usuario común.
-if ($_SESSION['tipo'] === 'administrador') {
-    responder([
-        'autenticado' => true,
-        'tipo' => 'administrador',
-        'nombre' => $_SESSION['nombre'],
-        'email' => $_SESSION['email'] ?? ''
-    ]);
-}
+require_once 'conexion.php';
 
 // Entregamos únicamente los datos públicos y editables del usuario autenticado.
-require_once 'conexion.php';
 $stmt = $pdo->prepare(
     'SELECT id_usuario, nombre, apellido, dni, telefono, email
      FROM usuarios
