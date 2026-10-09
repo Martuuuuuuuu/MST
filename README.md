@@ -2,7 +2,6 @@ Escuela de Educación Técnica N°1 de Vicente López Eduardo Ader
 -------------------------------------------------------------------------------------------------------------------------------------
                                                                   Proyecto MST
 -------------------------------------------------------------------------------------------------------------------------------------
-![Estado](https://img.shields.io/badge/Estado-en%20desarrollo-orange) 
 
 # Integrantes:
  - Araujo Martina
