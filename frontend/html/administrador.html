@@ -3,75 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrador - Cooperadora EEST1</title>
+    <meta name="theme-color" content="#f5f7fb">
+
+    <title>Panel administrador | Cooperadora EEST1</title>
+
     <link rel="stylesheet" href="../styles/administrador.css">
     <script src="../javascript/administrador.js" defer></script>
 </head>
+
 <body>
-    <!-- Menú lateral -->
     <aside class="menu-lateral">
         <div class="nombre-cooperadora">
             <h1>Cooperadora</h1>
             <span>EEST1</span>
         </div>
-        <!-- Opciones del menú -->
-        <nav class="navegacion">
-            <button class="opcion-menu seleccionada" data-seccion="inicio">
-                <img src="../img/iconos/inicio.jpeg" class="menu-icon" alt="Inicio">
+
+        <nav class="navegacion" aria-label="Navegación del administrador">
+            <button
+                class="opcion-menu seleccionada"
+                type="button"
+                data-seccion="inicio"
+                aria-current="page"
+            >
+                <img src="../img/iconos/inicio.jpeg" class="menu-icon" alt="" aria-hidden="true">
                 Inicio
             </button>
-            <button class="opcion-menu" data-seccion="productos">
-                <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="Productos">
+
+            <button class="opcion-menu" type="button" data-seccion="productos">
+                <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="" aria-hidden="true">
                 Productos
             </button>
-            <button class="opcion-menu" data-seccion="analiticas">
-                <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="Analíticas">
+
+            <button class="opcion-menu" type="button" data-seccion="analiticas">
+                <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">
                 Analíticas
             </button>
-            <button class="opcion-menu" data-seccion="reservas">
-                <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="Reservas">
+
+            <button class="opcion-menu" type="button" data-seccion="reservas">
+                <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">
                 Reservas
             </button>
         </nav>
-        <!-- Administrador -->
+
         <div class="administrador">
             <div class="usuario-logueado">
-                <div class="foto-administrador">
-                </div>
+                <div class="foto-administrador" aria-hidden="true"></div>
+
                 <div class="informacion-administrador">
                     <strong>Administrador</strong>
                     <span>Sesión iniciada</span>
                 </div>
             </div>
-            <img src="../img/iconos/cerrar_sesion.jpeg" class="icono-salida" alt="Cerrar sesión">
+
+            <a
+                class="icono-salida"
+                href="../../backend/logout.php"
+                aria-label="Cerrar sesión"
+                title="Cerrar sesión"
+            >
+                <img src="../img/iconos/cerrar_sesion.jpeg" alt="">
+            </a>
         </div>
     </aside>
-    <!-- Contenido principal -->
+
     <main class="contenido-principal">
-        <!-- Encabezado -->
         <header class="encabezado">
-            <div>
-                <h2>Panel del Administrador</h2>
+            <div class="breadcrumb">
+                Cooperadora <span>/</span> Panel
             </div>
         </header>
-        <!-- Inicio -->
-        <section id="inicio" class="seccion visible">
-            <h3>Sección Inicio</h3>
-            <p>Estás viendo el inicio del panel.</p>
+
+        <section id="inicio" class="seccion visible" aria-labelledby="titulo-inicio">
+            <div class="bienvenida">
+                <div>
+                    <p class="sobrelinea">RESUMEN GENERAL</p>
+                    <h1 id="titulo-inicio">¡Hola! Este es tu panel</h1>
+                    <p class="bajada">Un vistazo a la actividad de la cooperadora.</p>
+                </div>
+
+                <span class="demo-etiqueta">
+                    <span></span>
+                    Datos de ejemplo
+                </span>
+            </div>
+
+            <div class="indicadores">
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Reservas pendientes</span>
+                        <span class="icono-tarjeta violeta">▣</span>
+                    </div>
+                    <strong>04</strong>
+                    <small>Por preparar o entregar</small>
+                </article>
+
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Ventas del mes</span>
+                        <span class="icono-tarjeta azul">$</span>
+                    </div>
+                    <strong>$ 245.000</strong>
+                    <small>Ingresos registrados</small>
+                </article>
+
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Gastos del mes</span>
+                        <span class="icono-tarjeta naranja">↘</span>
+                    </div>
+                    <strong>$ 78.500</strong>
+                    <small>Gastos registrados</small>
+                </article>
+
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Productos activos</span>
+                        <span class="icono-tarjeta verde">▦</span>
+                    </div>
+                    <strong>12</strong>
+                    <small>En el catálogo</small>
+                </article>
+            </div>
+
+            <div class="paneles">
+                <article class="tarjeta panel-grafico">
+                    <div class="titulo-tarjeta">
+                        <div>
+                            <h2>Ingresos y gastos</h2>
+                            <p>Movimiento de los últimos 6 meses</p>
+                        </div>
+
+                        <span class="selector-periodo">
+                            Este semestre <span aria-hidden="true">⌄</span>
+                        </span>
+                    </div>
+
+                    <div
+                        class="grafico-barras"
+                        role="img"
+                        aria-label="Gráfico ilustrativo de ingresos y gastos mensuales"
+                    >
+                        <div class="eje">
+                            <span>$300k</span>
+                            <span>$200k</span>
+                            <span>$100k</span>
+                            <span>$0</span>
+                        </div>
+
+                        <div class="area-grafico">
+                            <div class="linea-guia guia-1"></div>
+                            <div class="linea-guia guia-2"></div>
+                            <div class="linea-guia guia-3"></div>
+
+                            <div class="grupos-barras">
+                                <div class="grupo">
+                                    <i style="--alto: 42%"></i>
+                                    <i class="gasto" style="--alto: 22%"></i>
+                                    <small>Abr</small>
+                                </div>
+
+                                <div class="grupo">
+                                    <i style="--alto: 55%"></i>
+                                    <i class="gasto" style="--alto: 30%"></i>
+                                    <small>May</small>
+                                </div>
+
+                                <div class="grupo">
+                                    <i style="--alto: 48%"></i>
+                                    <i class="gasto" style="--alto: 26%"></i>
+                                    <small>Jun</small>
+                                </div>
+
+                                <div class="grupo">
+                                    <i style="--alto: 72%"></i>
+                                    <i class="gasto" style="--alto: 37%"></i>
+                                    <small>Jul</small>
+                                </div>
+
+                                <div class="grupo">
+                                    <i style="--alto: 63%"></i>
+                                    <i class="gasto" style="--alto: 31%"></i>
+                                    <small>Ago</small>
+                                </div>
+
+                                <div class="grupo">
+                                    <i style="--alto: 88%"></i>
+                                    <i class="gasto" style="--alto: 45%"></i>
+                                    <small>Sep</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="leyenda">
+                        <span><i class="punto ingresos"></i>Ingresos</span>
+                        <span><i class="punto gastos"></i>Gastos</span>
+                    </div>
+                </article>
+
+                <article class="tarjeta panel-reservas">
+                    <div class="titulo-tarjeta">
+                        <div>
+                            <h2>Reservas recientes</h2>
+                            <p>Seguimiento de los últimos pedidos</p>
+                        </div>
+
+                        <button class="ver-todas" type="button" data-ir="reservas">
+                            Ver todas <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+
+                    <div class="lista-reservas">
+                        <div class="reserva fila-cabecera">
+                            <span>ALUMNO/A</span>
+                            <span>PRODUCTO</span>
+                            <span>ESTADO</span>
+                        </div>
+
+                        <div class="reserva">
+                            <span class="persona">
+                                <i>LM</i>
+                                <span>
+                                    <strong>Lucía M.</strong>
+                                    <small>Hoy, 10:24</small>
+                                </span>
+                            </span>
+                            <span>Cuaderno</span>
+                            <span class="estado pendiente">Pendiente</span>
+                        </div>
+
+                        <div class="reserva">
+                            <span class="persona">
+                                <i class="avatar-azul">TG</i>
+                                <span>
+                                    <strong>Tomás G.</strong>
+                                    <small>Ayer, 15:40</small>
+                                </span>
+                            </span>
+                            <span>Remera EEST1</span>
+                            <span class="estado preparado">Preparada</span>
+                        </div>
+
+                        <div class="reserva">
+                            <span class="persona">
+                                <i class="avatar-verde">SA</i>
+                                <span>
+                                    <strong>Sofía A.</strong>
+                                    <small>Ayer, 12:05</small>
+                                </span>
+                            </span>
+                            <span>Buzo EEST1</span>
+                            <span class="estado entregado">Entregada</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p class="nota-demo">
+                Esta pantalla es una propuesta visual. Los valores y reservas son ficticios;
+                se reemplazarán por datos de la base cuando se conecte el panel.
+            </p>
         </section>
-        <section id="productos" class="seccion">
-            <h3>Sección Productos</h3>
-            <p>Estás viendo los productos de la cooperadora.</p>
+
+        <section id="productos" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">CATÁLOGO</p>
+                <h1>Productos</h1>
+                <p class="bajada">Administrá los artículos de la cooperadora.</p>
+            </div>
+
+            <article class="tarjeta aviso-seccion">
+                <span>▦</span>
+                <div>
+                    <h2>Gestión de productos</h2>
+                    <p>En esta sección se podrá consultar y administrar el catálogo.</p>
+                </div>
+            </article>
         </section>
-        <section id="analiticas" class="seccion">
-            <h3>Sección Analíticas</h3>
-            <p>Estás viendo las analíticas de la cooperadora.</p>
+
+        <section id="analiticas" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">DATOS Y MOVIMIENTOS</p>
+                <h1>Analíticas</h1>
+                <p class="bajada">Revisá los ingresos y gastos de la cooperadora.</p>
+            </div>
+
+            <article class="tarjeta aviso-seccion">
+                <span>▤</span>
+                <div>
+                    <h2>Resumen de actividad</h2>
+                    <p>Acá se podrán consultar los reportes y balances por período.</p>
+                </div>
+            </article>
         </section>
-        <section id="reservas" class="seccion">
-            <h3>Sección Reservas</h3>
-            <p>Estás viendo las reservas de la cooperadora.</p>
+
+        <section id="reservas" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">PEDIDOS</p>
+                <h1>Reservas</h1>
+                <p class="bajada">Organizá los pedidos y su estado de entrega.</p>
+            </div>
+
+            <article class="tarjeta aviso-seccion">
+                <span>▣</span>
+                <div>
+                    <h2>Gestión de reservas</h2>
+                    <p>Acá se podrán consultar y actualizar las reservas realizadas.</p>
+                </div>
+            </article>
         </section>
     </main>
-    <script src="../javascript/administrador.js"></script>
 </body>
 </html>

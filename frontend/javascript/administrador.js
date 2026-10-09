@@ -1,31 +1,28 @@
-const opcionesMenu = document.querySelectorAll(".opcion-menu");
+const opcionesMenu = document.querySelectorAll(".opcion-menu[data-seccion]");
 const secciones = document.querySelectorAll(".seccion");
-const menuLateral = document.querySelector("#menu-lateral");
-const botonMenu = document.querySelector("#boton-menu-movil");
-const fondoMenu = document.querySelector("#fondo-menu");
+
+function mostrarSeccion(nombreSeccion) {
+	const seccionSeleccionada = document.getElementById(nombreSeccion);
+	if (!seccionSeleccionada) return;
+
+	opcionesMenu.forEach((opcion) => {
+		const seleccionada = opcion.dataset.seccion === nombreSeccion;
+		opcion.classList.toggle("seleccionada", seleccionada);
+		if (seleccionada) opcion.setAttribute("aria-current", "page");
+		else opcion.removeAttribute("aria-current");
+	});
+
+	secciones.forEach((seccion) => {
+		const visible = seccion === seccionSeleccionada;
+		seccion.classList.toggle("visible", visible);
+		seccion.hidden = !visible;
+	});
+}
 
 opcionesMenu.forEach((opcion) => {
-	opcion.addEventListener("click", () => {
-		const nombreSeccion = opcion.dataset.seccion;
-		const seccionSeleccionada = document.getElementById(nombreSeccion);
+	opcion.addEventListener("click", () => mostrarSeccion(opcion.dataset.seccion));
+});
 
-		if (!seccionSeleccionada) {
-			return;
-		}
-
-		opcionesMenu.forEach((elemento) => {
-			elemento.classList.remove("seleccionada");
-			elemento.removeAttribute("aria-current");
-		});
-		opcion.classList.add("seleccionada");
-		opcion.setAttribute("aria-current", "page");
-
-		secciones.forEach((seccion) => {
-			const visible = seccion === seccionSeleccionada;
-			seccion.classList.toggle("visible", visible);
-			seccion.hidden = !visible;
-		});
-
-		cerrarMenu();
-	});
+document.querySelectorAll("[data-ir]").forEach((enlace) => {
+	enlace.addEventListener("click", () => mostrarSeccion(enlace.dataset.ir));
 });
