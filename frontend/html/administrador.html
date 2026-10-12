@@ -4,75 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
-
     <title>Panel administrador | Cooperadora EEST1</title>
-
     <link rel="stylesheet" href="../styles/administrador.css">
     <script src="../javascript/administrador.js" defer></script>
 </head>
-
 <body>
+    <!-- Menú lateral -->
     <aside class="menu-lateral">
-        <div class="nombre-cooperadora">
-            <h1>Cooperadora</h1>
-            <span>EEST1</span>
-        </div>
-
+        <a class="nombre-cooperadora" href="administrador.html" aria-label="Cooperadora EEST1, inicio">
+            <span>
+                <strong>Cooperadora</strong>
+                <small>EEST N.º 1</small>
+            </span>
+        </a>
+        <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
         <nav class="navegacion" aria-label="Navegación del administrador">
-            <button
-                class="opcion-menu seleccionada"
-                type="button"
-                data-seccion="inicio"
-                aria-current="page"
-            >
-                <img src="../img/iconos/inicio.jpeg" class="menu-icon" alt="" aria-hidden="true">
-                Inicio
+            <button class="opcion-menu seleccionada" type="button" data-seccion="inicio" aria-current="page">
+                <img src="../img/iconos/inicio.jpeg" class="menu-icon" alt="" aria-hidden="true">Inicio
             </button>
-
             <button class="opcion-menu" type="button" data-seccion="productos">
-                <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="" aria-hidden="true">
-                Productos
+                <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="" aria-hidden="true">Productos
             </button>
-
             <button class="opcion-menu" type="button" data-seccion="analiticas">
-                <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">
-                Analíticas
+                <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">Analíticas
             </button>
-
             <button class="opcion-menu" type="button" data-seccion="reservas">
-                <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">
-                Reservas
+                <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">Reservas
             </button>
         </nav>
-
         <div class="administrador">
-            <div class="usuario-logueado">
-                <div class="foto-administrador" aria-hidden="true"></div>
-
-                <div class="informacion-administrador">
-                    <strong>Administrador</strong>
-                    <span>Sesión iniciada</span>
-                </div>
+            <div class="avatar" aria-hidden="true">A</div>
+            <div class="informacion-administrador">
+                <strong>Administrador</strong>
+                <span>Panel de gestión</span>
             </div>
-
-            <a
-                class="icono-salida"
-                href="../../backend/logout.php"
-                aria-label="Cerrar sesión"
-                title="Cerrar sesión"
-            >
-                <img src="../img/iconos/cerrar_sesion.jpeg" alt="">
+            <a class="salir" href="../../backend/logout.php" aria-label="Cerrar sesión" title="Cerrar sesión">
+                <img src="../img/iconos/cerrar_sesion.jpeg" alt="" aria-hidden="true">
             </a>
         </div>
     </aside>
 
     <main class="contenido-principal">
-        <header class="encabezado">
-            <div class="breadcrumb">
-                Cooperadora <span>/</span> Panel
-            </div>
-        </header>
-
         <section id="inicio" class="seccion visible" aria-labelledby="titulo-inicio">
             <div class="bienvenida">
                 <div>
@@ -80,11 +52,7 @@
                     <h1 id="titulo-inicio">¡Hola! Este es tu panel</h1>
                     <p class="bajada">Un vistazo a la actividad de la cooperadora.</p>
                 </div>
-
-                <span class="demo-etiqueta">
-                    <span></span>
-                    Datos de ejemplo
-                </span>
+                <span class="demo-etiqueta"><span></span> Datos de ejemplo</span>
             </div>
 
             <div class="indicadores">
@@ -96,7 +64,6 @@
                     <strong>04</strong>
                     <small>Por preparar o entregar</small>
                 </article>
-
                 <article class="tarjeta indicador">
                     <div class="indicador-cabecera">
                         <span>Ventas del mes</span>
@@ -105,7 +72,6 @@
                     <strong>$ 245.000</strong>
                     <small>Ingresos registrados</small>
                 </article>
-
                 <article class="tarjeta indicador">
                     <div class="indicador-cabecera">
                         <span>Gastos del mes</span>
@@ -114,7 +80,6 @@
                     <strong>$ 78.500</strong>
                     <small>Gastos registrados</small>
                 </article>
-
                 <article class="tarjeta indicador">
                     <div class="indicador-cabecera">
                         <span>Productos activos</span>
@@ -127,99 +92,69 @@
 
             <div class="paneles">
                 <article class="tarjeta panel-grafico">
-                    <div class="titulo-tarjeta">
-                        <div>
-                            <h2>Ingresos y gastos</h2>
-                            <p>Movimiento de los últimos 6 meses</p>
-                        </div>
-
-                        <span class="selector-periodo">
-                            Este semestre <span aria-hidden="true">⌄</span>
-                        </span>
-                    </div>
-
-                    <div
-                        class="grafico-barras"
-                        role="img"
-                        aria-label="Gráfico ilustrativo de ingresos y gastos mensuales"
-                    >
+                    <div class="titulo-tarjeta"><div><h2>Ingresos y gastos</h2><p>Movimiento de los últimos 6 meses</p></div><span class="selector-periodo">Este semestre <span aria-hidden="true">⌄</span></span></div>
+                    <div class="grafico-barras" role="img" aria-label="Gráfico ilustrativo de ingresos y gastos mensuales">
                         <div class="eje">
                             <span>$300k</span>
                             <span>$200k</span>
                             <span>$100k</span>
                             <span>$0</span>
                         </div>
-
                         <div class="area-grafico">
                             <div class="linea-guia guia-1"></div>
                             <div class="linea-guia guia-2"></div>
                             <div class="linea-guia guia-3"></div>
-
                             <div class="grupos-barras">
                                 <div class="grupo">
-                                    <i style="--alto: 42%"></i>
-                                    <i class="gasto" style="--alto: 22%"></i>
+                                    <i style="--alto:42%"></i>
+                                    <i class="gasto" style="--alto:22%"></i>
                                     <small>Abr</small>
                                 </div>
-
                                 <div class="grupo">
-                                    <i style="--alto: 55%"></i>
-                                    <i class="gasto" style="--alto: 30%"></i>
+                                    <i style="--alto:55%"></i>
+                                    <i class="gasto" style="--alto:30%"></i>
                                     <small>May</small>
                                 </div>
-
                                 <div class="grupo">
-                                    <i style="--alto: 48%"></i>
-                                    <i class="gasto" style="--alto: 26%"></i>
+                                    <i style="--alto:48%"></i>
+                                    <i class="gasto" style="--alto:26%"></i>
                                     <small>Jun</small>
                                 </div>
-
                                 <div class="grupo">
-                                    <i style="--alto: 72%"></i>
-                                    <i class="gasto" style="--alto: 37%"></i>
+                                    <i style="--alto:72%"></i>
+                                    <i class="gasto" style="--alto:37%"></i>
                                     <small>Jul</small>
                                 </div>
-
                                 <div class="grupo">
-                                    <i style="--alto: 63%"></i>
-                                    <i class="gasto" style="--alto: 31%"></i>
+                                    <i style="--alto:63%"></i>
+                                    <i class="gasto" style="--alto:31%"></i>
                                     <small>Ago</small>
                                 </div>
-
                                 <div class="grupo">
-                                    <i style="--alto: 88%"></i>
-                                    <i class="gasto" style="--alto: 45%"></i>
+                                    <i style="--alto:88%"></i>
+                                    <i class="gasto" style="--alto:45%"></i>
                                     <small>Sep</small>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     <div class="leyenda">
-                        <span><i class="punto ingresos"></i>Ingresos</span>
-                        <span><i class="punto gastos"></i>Gastos</span>
-                    </div>
-                </article>
-
-                <article class="tarjeta panel-reservas">
-                    <div class="titulo-tarjeta">
-                        <div>
-                            <h2>Reservas recientes</h2>
-                            <p>Seguimiento de los últimos pedidos</p>
+                        <span>
+                            <i class="punto ingresos"></i>Ingresos
+                        </span>
+                            <span>
+                                <i class="punto gastos"></i>Gastos
+                            </span>
                         </div>
-
-                        <button class="ver-todas" type="button" data-ir="reservas">
-                            Ver todas <span aria-hidden="true">→</span>
-                        </button>
-                    </div>
-
+                </article>
+                <article class="tarjeta panel-reservas">
+                    <div class="titulo-tarjeta"><div><h2>Reservas recientes</h2><p>Seguimiento de los últimos pedidos</p></div><button class="ver-todas" type="button" data-ir="reservas">Ver todas <span aria-hidden="true">→</span></button></div>
                     <div class="lista-reservas">
                         <div class="reserva fila-cabecera">
-                            <span>ALUMNO/A</span>
+                            <span>USUARIOS</span>
                             <span>PRODUCTO</span>
                             <span>ESTADO</span>
                         </div>
-
                         <div class="reserva">
                             <span class="persona">
                                 <i>LM</i>
@@ -231,7 +166,6 @@
                             <span>Cuaderno</span>
                             <span class="estado pendiente">Pendiente</span>
                         </div>
-
                         <div class="reserva">
                             <span class="persona">
                                 <i class="avatar-azul">TG</i>
@@ -243,7 +177,6 @@
                             <span>Remera EEST1</span>
                             <span class="estado preparado">Preparada</span>
                         </div>
-
                         <div class="reserva">
                             <span class="persona">
                                 <i class="avatar-verde">SA</i>
@@ -258,36 +191,70 @@
                     </div>
                 </article>
             </div>
-
-            <p class="nota-demo">
-                Esta pantalla es una propuesta visual. Los valores y reservas son ficticios;
-                se reemplazarán por datos de la base cuando se conecte el panel.
-            </p>
+            <p class="nota-demo">Esta pantalla es una propuesta visual. Los valores y reservas son ficticios; se reemplazarán por datos de la base cuando se conecte el panel.</p>
         </section>
-
         <section id="productos" class="seccion" hidden>
-            <div class="titulo-seccion">
-                <p class="sobrelinea">CATÁLOGO</p>
-                <h1>Productos</h1>
-                <p class="bajada">Administrá los artículos de la cooperadora.</p>
-            </div>
-
-            <article class="tarjeta aviso-seccion">
-                <span>▦</span>
-                <div>
-                    <h2>Gestión de productos</h2>
-                    <p>En esta sección se podrá consultar y administrar el catálogo.</p>
+            <div class="productos-encabezado">
+                <div class="titulo-seccion">
+                    <p class="sobrelinea">CATÁLOGO</p>
+                    <h1>Productos</h1>
+                    <p class="bajada">Administrá los artículos de la cooperadora.</p>
                 </div>
-            </article>
-        </section>
-
+                <button id="abrir-form-producto" class="boton-agregar" type="button">
+                    <span class="boton-agregar-icono" aria-hidden="true">+</span>
+                    <span>Agregar producto</span>
+                </button>
+            </div>
+            <form id="form-producto" class="form-producto" hidden>
+                <div class="form-producto-cabecera">
+                    <h2>Nuevo producto</h2>
+                    <button id="cerrar-form-producto" class="boton-cerrar" type="button" aria-label="Cerrar formulario">×</button>
+                </div>
+                <div class="campos-comunes">
+                    <label>Nombre<input name="nombre" type="text" required></label>
+                    <label>Descripción<textarea name="descripcion" rows="3"></textarea></label>
+                    <label>Precio<input name="precio" type="number" min="0" step="0.01" required></label>
+                    <label>Stock <input name="stock" type="number" min="0" step="1" value="0" required></label>
+                    <label>Imagen<input name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp">
+                        <small>Formatos JPG, PNG o WebP. Hasta 5 MB.</small>
+                    </label>
+                    <label>Tipo de producto
+                        <select id="tipo-producto" name="tipo_producto" required>
+                            <option value="ropa">Ropa</option>
+                            <option value="utiles">Útiles</option>
+                        </select>
+                    </label>
+                </div>
+                <fieldset id="campos-ropa" class="grupo-especifico">
+                    <legend>Datos de la prenda</legend>
+                    <div class="campos-especificos">
+                        <label>Tipo de prenda<input name="tipo_prenda" placeholder="Ej.: Remera corta"></label>
+                        <label>Talle<input name="talle" placeholder="Ej.: M"></label>
+                        <label>Color<input name="color" placeholder="Ej.: Azul"></label>
+                        <label>Materia<input name="material" placeholder="Ej.: Algodón"></label>
+                    </div>
+                </fieldset>
+                <fieldset id="campos-utiles" class="grupo-especifico" hidden>
+                    <legend>Datos del útil</legend>
+                    <div class="campos-especificos">
+                        <label>Tipo de útil<input name="tipo_util" placeholder="Ej.: Cuaderno de comunicados"></label>
+                        <label>Ciclo lectivo<input name="ciclo_lectivo" type="number" placeholder="Ej.: 2027"></label>
+                        <label>Tamaño o formato<input name="tamano" placeholder="Ej.: A4"></label>
+                        <label>Características<input name="caracteristicas" placeholder="Ej.: 48 hojas"></label>
+                    </div>
+                </fieldset>
+                <div class="acciones-formulario">
+                    <button class="boton-guardar" type="submit">Guardar producto</button>
+                    <button id="cancelar-form-producto" class="boton-cancelar" type="button">Cancelar</button>
+                </div>
+                <p id="estado-producto" role="status"></p>
+            </form>
         <section id="analiticas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">DATOS Y MOVIMIENTOS</p>
                 <h1>Analíticas</h1>
                 <p class="bajada">Revisá los ingresos y gastos de la cooperadora.</p>
             </div>
-
             <article class="tarjeta aviso-seccion">
                 <span>▤</span>
                 <div>
@@ -296,14 +263,12 @@
                 </div>
             </article>
         </section>
-
         <section id="reservas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">PEDIDOS</p>
                 <h1>Reservas</h1>
                 <p class="bajada">Organizá los pedidos y su estado de entrega.</p>
             </div>
-
             <article class="tarjeta aviso-seccion">
                 <span>▣</span>
                 <div>

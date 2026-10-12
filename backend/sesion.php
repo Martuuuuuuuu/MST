@@ -39,3 +39,4 @@ responder([
     'tipo' => 'usuario',
     'usuario' => $usuario
 ]);
+?>

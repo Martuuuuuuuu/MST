@@ -83,3 +83,4 @@ try {
     header('Location: ../frontend/html/registro.html?' . http_build_query($datos));
     exit;
 }
+?>

@@ -103,3 +103,4 @@ catch (PDOException $error) {
 
     responder_perfil(['ok' => false, 'mensaje' => 'No se pudo actualizar el perfil.'], 500);
 }
+?>
