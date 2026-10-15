@@ -27,6 +27,54 @@ document.querySelectorAll("[data-ir]").forEach((enlace) => {
 	enlace.addEventListener("click", () => mostrarSeccion(enlace.dataset.ir));
 });
 
+const buscadorProductos = document.querySelector("#buscar-productos");
+const botonFiltrosProductos = document.querySelector("#boton-filtros-productos");
+const opcionesFiltrosProductos = document.querySelector("#opciones-filtros-productos");
+const etiquetaFiltroProductos = botonFiltrosProductos?.querySelector(".etiqueta-filtro-producto");
+let categoriaFiltroProductos = "todas";
+
+if (buscadorProductos && botonFiltrosProductos && etiquetaFiltroProductos && opcionesFiltrosProductos) {
+    const filtrarProductos = () => {
+        const busqueda = buscadorProductos.value.trim().toLocaleLowerCase("es");
+        let productosVisibles = 0;
+
+        document.querySelectorAll("[data-producto]").forEach((producto) => {
+            const textoProducto = `${producto.dataset.nombre || ""} ${producto.textContent}`.toLocaleLowerCase("es");
+            const coincideBusqueda = textoProducto.includes(busqueda);
+            const coincideCategoria = categoriaFiltroProductos === "todas" || producto.dataset.categoria === categoriaFiltroProductos;
+            producto.hidden = !(coincideBusqueda && coincideCategoria);
+            if (!producto.hidden) productosVisibles += 1;
+        });
+
+        const avisoSinResultados = document.querySelector("#sin-resultados-productos");
+        if (avisoSinResultados) avisoSinResultados.hidden = productosVisibles > 0;
+    };
+
+    filtrarProductos();
+
+    buscadorProductos.addEventListener("input", filtrarProductos);
+    botonFiltrosProductos.addEventListener("click", () => {
+        const abrir = opcionesFiltrosProductos.hidden;
+        opcionesFiltrosProductos.hidden = !abrir;
+        botonFiltrosProductos.setAttribute("aria-expanded", String(abrir));
+    });
+
+    opcionesFiltrosProductos.querySelectorAll("[data-categoria-filtro]").forEach((opcion) => {
+        opcion.addEventListener("click", () => {
+            categoriaFiltroProductos = opcion.dataset.categoriaFiltro;
+            etiquetaFiltroProductos.textContent = opcion.textContent.trim();
+            opcionesFiltrosProductos.querySelectorAll("[data-categoria-filtro]").forEach((otraOpcion) => {
+                const seleccionada = otraOpcion === opcion;
+                otraOpcion.classList.toggle("seleccionada", seleccionada);
+                otraOpcion.setAttribute("aria-pressed", String(seleccionada));
+            });
+            opcionesFiltrosProductos.hidden = true;
+            botonFiltrosProductos.setAttribute("aria-expanded", "false");
+            filtrarProductos();
+        });
+    });
+}
+
 const formularioProducto = document.querySelector("#form-producto");
 
 if (formularioProducto) {
@@ -38,21 +86,24 @@ if (formularioProducto) {
     const camposUtiles = document.querySelector("#campos-utiles");
 
     const actualizarCampos = () => {
-        const esRopa = tipoProducto.value === "ropa";
+        const tipoSeleccionado = tipoProducto.value;
+        const esRopa = tipoSeleccionado === "ropa";
+        const sonUtiles = tipoSeleccionado === "utiles";
 
         camposRopa.hidden = !esRopa;
-        camposUtiles.hidden = esRopa;
+        camposUtiles.hidden = !sonUtiles;
 
         camposRopa.querySelectorAll("input").forEach(campo => {
             campo.required = esRopa;
         });
 
         camposUtiles.querySelectorAll("input").forEach(campo => {
-            campo.required = !esRopa;
+            campo.required = sonUtiles;
         });
     };
 
     botonAbrir.addEventListener("click", () => {
+        actualizarCampos();
         formularioProducto.hidden = false;
         formularioProducto.scrollIntoView({ behavior: "smooth", block: "start" });
     });

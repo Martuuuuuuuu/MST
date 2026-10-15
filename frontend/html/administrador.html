@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
     <link rel="stylesheet" href="../styles/administrador.css">
-    <script src="../javascript/administrador.js" defer></script>
+    <script src="../javascript/administrador.js?v=3" defer></script>
 </head>
 <body>
     <!-- Menú lateral -->
@@ -191,7 +191,7 @@
                     </div>
                 </article>
             </div>
-            <p class="nota-demo">Esta pantalla es una propuesta visual. Los valores y reservas son ficticios; se reemplazarán por datos de la base cuando se conecte el panel.</p>
+            <p class="nota-demo">esto es una propuesta visual. Los valores y reservas son ficticios, se reemplazarán por datos de la base cuando se conecte el panel.</p>
         </section>
         <section id="productos" class="seccion" hidden>
             <div class="productos-encabezado">
@@ -200,10 +200,30 @@
                     <h1>Productos</h1>
                     <p class="bajada">Administrá los artículos de la cooperadora.</p>
                 </div>
-                <button id="abrir-form-producto" class="boton-agregar" type="button">
-                    <span class="boton-agregar-icono" aria-hidden="true">+</span>
-                    <span>Agregar producto</span>
-                </button>
+                <div class="acciones-catalogo">
+                    <label class="buscador-productos">
+                        <span class="sr-only">Buscar productos</span>
+                        <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+                        <input id="buscar-productos" type="search" placeholder="Buscar productos..." autocomplete="off">
+                    </label>
+                    <div class="filtro-productos-contenedor">
+                        <button id="boton-filtros-productos" class="boton-filtros" type="button" aria-expanded="false" aria-controls="opciones-filtros-productos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+                            <span class="etiqueta-filtro-producto">Categoría</span>
+                            <svg class="flecha-filtros" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+                        </button>
+                        <div id="opciones-filtros-productos" class="opciones-filtros-productos" role="group" aria-label="Filtrar por categoría" hidden>
+                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">categorías</button>
+                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="ropa" aria-pressed="false">Ropa</button>
+                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">cuadernos</button>
+                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">Útiles</button>
+                        </div>
+                    </div>
+                    <button id="abrir-form-producto" class="boton-agregar" type="button">
+                        <span class="boton-agregar-icono" aria-hidden="true">+</span>
+                        <span>Agregar producto</span>
+                    </button>
+                </div>
             </div>
             <form id="form-producto" class="form-producto" hidden>
                 <div class="form-producto-cabecera">
@@ -220,12 +240,13 @@
                     </label>
                     <label>Tipo de producto
                         <select id="tipo-producto" name="tipo_producto" required>
+                            <option value="" disabled selected>Seleccionar</option>
                             <option value="ropa">Ropa</option>
                             <option value="utiles">Útiles</option>
                         </select>
                     </label>
                 </div>
-                <fieldset id="campos-ropa" class="grupo-especifico">
+                <fieldset id="campos-ropa" class="grupo-especifico" hidden>
                     <legend>Datos de la prenda</legend>
                     <div class="campos-especificos">
                         <label>Tipo de prenda<input name="tipo_prenda" placeholder="Ej.: Remera corta"></label>
@@ -235,12 +256,21 @@
                     </div>
                 </fieldset>
                 <fieldset id="campos-utiles" class="grupo-especifico" hidden>
-                    <legend>Datos del útil</legend>
+                    <legend>Datos del cuaderno</legend>
                     <div class="campos-especificos">
-                        <label>Tipo de útil<input name="tipo_util" placeholder="Ej.: Cuaderno de comunicados"></label>
+                        <label>Tipo de cuaderno<input name="tipo_cuaderno" placeholder="Ej.: Cuaderno de comunicados"></label>
                         <label>Ciclo lectivo<input name="ciclo_lectivo" type="number" placeholder="Ej.: 2027"></label>
                         <label>Tamaño o formato<input name="tamano" placeholder="Ej.: A4"></label>
                         <label>Características<input name="caracteristicas" placeholder="Ej.: 48 hojas"></label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend> Datos de Utiles Escolares</legend>
+                    <div class="campos-especificos">
+                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
                     </div>
                 </fieldset>
                 <div class="acciones-formulario">
