@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
-$usuario = "phpmyadmin";
-$password = "RedesInformaticas";
+$usuario = "root";
+$password = "";
 $base_datos = "cooperadora";
 
 try {
