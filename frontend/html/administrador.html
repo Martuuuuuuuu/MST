@@ -213,9 +213,9 @@
                             <svg class="flecha-filtros" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
                         </button>
                         <div id="opciones-filtros-productos" class="opciones-filtros-productos" role="group" aria-label="Filtrar por categoría" hidden>
-                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">categorías</button>
+                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">Todas las categorías</button>
                             <button type="button" class="opcion-filtro-producto" data-categoria-filtro="ropa" aria-pressed="false">Ropa</button>
-                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">cuadernos</button>
+                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="cuadernos" aria-pressed="false">Cuadernos</button>
                             <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">Útiles</button>
                         </div>
                     </div>
@@ -242,6 +242,7 @@
                         <select id="tipo-producto" name="tipo_producto" required>
                             <option value="" disabled selected>Seleccionar</option>
                             <option value="ropa">Ropa</option>
+                            <option value="cuadernos">Cuadernos</option>
                             <option value="utiles">Útiles</option>
                         </select>
                     </label>
@@ -255,8 +256,8 @@
                         <label>Materia<input name="material" placeholder="Ej.: Algodón"></label>
                     </div>
                 </fieldset>
-                <fieldset id="campos-utiles" class="grupo-especifico" hidden>
-                    <legend>Datos del cuaderno</legend>
+                <fieldset id="campos-cuadernos" class="grupo-especifico" hidden>
+                    <legend>Datos de cuaderno</legend>
                     <div class="campos-especificos">
                         <label>Tipo de cuaderno<input name="tipo_cuaderno" placeholder="Ej.: Cuaderno de comunicados"></label>
                         <label>Ciclo lectivo<input name="ciclo_lectivo" type="number" placeholder="Ej.: 2027"></label>
@@ -264,13 +265,13 @@
                         <label>Características<input name="caracteristicas" placeholder="Ej.: 48 hojas"></label>
                     </div>
                 </fieldset>
-                <fieldset>
+                <fieldset id="campos-utiles" class="grupo-especifico" hidden>
                     <legend> Datos de Utiles Escolares</legend>
                     <div class="campos-especificos">
                         <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
-                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
-                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
-                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                        <label>Marca <imput name="tipo_util" placeholder="Ej.: pizzini"></imput></label>
+                        <label>Color <imput name="tipo_util" placeholder="Ej.: azul"></imput></label>
+                        <label>Caracteristicas <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
                     </div>
                 </fieldset>
                 <div class="acciones-formulario">
@@ -279,6 +280,55 @@
                 </div>
                 <p id="estado-producto" role="status"></p>
             </form>
+            <div class="lista-productos-admin" aria-label="Productos disponibles">
+                <article class="producto-admin" data-producto data-categoria="cuadernos" data-nombre="Cuaderno de comunicados">
+                    <img src="../img/productos/cuadernoComunicados1.jpeg" alt="Cuaderno de comunicados">
+                    <div class="producto-admin-contenido">
+                        <strong>$ 10.000</strong>
+                        <h2>Cuaderno de comunicados</h2>
+                        <p>Ciclo lectivo 2027</p>
+                        <span class="producto-admin-categoria">Material escolar</span>
+                    </div>
+                </article>
+                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="Remera EEST N°1">
+                    <img src="../img/productos/remera1.jpeg" alt="Remera EEST N°1">
+                    <div class="producto-admin-contenido">
+                        <strong>$ 15.000</strong>
+                        <h2>Remera EEST N°1</h2>
+                        <p>Algodón</p>
+                        <span class="producto-admin-categoria">Indumentaria escolar</span>
+                    </div>
+                </article>
+                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="remera corta azul EEST N°1">
+                    <img src="../img/productos/remeracortazul1.jpeg" alt="Chomba azul EEST N°1">
+                    <div class="producto-admin-contenido">
+                        <strong>$ 20.000</strong>
+                        <h2>remera corta azul EEST N°1</h2>
+                        <p>algodonl</p>
+                        <span class="producto-admin-categoria">Indumentaria escolar</span>
+                    </div>
+                </article>
+                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="remera corta blanca EEST N°1">
+                    <img src="../img/productos/remeracortablanca1.jpeg" alt="Remera corta blanca EEST N°1">
+                    <div class="producto-admin-contenido">
+                        <strong>$ 20.000</strong>
+                        <h2>Remera corta blanca EEST N°1</h2>
+                        <p>Algodón</p>
+                        <span class="producto-admin-categoria">Indumentaria escolar</span>
+                    </div>
+                </article>
+                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="Buzo EEST N°1">
+                    <img src="../img/productos/Buzo1.jpeg" alt="Buzo EEST N°1">
+                    <div class="producto-admin-contenido">
+                        <strong>$ 30.000</strong>
+                        <h2>Buzo EEST N°1</h2>
+                        <p>Algodón</p>
+                        <span class="producto-admin-categoria">Indumentaria escolar</span>
+                    </div>
+                </article>
+            </div>
+            <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No se encontraron productos con esos filtros.</p>
+        </section>
         <section id="analiticas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">DATOS Y MOVIMIENTOS</p>

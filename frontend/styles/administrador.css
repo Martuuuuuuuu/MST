@@ -1135,8 +1135,7 @@ button,a {
         right: 0;
     }
 
-    .campos-comunes,
-    .campos-especificos {
+    .campos-comunes,.campos-especificos {
         grid-template-columns: 1fr;
     }
 }
