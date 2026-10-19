@@ -250,6 +250,7 @@ h1{
 	font-family: Georgia, serif;
 	font-size: clamp(32px, 4vw, 48px);
 	font-weight: normal;
+	display: flex;
 }
 
 .catalog-kicker {

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
-    <link rel="stylesheet" href="../styles/administrador.css">
-    <script src="../javascript/administrador.js?v=3" defer></script>
+    <link rel="stylesheet" href="../styles/administrador.css?v=4">
+    <script src="../javascript/administrador.js?v=4" defer></script>
 </head>
 <body>
     <!-- Menú lateral -->
@@ -193,6 +193,7 @@
             </div>
             <p class="nota-demo">esto es una propuesta visual. Los valores y reservas son ficticios, se reemplazarán por datos de la base cuando se conecte el panel.</p>
         </section>
+
         <section id="productos" class="seccion" hidden>
             <div class="productos-encabezado">
                 <div class="titulo-seccion">
@@ -209,11 +210,11 @@
                     <div class="filtro-productos-contenedor">
                         <button id="boton-filtros-productos" class="boton-filtros" type="button" aria-expanded="false" aria-controls="opciones-filtros-productos">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
-                            <span class="etiqueta-filtro-producto">Categoría</span>
+                            <span class="etiqueta-filtro-producto">Categorías</span>
                             <svg class="flecha-filtros" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
                         </button>
                         <div id="opciones-filtros-productos" class="opciones-filtros-productos" role="group" aria-label="Filtrar por categoría" hidden>
-                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">Todas las categorías</button>
+                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">Categorías</button>
                             <button type="button" class="opcion-filtro-producto" data-categoria-filtro="ropa" aria-pressed="false">Ropa</button>
                             <button type="button" class="opcion-filtro-producto" data-categoria-filtro="cuadernos" aria-pressed="false">Cuadernos</button>
                             <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">Útiles</button>
@@ -280,54 +281,114 @@
                 </div>
                 <p id="estado-producto" role="status"></p>
             </form>
-            <div class="lista-productos-admin" aria-label="Productos disponibles">
-                <article class="producto-admin" data-producto data-categoria="cuadernos" data-nombre="Cuaderno de comunicados">
-                    <img src="../img/productos/cuadernoComunicados1.jpeg" alt="Cuaderno de comunicados">
-                    <div class="producto-admin-contenido">
-                        <strong>$ 10.000</strong>
-                        <h2>Cuaderno de comunicados</h2>
-                        <p>Ciclo lectivo 2027</p>
-                        <span class="producto-admin-categoria">Material escolar</span>
+
+            <dialog id="dialogo-editar-producto" class="dialogo-edicion">
+                <form id="form-editar-producto" class="form-edicion-producto">
+                    <div class="form-producto-cabecera">
+                        <h2>Editar producto</h2>
+                        <button id="cerrar-edicion-producto" class="boton-cerrar" type="button" aria-label="Cerrar edición">×</button>
                     </div>
-                </article>
-                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="Remera EEST N°1">
-                    <img src="../img/productos/remera1.jpeg" alt="Remera EEST N°1">
-                    <div class="producto-admin-contenido">
-                        <strong>$ 15.000</strong>
-                        <h2>Remera EEST N°1</h2>
-                        <p>Algodón</p>
-                        <span class="producto-admin-categoria">Indumentaria escolar</span>
+                    <label>Nombre<input name="nombre" type="text" required maxlength="100"></label>
+                    <label>Precio<input name="precio" type="number" min="0" step="1" required></label>
+                    <label>Stock<input name="stock" type="number" min="0" step="1" placeholder="Sin dato"></label>
+                    <label>Categoría
+                        <select name="categoria" required>
+                            <option value="ropa">Indumentaria</option>
+                            <option value="cuadernos">cuadernos</option>
+                            <option value="utiles">Útiles escolares</option>
+                        </select>
+                    </label>
+                    <label>Disponibilidad
+                        <select name="disponibilidad" required>
+                            <option value="consulta">A consultar</option>
+                            <option value="disponible">Disponible</option>
+                            <option value="agotado">Agotado</option>
+                        </select>
+                    </label>
+                    <p id="estado-edicion-producto" class="estado-edicion-producto" role="status" aria-live="polite" hidden></p>
+                    <div class="acciones-formulario">
+                        <button class="boton-guardar" type="submit">Guardar cambios</button>
+                        <button id="cancelar-edicion-producto" class="boton-cancelar" type="button">Cancelar</button>
                     </div>
-                </article>
-                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="remera corta azul EEST N°1">
-                    <img src="../img/productos/remeracortazul1.jpeg" alt="Chomba azul EEST N°1">
-                    <div class="producto-admin-contenido">
-                        <strong>$ 20.000</strong>
-                        <h2>remera corta azul EEST N°1</h2>
-                        <p>algodonl</p>
-                        <span class="producto-admin-categoria">Indumentaria escolar</span>
-                    </div>
-                </article>
-                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="remera corta blanca EEST N°1">
-                    <img src="../img/productos/remeracortablanca1.jpeg" alt="Remera corta blanca EEST N°1">
-                    <div class="producto-admin-contenido">
-                        <strong>$ 20.000</strong>
-                        <h2>Remera corta blanca EEST N°1</h2>
-                        <p>Algodón</p>
-                        <span class="producto-admin-categoria">Indumentaria escolar</span>
-                    </div>
-                </article>
-                <article class="producto-admin" data-producto data-categoria="ropa" data-nombre="Buzo EEST N°1">
-                    <img src="../img/productos/Buzo1.jpeg" alt="Buzo EEST N°1">
-                    <div class="producto-admin-contenido">
-                        <strong>$ 30.000</strong>
-                        <h2>Buzo EEST N°1</h2>
-                        <p>Algodón</p>
-                        <span class="producto-admin-categoria">Indumentaria escolar</span>
-                    </div>
-                </article>
+                </form>
+            </dialog>
+            <div class="tabla-productos-contenedor">
+                <table class="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Disponibilidad</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-productos-admin" aria-label="Productos disponibles">
+                        <tr data-producto data-id="cuaderno" data-categoria="cuadernos" data-nombre="Cuaderno de comunicados" data-precio="10000" data-stock="24" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/cuadernoComunicados1.jpeg" alt="cuaderno de comunicados EEST N°1">
+                                    <div><h2>Cuaderno de comunicados</h2><span class="producto-tipo">cuadernos</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 10.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">24 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="remera" data-categoria="ropa" data-nombre="Remera EEST N°1" data-precio="15000" data-stock="18" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/remera1.jpeg" alt="">
+                                    <div><h2>Remera EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 15.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">18 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="chomba" data-categoria="ropa" data-nombre="Chomba EEST N°1" data-precio="20000" data-stock="12" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/remeracortazul1.jpeg" alt="">
+                                    <div><h2>remera corta azul EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 20.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">12 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="remera-blanca" data-categoria="ropa" data-nombre="Remera corta blanca EEST N°1" data-precio="20000" data-stock="" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/remeracortablanca1.jpeg" alt="">
+                                    <div><h2>Remera corta blanca EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 20.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">—</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="buzo" data-categoria="ropa" data-nombre="Buzo EEST N°1" data-precio="30000" data-stock="8" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/Buzo1.jpeg" alt="">
+                                    <div><h2>Buzo EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 30.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">8 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
             <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No se encontraron productos con esos filtros.</p>
+
         </section>
         <section id="analiticas" class="seccion" hidden>
             <div class="titulo-seccion">
