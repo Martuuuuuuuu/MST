@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
-    <link rel="stylesheet" href="../styles/administrador.css?v=4">
-    <script src="../javascript/administrador.js?v=4" defer></script>
+    <link rel="stylesheet" href="../styles/administrador.css?v=5">
+    <script src="../javascript/administrador.js?v=5" defer></script>
 </head>
 <body>
     <!-- Menú lateral -->
@@ -226,61 +226,63 @@
                     </button>
                 </div>
             </div>
-            <form id="form-producto" class="form-producto" hidden>
-                <div class="form-producto-cabecera">
-                    <h2>Nuevo producto</h2>
-                    <button id="cerrar-form-producto" class="boton-cerrar" type="button" aria-label="Cerrar formulario">×</button>
-                </div>
-                <div class="campos-comunes">
-                    <label>Nombre<input name="nombre" type="text" required></label>
-                    <label>Descripción<textarea name="descripcion" rows="3"></textarea></label>
-                    <label>Precio<input name="precio" type="number" min="0" step="0.01" required></label>
-                    <label>Stock <input name="stock" type="number" min="0" step="1" value="0" required></label>
-                    <label>Imagen<input name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp">
-                        <small>Formatos JPG, PNG o WebP. Hasta 5 MB.</small>
-                    </label>
-                    <label>Tipo de producto
-                        <select id="tipo-producto" name="tipo_producto" required>
-                            <option value="" disabled selected>Seleccionar</option>
-                            <option value="ropa">Ropa</option>
-                            <option value="cuadernos">Cuadernos</option>
-                            <option value="utiles">Útiles</option>
-                        </select>
-                    </label>
-                </div>
-                <fieldset id="campos-ropa" class="grupo-especifico" hidden>
-                    <legend>Datos de la prenda</legend>
-                    <div class="campos-especificos">
-                        <label>Tipo de prenda<input name="tipo_prenda" placeholder="Ej.: Remera corta"></label>
-                        <label>Talle<input name="talle" placeholder="Ej.: M"></label>
-                        <label>Color<input name="color" placeholder="Ej.: Azul"></label>
-                        <label>Materia<input name="material" placeholder="Ej.: Algodón"></label>
+            <dialog id="dialogo-nuevo-producto" class="dialogo-edicion dialogo-nuevo-producto">
+                <form id="form-producto" class="form-producto form-edicion-producto">
+                    <div class="form-producto-cabecera">
+                        <h2>Nuevo producto</h2>
+                        <button id="cerrar-form-producto" class="boton-cerrar" type="button" aria-label="Cerrar formulario">×</button>
                     </div>
-                </fieldset>
-                <fieldset id="campos-cuadernos" class="grupo-especifico" hidden>
-                    <legend>Datos de cuaderno</legend>
-                    <div class="campos-especificos">
-                        <label>Tipo de cuaderno<input name="tipo_cuaderno" placeholder="Ej.: Cuaderno de comunicados"></label>
-                        <label>Ciclo lectivo<input name="ciclo_lectivo" type="number" placeholder="Ej.: 2027"></label>
-                        <label>Tamaño o formato<input name="tamano" placeholder="Ej.: A4"></label>
-                        <label>Características<input name="caracteristicas" placeholder="Ej.: 48 hojas"></label>
+                    <div class="campos-comunes">
+                        <label>Nombre<input name="nombre" type="text" required></label>
+                        <label>Descripción<textarea name="descripcion" rows="3"></textarea></label>
+                        <label>Precio<input name="precio" type="number" min="0" step="0.01" required></label>
+                        <label>Stock <input name="stock" type="number" min="0" step="1" value="0" required></label>
+                        <label>Imagen<input name="imagen" type="file" accept=".jpg,.jpeg,.png,.webp">
+                            <small>Formatos JPG, PNG o WebP. Hasta 5 MB.</small>
+                        </label>
+                        <label>Tipo de producto
+                            <select id="tipo-producto" name="tipo_producto" required>
+                                <option value="" disabled selected>Seleccionar</option>
+                                <option value="ropa">Ropa</option>
+                                <option value="cuadernos">Cuadernos</option>
+                                <option value="utiles">Útiles</option>
+                            </select>
+                        </label>
                     </div>
-                </fieldset>
-                <fieldset id="campos-utiles" class="grupo-especifico" hidden>
-                    <legend> Datos de Utiles Escolares</legend>
-                    <div class="campos-especificos">
-                        <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
-                        <label>Marca <imput name="tipo_util" placeholder="Ej.: pizzini"></imput></label>
-                        <label>Color <imput name="tipo_util" placeholder="Ej.: azul"></imput></label>
-                        <label>Caracteristicas <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                    <fieldset id="campos-ropa" class="grupo-especifico" hidden>
+                        <legend>Datos de la prenda</legend>
+                        <div class="campos-especificos">
+                            <label>Tipo de prenda<input name="tipo_prenda" placeholder="Ej.: Remera corta"></label>
+                            <label>Talle<input name="talle" placeholder="Ej.: M"></label>
+                            <label>Color<input name="color" placeholder="Ej.: Azul"></label>
+                            <label>Materia<input name="material" placeholder="Ej.: Algodón"></label>
+                        </div>
+                    </fieldset>
+                    <fieldset id="campos-cuadernos" class="grupo-especifico" hidden>
+                        <legend>Datos de cuaderno</legend>
+                        <div class="campos-especificos">
+                            <label>Tipo de cuaderno<input name="tipo_cuaderno" placeholder="Ej.: Cuaderno de comunicados"></label>
+                            <label>Ciclo lectivo<input name="ciclo_lectivo" type="number" placeholder="Ej.: 2027"></label>
+                            <label>Tamaño o formato<input name="tamano" placeholder="Ej.: A4"></label>
+                            <label>Características<input name="caracteristicas" placeholder="Ej.: 48 hojas"></label>
+                        </div>
+                    </fieldset>
+                    <fieldset id="campos-utiles" class="grupo-especifico" hidden>
+                        <legend> Datos de Utiles Escolares</legend>
+                        <div class="campos-especificos">
+                            <label>tipo de utiles <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                            <label>Marca <imput name="tipo_util" placeholder="Ej.: pizzini"></imput></label>
+                            <label>Color <imput name="tipo_util" placeholder="Ej.: azul"></imput></label>
+                            <label>Caracteristicas <imput name="tipo_util" placeholder="Ej.: lapiz 2B"></imput></label>
+                        </div>
+                    </fieldset>
+                    <div class="acciones-formulario">
+                        <button class="boton-guardar" type="submit">Guardar producto</button>
+                        <button id="cancelar-form-producto" class="boton-cancelar" type="button">Cancelar</button>
                     </div>
-                </fieldset>
-                <div class="acciones-formulario">
-                    <button class="boton-guardar" type="submit">Guardar producto</button>
-                    <button id="cancelar-form-producto" class="boton-cancelar" type="button">Cancelar</button>
-                </div>
-                <p id="estado-producto" role="status"></p>
-            </form>
+                    <p id="estado-producto" role="status"></p>
+                </form>
+            </dialog>
 
             <dialog id="dialogo-editar-producto" class="dialogo-edicion">
                 <form id="form-editar-producto" class="form-edicion-producto">

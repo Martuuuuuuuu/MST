@@ -821,7 +821,7 @@ button,a {
     height: 1px;
     overflow: hidden;
     position: absolute;
-    white-space: nowrap;
+    white-space: nowrap; 
     width: 1px;
 }
 
@@ -840,7 +840,7 @@ button,a {
     justify-content: center;
     min-height: 54px;
     padding: 10px 22px;
-    transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease; 
     width: auto;
 }
 
@@ -1060,6 +1060,11 @@ button,a {
     width: min(560px, calc(100% - 24px));
 }
 
+.dialogo-nuevo-producto {
+    width: min(800px, calc(100% - 27px));
+    al: center;
+}
+
 .dialogo-edicion::backdrop {
     background: rgba(11, 31, 58, .52);
     backdrop-filter: blur(3px);
@@ -1075,6 +1080,11 @@ button,a {
     max-height: min(90vh, 700px);
     overflow-y: auto;
     padding: clamp(20px, 4vw, 30px);
+}
+
+.dialogo-nuevo-producto .form-producto {
+    margin: 0;
+    box-shadow: 0 18px 48px rgba(24, 45, 75, .24);
 }
 
 .form-edicion-producto > label {

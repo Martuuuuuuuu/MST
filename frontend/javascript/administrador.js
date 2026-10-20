@@ -248,8 +248,9 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
 
 // Formulario de creación de productos
 const formularioProducto = document.querySelector("#form-producto");
+const dialogoNuevoProducto = document.querySelector("#dialogo-nuevo-producto");
 
-if (formularioProducto) {
+if (formularioProducto && dialogoNuevoProducto) {
     const botonAbrir = document.querySelector("#abrir-form-producto");
     const botonCerrar = document.querySelector("#cerrar-form-producto");
     const botonCancelar = document.querySelector("#cancelar-form-producto");
@@ -276,18 +277,21 @@ if (formularioProducto) {
 
     botonAbrir.addEventListener("click", () => {
         actualizarCampos();
-        formularioProducto.hidden = false;
-        formularioProducto.scrollIntoView({ behavior: "smooth", block: "start" });
+        dialogoNuevoProducto.showModal();
     });
 
-    const cerrarFormulario = () => {
-        formularioProducto.hidden = true;
+    const cerrarFormulario = () => dialogoNuevoProducto.close();
+
+    dialogoNuevoProducto.addEventListener("close", () => {
         formularioProducto.reset();
         actualizarCampos();
-    };
+    });
 
     botonCerrar.addEventListener("click", cerrarFormulario);
     botonCancelar.addEventListener("click", cerrarFormulario);
+    dialogoNuevoProducto.addEventListener("click", (event) => {
+        if (event.target === dialogoNuevoProducto) cerrarFormulario();
+    });
     tipoProducto.addEventListener("change", actualizarCampos);
 
     actualizarCampos();
