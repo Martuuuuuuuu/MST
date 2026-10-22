@@ -127,6 +127,20 @@ body {
 	background: #8bd6f7;
 }
 
+.main-nav a[href="administrador.html"] {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 8px 2px 7px;
+}
+
+.main-nav a[href="administrador.html"]:hover,
+.main-nav a[href="administrador.html"]:focus-visible {
+	background: transparent;
+	border-bottom: 2px solid #f5eedd;
+	color: #f5eedd;
+}
+
 .menu-toggle {
 	background: transparent;
 	border: 1px solid rgba(245, 238, 221, .7);
@@ -1103,13 +1117,6 @@ body {
 	padding-top: 7px;
 	text-transform: uppercase;
 }
-
-/*SECCION REGISTRARSE, INICIAR SESION*/
-
-
-
-
-
 
 /* animacion seccion de equipo */
 .team-section::after {

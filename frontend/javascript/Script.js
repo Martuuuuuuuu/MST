@@ -212,6 +212,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 		return;
 	}
 
+	navigation.querySelectorAll('a[href="administrador.html"]').forEach((link) => link.remove());
+
 	try {
 		const response = await fetch("../../backend/sesion.php", {
 			credentials: "same-origin",
@@ -251,13 +253,21 @@ const renderAuthenticatedMenu = (navigation, session) => {
 		}
 	});
 
+	if (!navigation.querySelector('a[href="administrador.html"]')) {
+		const panelLink = document.createElement("a");
+		panelLink.href = "administrador.html";
+		panelLink.textContent = "Panel";
+		navigation.insertBefore(panelLink, navigation.querySelector(".profile-menu"));
+	}
+
 	if (!navigation.querySelector(".profile-menu")) {
 		const profileMenu = document.createElement("div");
+		const user = session.usuario || session;
 		profileMenu.className = "profile-menu";
 		profileMenu.innerHTML = `
-			<button class="profile-button" type="button" aria-expanded="false" aria-controls="profile-panel">
-				<span class="profile-avatar" aria-hidden="true">${getProfileInitials(session.usuario || session)}</span>
-				<span class="profile-name">${escapeHtml((session.usuario || session).nombre || "Mi perfil")}</span>
+			<button class="profile-button" type="button" aria-label="Cuenta de ${escapeHtml(user.nombre || "usuario")}" title="${escapeHtml(user.nombre || "Mi perfil")}" aria-expanded="false" aria-controls="profile-panel">
+				<span class="profile-avatar" aria-hidden="true">${getProfileInitials(user)}</span>
+				<span class="profile-name">${escapeHtml(user.nombre || "Mi perfil")}</span>
 			</button>
 			<div class="profile-panel" id="profile-panel" hidden>
 				<button class="profile-option" type="button" data-profile-action="settings">Configuración</button>
@@ -266,6 +276,22 @@ const renderAuthenticatedMenu = (navigation, session) => {
 		navigation.append(profileMenu);
 		bindProfileMenu(profileMenu, session);
 	}
+
+	const profileMenu = navigation.querySelector(".profile-menu");
+	const panelLink = navigation.querySelector('a[href="administrador.html"]');
+	const menuToggle = document.querySelector(".menu-toggle");
+	const mobileNavigation = window.matchMedia("(max-width: 1024px)");
+	const placeProfileMenu = () => {
+		if (mobileNavigation.matches && menuToggle) {
+			menuToggle.after(panelLink, profileMenu);
+		} else {
+			navigation.insertBefore(panelLink, profileMenu);
+			navigation.append(profileMenu);
+		}
+	};
+
+	placeProfileMenu();
+	mobileNavigation.addEventListener("change", placeProfileMenu);
 };
 
 // Escapa texto antes de insertarlo en el HTML creado dinámicamente.

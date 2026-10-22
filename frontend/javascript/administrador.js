@@ -1,6 +1,69 @@
 // Funcionalidad de navegación entre secciones
+const autenticarPanel = async () => {
+	try {
+		const response = await fetch("../../backend/sesion.php", {
+			credentials: "same-origin",
+			headers: { Accept: "application/json" }
+		});
+		if (!response.ok) {
+			throw new Error(`La consulta de sesión respondió con estado ${response.status}.`);
+		}
+
+		const session = await response.json();
+		if (!session.autenticado) {
+			window.location.replace("inicio.html");
+			return;
+		}
+
+		document.body.classList.remove("panel-pendiente");
+	} catch (error) {
+		console.error("No se pudo validar la sesión para mostrar el panel.", error);
+		window.location.replace("inicio.html");
+	}
+};
+
+autenticarPanel();
+
+window.addEventListener("pagehide", () => {
+	document.body.classList.add("panel-pendiente");
+});
+
+window.addEventListener("pageshow", (event) => {
+	if (event.persisted) {
+		autenticarPanel();
+	}
+});
+
 const opcionesMenu = document.querySelectorAll(".opcion-menu[data-seccion]");
 const secciones = document.querySelectorAll(".seccion");
+const alternarMenuLateral = document.querySelector(".alternar-menu-lateral");
+const cerrarMenuLateral = document.querySelector(".cerrar-menu-lateral");
+const fondoMenuLateral = document.querySelector(".fondo-menu-lateral");
+const vistaMovil = window.matchMedia("(max-width: 700px)");
+
+const establecerMenuLateral = (abierto) => {
+	document.body.classList.toggle("menu-lateral-abierto", abierto);
+	alternarMenuLateral?.setAttribute("aria-expanded", String(abierto));
+	alternarMenuLateral?.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+};
+
+alternarMenuLateral?.addEventListener("click", () => {
+	establecerMenuLateral(!document.body.classList.contains("menu-lateral-abierto"));
+});
+
+cerrarMenuLateral?.addEventListener("click", () => establecerMenuLateral(false));
+fondoMenuLateral?.addEventListener("click", () => establecerMenuLateral(false));
+vistaMovil.addEventListener("change", (event) => {
+	if (!event.matches) {
+		establecerMenuLateral(false);
+	}
+});
+
+document.addEventListener("keydown", (event) => {
+	if (event.key === "Escape") {
+		establecerMenuLateral(false);
+	}
+});
 
 function mostrarSeccion(nombreSeccion) {
 	const seccionSeleccionada = document.getElementById(nombreSeccion);
@@ -21,7 +84,9 @@ function mostrarSeccion(nombreSeccion) {
 }
 
 opcionesMenu.forEach((opcion) => {
-	opcion.addEventListener("click", () => mostrarSeccion(opcion.dataset.seccion));
+	opcion.addEventListener("click", () => {
+		mostrarSeccion(opcion.dataset.seccion);
+	});
 });
 
 document.querySelectorAll("[data-ir]").forEach((enlace) => {

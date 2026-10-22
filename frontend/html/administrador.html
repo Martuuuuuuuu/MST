@@ -5,18 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
-    <link rel="stylesheet" href="../styles/administrador.css?v=5">
-    <script src="../javascript/administrador.js?v=5" defer></script>
+    <link rel="stylesheet" href="../styles/administrador.css?v=19">
+    <script src="../javascript/administrador.js?v=11" defer></script>
 </head>
-<body>
+<body class="panel-pendiente">
+    <header class="encabezado-movil">
+        <button class="alternar-menu-lateral" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel-lateral">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
     <!-- Menú lateral -->
-    <aside class="menu-lateral">
-        <a class="nombre-cooperadora" href="administrador.html" aria-label="Cooperadora EEST1, inicio">
-            <span>
-                <strong>Cooperadora</strong>
-                <small>EEST N.º 1</small>
-            </span>
-        </a>
+    <aside class="menu-lateral" id="menu-panel-lateral">
+        <div class="cabecera-menu-lateral">
+            <a class="nombre-cooperadora" href="administrador.html" aria-label="Cooperadora EEST1, inicio">
+                <span>
+                    <strong>Cooperadora</strong>
+                    <small>EEST N.º 1</small>
+                </span>
+            </a>
+            <button class="cerrar-menu-lateral" type="button" aria-label="Cerrar menú">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+        </div>
         <p class="etiqueta-menu">MENÚ PRINCIPAL</p>
         <nav class="navegacion" aria-label="Navegación del administrador">
             <button class="opcion-menu seleccionada" type="button" data-seccion="inicio" aria-current="page">
@@ -31,6 +44,12 @@
             <button class="opcion-menu" type="button" data-seccion="reservas">
                 <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">Reservas
             </button>
+            <button class="opcion-menu" type="button" data-seccion="usuarios">
+                <img src="../img/iconos/usuarios.png" class="menu-icon" alt="" arial-hidden="true">Usuarios
+            </button>
+            <button class="opcion-menu" type="button" data-seccion="configuracion">
+                <img src="../img/iconos/configuracion.png" class="menu-icon" alt="" arial-hidden="true">Configuracion
+            </button>
         </nav>
         <div class="administrador">
             <div class="avatar" aria-hidden="true">A</div>
@@ -38,12 +57,12 @@
                 <strong>Administrador</strong>
                 <span>Panel de gestión</span>
             </div>
-            <a class="salir" href="../../backend/logout.php" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <a class="salir" href="inicio.html" aria-label="Volver al inicio" title="Volver al inicio">
                 <img src="../img/iconos/cerrar_sesion.jpeg" alt="" aria-hidden="true">
             </a>
         </div>
     </aside>
-
+    <button class="fondo-menu-lateral" type="button" aria-label="Cerrar menú"></button>
     <main class="contenido-principal">
         <section id="inicio" class="seccion visible" aria-labelledby="titulo-inicio">
             <div class="bienvenida">
@@ -52,7 +71,6 @@
                     <h1 id="titulo-inicio">¡Hola! Este es tu panel</h1>
                     <p class="bajada">Un vistazo a la actividad de la cooperadora.</p>
                 </div>
-                <span class="demo-etiqueta"><span></span> Datos de ejemplo</span>
             </div>
 
             <div class="indicadores">
@@ -191,7 +209,6 @@
                     </div>
                 </article>
             </div>
-            <p class="nota-demo">esto es una propuesta visual. Los valores y reservas son ficticios, se reemplazarán por datos de la base cuando se conecte el panel.</p>
         </section>
 
         <section id="productos" class="seccion" hidden>
@@ -390,8 +407,38 @@
                 </table>
             </div>
             <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No se encontraron productos con esos filtros.</p>
-
         </section>
+
+        <section id="usuarios" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">GESTIÓN DE USUARIOS</p>
+                <h1>Usuarios</h1>
+                <p class="bajada">Administrá los usuarios registrados en la cooperadora.</p>
+            </div>
+            <article class="tarjeta aviso-seccion">
+                <span></span>
+                <div>
+                    <h2>Gestión de usuarios</h2>
+                    <p>Acá se podrán consultar los usuarios registrados.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="configuracion" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">AJUSTES</p>
+                <h1>Configuración</h1>
+                <p class="bajada">Administrá los ajustes de la cooperadora.</p>
+            </div>
+            <article class="tarjeta aviso-seccion">
+                <span>⚙</span>
+                <div>
+                    <h2>Ajustes generales</h2>
+                    <p>Acá se podrán consultar y actualizar los datos de la cooperadora.</p>
+                </div>
+            </article>
+        </section>
+
         <section id="analiticas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">DATOS Y MOVIMIENTOS</p>
@@ -406,6 +453,7 @@
                 </div>
             </article>
         </section>
+
         <section id="reservas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">PEDIDOS</p>

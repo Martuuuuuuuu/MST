@@ -1,12 +1,9 @@
 # Historial de cambios
 Todos los cambios relevantes realizados en el proyecto MST y en su documentación se registran en este archivo
 
----
-
 ## [v0.8.0] - 2026-10-01 - no estable
 
 ### Añadido
-
 * Se implementó el perfil del usuario luego de registrarse, incorporando la posibilidad de consultar y gestionar sus datos personales. (#9e02a87, #03315d8)
 * Se modificó el sistema de desplazamiento de la página para indicar en la barra de navegación en qué sección se encuentra actualmente el usuario. (#9e02a87, #03315d8)
 
@@ -19,11 +16,9 @@ Todos los cambios relevantes realizados en el proyecto MST y en su documentació
 ## [v0.7.0] - 2026-09-23 - no estable
 
 ### Añadido
-
 * Se implementó el perfil del usuario y la configuración necesaria para modificar sus datos personales. (#c783b6d)
 
 ### Corregido
-
 * Se actualizaron los productos y se corrigieron errores relacionados con la visualización del footer. (#91f7744)
 
 ---

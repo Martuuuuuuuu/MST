@@ -214,10 +214,12 @@ MST/
       │   │   └── fondo.png  
       │   ├── iconos
       │   │   ├── cerrarSesion.jpeg
+      │   │   ├── configuracion.png
       │   │   ├── grafico.jpeg
       │   │   ├── inicio.jpeg
       │   │   ├── productos.jpeg
-      │   │   └── reserva.jpeg
+      │   │   ├── reserva.jpeg
+      │   │   └── usuarios.png
       │   ├── logos
       │   │   ├── Cooperadora.png
       │   │   ├── eest1.webp
@@ -247,6 +249,7 @@ MST/
       ├── css/
       │   ├── administrador.css
       │   ├── inicio.css
+      │   ├── perfil.css
       │   ├── producto.css
       │   ├── sesion.css
       │   └── tienda.css

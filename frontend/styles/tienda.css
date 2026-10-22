@@ -90,33 +90,37 @@ body{
 	outline-offset: 2px;
 } 
 
-.main-nav a:nth-last-child(2), .main-nav a:last-child {
+.main-nav a[href$="formulario.html"], .main-nav a[href$="registro.html"] {
 	border: 1px solid #73c4ee;
 	border-radius: 999px;
 	padding: 11px 20px;
 }
 
-.main-nav a:nth-last-child(2) {
+.main-nav a[href$="formulario.html"] {
 	background: transparent;
 	color: #ffffff;
 }
 
-.main-nav a:last-child { 
+.main-nav a[href$="registro.html"] {
 	background: #65bced;
 	color: #ffffff;
 }
 
-.main-nav a:nth-last-child(2):hover,.main-nav a:nth-last-child(2):focus-visible,.main-nav a:last-child:hover,.main-nav a:last-child:focus-visible { 
+.main-nav a[href$="formulario.html"]:hover,
+.main-nav a[href$="formulario.html"]:focus-visible,
+.main-nav a[href$="registro.html"]:hover,
+.main-nav a[href$="registro.html"]:focus-visible {
 	border-bottom: 1px solid #ffffff;
 	color: #ffffff;
 	transform: translateY(-1px);
 }
 
-.main-nav a:nth-last-child(2):hover {
+.main-nav a[href$="formulario.html"]:hover {
 	background: rgba(101, 188, 237, .15);
 }
 
-.main-nav a:last-child:hover,.main-nav a:last-child:focus-visible {
+.main-nav a[href$="registro.html"]:hover,
+.main-nav a[href$="registro.html"]:focus-visible {
 	background: #8bd6f7;
 }
 
@@ -206,16 +210,14 @@ body{
 	.site-header.menu-open .main-nav {
 		display: flex;
 	}
-	.main-nav a,
-	.main-nav a:nth-last-child(2),
-	.main-nav a:last-child {
+	.main-nav a {
 		border: 0;
 		border-bottom: 1px solid rgba(245, 238, 221, .12);
 		border-radius: 8px;
 		padding: 13px 12px;
 		width: 100%;
 	}
-	.main-nav a:last-child {
+	.main-nav a[href$="registro.html"] {
 		border-bottom: 0;
 	}
 }
@@ -250,7 +252,57 @@ h1{
 	font-family: Georgia, serif;
 	font-size: clamp(32px, 4vw, 48px);
 	font-weight: normal;
+	margin: 0 0 24px;
+	text-align: center;
+}
+
+.catalogo-controles {
 	display: flex;
+	gap: 12px;
+	margin: 0 auto;
+	max-width: 720px;
+}
+
+.buscador-catalogo {
+	flex: 1 1 400px;
+}
+
+.buscador-catalogo input, .filtro-catalogo select {
+	background: #fff;
+	border: 1px solid #d7e0e4;
+	border-radius: 8px;
+	color: #183b56;
+	font: inherit;
+	min-height: 46px;
+	padding: 0 14px;
+	width: 100%;
+}
+
+.buscador-catalogo input:focus, .filtro-catalogo select:focus {
+	border-color: #7cbd42;
+	outline: 3px solid rgba(124, 189, 66, .2);
+}
+
+.filtro-catalogo {
+	flex: 0 1 230px;
+}
+
+.estado-catalogo {
+	color: #69747c;
+	font-size: 13px;
+	margin: 10px 0 0;
+	min-height: 19px;
+	text-align: center;
+}
+
+.visually-hidden {
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
 }
 
 .catalog-kicker {
@@ -289,8 +341,8 @@ h1{
 .los-productos > a > div{
 	background: #ffffff;
 	border: 1px solid #e4e7e8;
-	border-radius: 4px;
-	box-shadow: 0 8px 22px rgba(25, 59, 86, .08);
+	border-radius: 10px;
+	box-shadow: 0 5px 16px rgba(25, 59, 86, .1);
 	overflow: hidden;
 	position: relative;
 	text-align: left;
@@ -302,20 +354,19 @@ h1{
 }
 
 .los-productos > a > div:hover{
-	border-color: #8db2c4;
+	border-color: #cbd8c4;
 	transform: translateY(-3px);
-	box-shadow: 0 16px 28px rgba(66, 107, 129, .16);
+	box-shadow: 0 12px 24px rgba(25, 59, 86, .15);
 }
 
 .los-productos > a > div:focus-within {
-	border-color: #6e9bb1;
-	box-shadow: 0 16px 28px rgba(66, 107, 129, .16);
+	border-color: #7cbd42;
+	box-shadow: 0 0 0 3px rgba(124, 189, 66, .2);
 }
 
 .producto-imagen {
-	background: #edf1f3;
-	border-bottom: 1px solid #e4e7e8;
-	height: 285px;
+	aspect-ratio: 1;
+	background: #f3f5f2;
 	overflow: hidden;
 	position: relative;
 }
@@ -324,15 +375,11 @@ h1{
 	display: block;
 	height: 100%;
 	object-fit: contain;
-	padding: 18px;
 	width: 100%;
-	background: #edf1f3;
 }
 
-.cuadernillo .producto-imagen img,.remera .producto-imagen img,.chomba .producto-imagen img,.buzo .producto-imagen img {
-	object-fit: cover;
-	object-position: center;
-	padding: 0;
+.remera .producto-imagen img,.chomba .producto-imagen img,.buzo .producto-imagen img {
+	transform: scale(1.4);
 }
 
 .producto-favorito {
@@ -348,41 +395,74 @@ h1{
 
 .producto-detalle {
 	background: #fff;
-	min-height: 138px;
-	padding: 14px 14px 17px;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 12px 13px 13px;
 }
 
 .los-productos p{
 	color: #183b56;
-	font-size: 15px;
+	font-size: 13px;
 	margin: 0;
 }
 
 .producto-precio {
-	color: #080d12 !important;
-	font-family: Arial, sans-serif;
-	font-size: 17px !important;
-	font-weight: 700;
-	margin-bottom: 14px !important;
+	align-self: flex-end;
+	color: #222b32 !important;
+	font-size: 15px !important;
+	font-weight: 800;
 }
 
 .producto-nombre {
-	color: #101820 !important;
-	font-size: 17px !important;
-	line-height: 1.25;
+	color: #20272b !important;
+	font-size: 15px !important;
+	font-weight: 800;
+	line-height: 1.3;
 }
 
 .producto-nombre span {
 	color: #69747c;
 	display: block;
-	font-size: 13px;
-	margin-top: 5px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	margin-top: 4px;
 }
 
 .producto-categoria {
 	color: #7a858d !important;
-	font-size: 15px !important;
-	margin-top: 13px !important;
+	font-size: 11px !important;
+	margin-top: 6px !important;
+}
+
+.producto-pie {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 0;
+	padding-top: 8px;
+}
+
+.producto-accion {
+	align-items: center;
+	background: #3e6da3;
+	border-radius: 4px;
+	color: #fff;
+	display: flex;
+	font-size: 10px;
+	font-weight: 800;
+	justify-content: center;
+	letter-spacing: .45px;
+	min-height: 34px;
+	padding: 8px 12px;
+	text-align: center;
+	text-transform: uppercase;
+	transition: background .2s ease;
+}
+
+.los-productos > a:hover .producto-accion, .los-productos > a:focus-visible .producto-accion {
+	background: #3e6da3;
 }
 
 .pie-de-pag{
@@ -443,13 +523,16 @@ h1{
 		padding: 0 20px;
     }
 
-	.los-productos img{
-		height: 100%;
+	.catalogo-controles {
+		align-items: stretch;
+		flex-direction: column;
 	}
 
-	.producto-imagen {
-		height: 240px;
+	.buscador-catalogo,
+	.filtro-catalogo {
+		flex-basis: auto;
 	}
+
     nav ul{
         gap: 1.2rem;
         justify-content: center;
@@ -466,9 +549,6 @@ h1{
 		grid-template-columns: 1fr;
 	}
 
-	.producto-imagen {
-		height: min(82vw, 360px);
-	}
 }
 
 a:focus-visible, button:focus-visible{
