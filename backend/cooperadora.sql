@@ -31,6 +31,8 @@ CREATE TABLE `administradores` (
   `id_administrador` int(11) NOT NULL,
   `nombre` varchar(50) NOT NULL,
   `apellido` varchar(50) NOT NULL,
+  `dni` varchar(20) DEFAULT NULL,
+  `telefono` varchar(30) DEFAULT NULL,
   `email` varchar(100) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
   `fecha_registro` datetime NOT NULL DEFAULT current_timestamp(),
@@ -275,7 +277,8 @@ CREATE TABLE `variantes_producto` (
 --
 ALTER TABLE `administradores`
   ADD PRIMARY KEY (`id_administrador`),
-  ADD UNIQUE KEY `email` (`email`);
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `dni` (`dni`);
 
 --
 -- Indexes for table `categorias`

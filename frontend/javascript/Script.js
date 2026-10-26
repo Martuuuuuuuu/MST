@@ -237,7 +237,6 @@ const getProfileInitials = (user) => {
 	return `${firstName}${lastName}`.toUpperCase() || "U";
 };
 
-// Sustituye los enlaces de iniciar sesión y registrarse por el botón de perfil.
 const renderAuthenticatedMenu = (navigation, session) => {
 	navigation.querySelectorAll("a").forEach((link) => {
 		const href = link.getAttribute("href") || "";
@@ -253,7 +252,8 @@ const renderAuthenticatedMenu = (navigation, session) => {
 		}
 	});
 
-	if (!navigation.querySelector('a[href="administrador.html"]')) {
+	const esAdministrador = session.tipo === "administrador";
+	if (esAdministrador && !navigation.querySelector('a[href="administrador.html"]')) {
 		const panelLink = document.createElement("a");
 		panelLink.href = "administrador.html";
 		panelLink.textContent = "Panel";
@@ -262,7 +262,7 @@ const renderAuthenticatedMenu = (navigation, session) => {
 
 	if (!navigation.querySelector(".profile-menu")) {
 		const profileMenu = document.createElement("div");
-		const user = session.usuario || session;
+		const user = session.usuario || session.administrador || session;
 		profileMenu.className = "profile-menu";
 		profileMenu.innerHTML = `
 			<button class="profile-button" type="button" aria-label="Cuenta de ${escapeHtml(user.nombre || "usuario")}" title="${escapeHtml(user.nombre || "Mi perfil")}" aria-expanded="false" aria-controls="profile-panel">
@@ -280,18 +280,31 @@ const renderAuthenticatedMenu = (navigation, session) => {
 	const profileMenu = navigation.querySelector(".profile-menu");
 	const panelLink = navigation.querySelector('a[href="administrador.html"]');
 	const menuToggle = document.querySelector(".menu-toggle");
-	const mobileNavigation = window.matchMedia("(max-width: 1024px)");
 	const placeProfileMenu = () => {
-		if (mobileNavigation.matches && menuToggle) {
-			menuToggle.after(panelLink, profileMenu);
-		} else {
-			navigation.insertBefore(panelLink, profileMenu);
+		const isVerySmallScreen = window.matchMedia("(max-width: 500px)").matches;
+		const isHamburgerVisible = menuToggle
+			&& window.getComputedStyle(menuToggle).display !== "none";
+
+		if (isVerySmallScreen && isHamburgerVisible) {
 			navigation.append(profileMenu);
+			if (panelLink) {
+				navigation.insertBefore(panelLink, profileMenu);
+			}
+		} else if (isHamburgerVisible) {
+			if (panelLink && panelLink.parentElement !== navigation) {
+				navigation.append(panelLink);
+			}
+			menuToggle.after(profileMenu);
+		} else {
+			navigation.append(profileMenu);
+			if (panelLink) {
+				navigation.insertBefore(panelLink, profileMenu);
+			}
 		}
 	};
 
 	placeProfileMenu();
-	mobileNavigation.addEventListener("change", placeProfileMenu);
+	window.addEventListener("resize", placeProfileMenu);
 };
 
 // Escapa texto antes de insertarlo en el HTML creado dinámicamente.
@@ -313,11 +326,14 @@ const bindProfileMenu = (profileMenu, session) => {
 		profilePanel.hidden = isOpen;
 	});
 
-	profileMenu.querySelector('[data-profile-action="settings"]').addEventListener("click", () => {
-		openProfileDialog(session);
-		profilePanel.hidden = true;
-		profileButton.setAttribute("aria-expanded", "false");
-	});
+	const settingsButton = profileMenu.querySelector('[data-profile-action="settings"]');
+	if (settingsButton) {
+		settingsButton.addEventListener("click", () => {
+			openProfileDialog(session);
+			profilePanel.hidden = true;
+			profileButton.setAttribute("aria-expanded", "false");
+		});
+	}
 
 	profileMenu.querySelector('[data-profile-action="logout"]').addEventListener("click", () => {
 		// El backend destruye la sesión y devuelve a la página de inicio.
@@ -327,7 +343,7 @@ const bindProfileMenu = (profileMenu, session) => {
 
 // Muestra un formulario reutilizable para modificar la información del usuario.
 const openProfileDialog = async (session) => {
-	let user = session.usuario || session;
+	let user = session.usuario || session.administrador || session;
 
 	try {
 		const response = await fetch("../../backend/perfil.php", {

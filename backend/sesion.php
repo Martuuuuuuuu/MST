@@ -1,6 +1,6 @@
 <?php
 // Inicia la sesión existente para poder consultar al usuario actual.
-session_start();
+require_once 'iniciar_sesion.php';
 header('Content-Type: application/json; charset=utf-8');
 
 // Devuelve una respuesta JSON consistente para que el frontend pueda procesarla.
@@ -14,9 +14,40 @@ function responder(array $datos, int $codigo = 200): void
 // Si no hay una sesión activa, informamos al frontend que la persona no inició sesión.
 if (empty($_SESSION['tipo']) || empty($_SESSION['nombre'])) {
     responder(['autenticado' => false]);
+    
 }
 
 require_once 'conexion.php';
+
+if ($_SESSION['tipo'] === 'administrador') {
+    $emailAdministrador = (string) ($_SESSION['email'] ?? '');
+    $stmt = $pdo->prepare(
+        'SELECT id_administrador, nombre, apellido, email
+         FROM administradores
+         WHERE id_administrador = :id AND email = :email AND activo = 1'
+    );
+    $stmt->execute([
+        ':id' => $_SESSION['id_administrador'] ?? 0,
+        ':email' => $emailAdministrador
+    ]);
+    $administrador = $stmt->fetch();
+
+    if (!$administrador) {
+        session_unset();
+        session_destroy();
+        responder(['autenticado' => false]);
+    }
+
+    responder([
+        'autenticado' => true,
+        'tipo' => 'administrador',
+        'administrador' => $administrador
+    ]);
+}
+
+if ($_SESSION['tipo'] !== 'usuario') {
+    responder(['autenticado' => false]);
+}
 
 // Entregamos únicamente los datos públicos y editables del usuario autenticado.
 $stmt = $pdo->prepare(

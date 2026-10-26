@@ -205,13 +205,34 @@
 	color: #ffffff;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1024px) {
 	.profile-menu {
-		width: 100%;
+		align-self: center;
+		margin-left: 10px;
+		width: auto;
 	}
 
 	.profile-button {
 		justify-content: center;
+		width: auto;
+	}
+
+	.profile-panel {
+		position: absolute;
+		right: 0;
+		width: max-content;
+	}
+}
+
+@media (max-width: 500px) {
+	.profile-menu {
+		align-self: stretch;
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.profile-button {
+		justify-content: flex-start;
 		width: 100%;
 	}
 

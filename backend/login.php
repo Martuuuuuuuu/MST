@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once 'iniciar_sesion.php';
 require_once 'conexion.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -8,6 +8,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($email === '' || $password === '') {
         header("Location: ../frontend/html/formulario.html?error=Completá todos los campos.");
+        exit;
+    }
+
+    $stmt = $pdo->prepare(
+        'SELECT id_administrador, nombre, apellido, email, password_hash
+         FROM administradores
+         WHERE email = :email AND activo = 1'
+    );
+    $stmt->execute(['email' => $email]);
+    $administrador = $stmt->fetch();
+
+    if ($administrador) {
+        if (!password_verify($password, $administrador['password_hash'])) {
+            header("Location: ../frontend/html/formulario.html?error=Email o contraseña incorrectos.");
+            exit;
+        }
+
+        session_regenerate_id(true);
+        $_SESSION = [];
+        $_SESSION['tipo'] = 'administrador';
+        $_SESSION['id_administrador'] = $administrador['id_administrador'];
+        $_SESSION['nombre'] = $administrador['nombre'];
+        $_SESSION['apellido'] = $administrador['apellido'];
+        $_SESSION['email'] = $administrador['email'];
+
+        header("Location: ../frontend/html/inicio.html");
         exit;
     }
 

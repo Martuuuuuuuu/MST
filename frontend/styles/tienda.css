@@ -124,6 +124,14 @@ body{
 	background: #8bd6f7;
 }
 
+.main-nav a.current {
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid #f5eedd;
+	border-radius: 0;
+	padding: 8px 2px 7px;
+}
+
 .menu-toggle {
 	background: transparent;
 	border: 1px solid rgba(245, 238, 221, .7);

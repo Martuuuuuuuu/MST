@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
-    <link rel="stylesheet" href="../styles/administrador.css?v=19">
-    <script src="../javascript/administrador.js?v=11" defer></script>
+    <link rel="stylesheet" href="../styles/administrador.css?v=20">
+    <script src="../javascript/administrador.js?v=12" defer></script>
 </head>
 <body class="panel-pendiente">
     <header class="encabezado-movil">
@@ -409,19 +409,76 @@
             <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No se encontraron productos con esos filtros.</p>
         </section>
 
-        <section id="usuarios" class="seccion" hidden>
-            <div class="titulo-seccion">
-                <p class="sobrelinea">GESTIÓN DE USUARIOS</p>
-                <h1>Usuarios</h1>
-                <p class="bajada">Administrá los usuarios registrados en la cooperadora.</p>
-            </div>
-            <article class="tarjeta aviso-seccion">
-                <span></span>
-                <div>
-                    <h2>Gestión de usuarios</h2>
-                    <p>Acá se podrán consultar los usuarios registrados.</p>
+        <section id="usuarios" class="seccion" hidden aria-labelledby="titulo-usuarios">
+            <div class="productos-encabezado">
+                <div class="titulo-seccion">
+                    <p class="sobrelinea">GESTIÓN DE USUARIOS</p>
+                    <h1 id="titulo-usuarios">Usuarios</h1>
+                    <p class="bajada">Administrá las cuentas registradas en la cooperadora.</p>
                 </div>
-            </article>
+                <div class="acciones-catalogo acciones-usuarios">
+                    <label class="buscador-productos buscador-usuarios">
+                        <span class="sr-only">Buscar usuarios</span>
+                        <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+                        <input id="buscar-usuarios" type="search" placeholder="Buscar por nombre, DNI o email..." autocomplete="off">
+                    </label>
+                    <div class="filtro-productos-contenedor filtro-usuarios-contenedor">
+                        <button id="boton-filtros-usuarios" class="boton-filtros" type="button" aria-expanded="false" aria-controls="opciones-filtros-usuarios">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+                            <span id="etiqueta-filtro-usuarios">Todos los estados</span>
+                            <svg class="flecha-filtros" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+                        </button>
+                        <div id="opciones-filtros-usuarios" class="opciones-filtros-productos" role="group" aria-label="Filtrar usuarios por estado" hidden>
+                            <button type="button" class="opcion-filtro-producto seleccionada" data-estado-filtro="todos" aria-pressed="true">Todos los estados</button>
+                            <button type="button" class="opcion-filtro-producto" data-estado-filtro="activos" aria-pressed="false">Activos</button>
+                            <button type="button" class="opcion-filtro-producto" data-estado-filtro="inactivos" aria-pressed="false">Inactivos</button>
+                        </div>
+                    </div>
+                    <button id="actualizar-usuarios" class="boton-agregar boton-actualizar-usuarios" type="button">
+                        <span aria-hidden="true">↻</span>
+                        <span>Actualizar</span>
+                    </button>
+                </div>
+            </div>
+            <div class="indicadores indicadores-usuarios" aria-label="Resumen de usuarios">
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Usuarios registrados</span>
+                        <span class="icono-tarjeta azul" aria-hidden="true">U</span>
+                    </div>
+                    <strong id="total-usuarios">—</strong>
+                    <small>Total de cuentas</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera">
+                        <span>Cuentas activas</span>
+                        <span class="icono-tarjeta verde" aria-hidden="true">✓</span>
+                    </div>
+                    <strong id="usuarios-activos">—</strong>
+                    <small>Con acceso habilitado</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Cuentas inactivas</span><span class="icono-tarjeta naranja" aria-hidden="true">–</span></div>
+                    <strong id="usuarios-inactivos">—</strong>
+                    <small>Con acceso inactivo</small>
+                </article>
+            </div>
+            <div class="tabla-productos-contenedor tabla-usuarios-contenedor">
+                <table class="tabla-usuarios">
+                    <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">DNI</th>
+                            <th scope="col">Contacto</th>
+                            <th scope="col">Fecha de registro</th>
+                            <th scope="col">Estado de cuenta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-usuarios-admin"></tbody>
+                </table>
+                <p id="estado-usuarios" class="estado-usuarios" role="status" aria-live="polite">Ingresá a esta sección para cargar los usuarios.</p>
+            </div>
+            <p id="sin-resultados-usuarios" class="sin-resultados-productos" role="status" hidden>No se encontraron usuarios con esos filtros.</p>
         </section>
 
         <section id="configuracion" class="seccion" hidden>

@@ -10,7 +10,7 @@ const autenticarPanel = async () => {
 		}
 
 		const session = await response.json();
-		if (!session.autenticado) {
+		if (!session.autenticado || session.tipo !== "administrador") {
 			window.location.replace("inicio.html");
 			return;
 		}
@@ -91,6 +91,140 @@ opcionesMenu.forEach((opcion) => {
 
 document.querySelectorAll("[data-ir]").forEach((enlace) => {
 	enlace.addEventListener("click", () => mostrarSeccion(enlace.dataset.ir));
+});
+
+// Gestión de usuarios (estado de habilitación de la cuenta, sin presencia en línea).
+const listaUsuariosAdmin = document.querySelector("#lista-usuarios-admin");
+const buscarUsuarios = document.querySelector("#buscar-usuarios");
+const estadoUsuarios = document.querySelector("#estado-usuarios");
+const opcionesFiltrosUsuarios = document.querySelector("#opciones-filtros-usuarios");
+const botonFiltrosUsuarios = document.querySelector("#boton-filtros-usuarios");
+const etiquetaFiltroUsuarios = document.querySelector("#etiqueta-filtro-usuarios");
+const botonActualizarUsuarios = document.querySelector("#actualizar-usuarios");
+let usuariosAdmin = [];
+let estadoFiltroUsuarios = "todos";
+let usuariosCargados = false;
+
+const normalizarTextoUsuario = (valor) => String(valor ?? "")
+	.normalize("NFD")
+	.replace(/[\u0300-\u036f]/g, "")
+	.toLocaleLowerCase("es")
+	.trim();
+
+const renderizarUsuariosAdmin = () => {
+	if (!listaUsuariosAdmin) return;
+	listaUsuariosAdmin.replaceChildren();
+	const busqueda = normalizarTextoUsuario(buscarUsuarios?.value);
+	let visibles = 0;
+
+	usuariosAdmin.forEach((usuario) => {
+		const cuentaActiva = Number(usuario.activo) === 1;
+		const coincideEstado = estadoFiltroUsuarios === "todos"
+			|| (estadoFiltroUsuarios === "activos" && cuentaActiva)
+			|| (estadoFiltroUsuarios === "inactivos" && !cuentaActiva);
+		const texto = normalizarTextoUsuario([usuario.nombre, usuario.apellido, usuario.dni, usuario.email, usuario.telefono].join(" "));
+		if (!coincideEstado || !texto.includes(busqueda)) return;
+		const fila = document.createElement("tr");
+		const identidadCelda = document.createElement("td");
+		const identidad = document.createElement("div");
+		identidad.className = "usuario-tabla";
+		const avatar = document.createElement("span");
+		avatar.className = "avatar-usuario";
+		avatar.setAttribute("aria-hidden", "true");
+		avatar.textContent = `${usuario.nombre?.charAt(0) || ""}${usuario.apellido?.charAt(0) || ""}`.toLocaleUpperCase("es");
+		const datos = document.createElement("span");
+		const nombre = document.createElement("strong");
+		nombre.textContent = `${usuario.nombre || ""} ${usuario.apellido || ""}`.trim();
+		const email = document.createElement("small");
+		email.textContent = usuario.email || "";
+		datos.append(nombre, email);
+		identidad.append(avatar, datos);
+		identidadCelda.append(identidad);
+
+		const dniCelda = document.createElement("td");
+		dniCelda.textContent = usuario.dni || "—";
+		const contactoCelda = document.createElement("td");
+		contactoCelda.textContent = usuario.telefono || "—";
+		const fechaCelda = document.createElement("td");
+		const fecha = new Date(String(usuario.fecha_registro || "").replace(" ", "T"));
+		fechaCelda.textContent = Number.isNaN(fecha.getTime()) ? "—" : new Intl.DateTimeFormat("es-AR", { dateStyle: "medium" }).format(fecha);
+		const estadoCelda = document.createElement("td");
+		const insignia = document.createElement("span");
+		insignia.className = `etiqueta-tabla estado-usuario ${cuentaActiva ? "activo" : "inactivo"}`;
+		insignia.textContent = cuentaActiva ? "Activo" : "Inactivo";
+		estadoCelda.append(insignia);
+		fila.append(identidadCelda, dniCelda, contactoCelda, fechaCelda, estadoCelda);
+		listaUsuariosAdmin.append(fila);
+		visibles += 1;
+	});
+
+	if (document.querySelector("#sin-resultados-usuarios")) {
+		document.querySelector("#sin-resultados-usuarios").hidden = !usuariosCargados || visibles > 0;
+	}
+	if (estadoUsuarios) estadoUsuarios.hidden = usuariosCargados;
+};
+
+const cargarUsuariosAdmin = async (forzar = false) => {
+	if (!listaUsuariosAdmin || (!forzar && usuariosCargados)) return;
+	if (estadoUsuarios) {
+		estadoUsuarios.textContent = "Cargando usuarios...";
+		estadoUsuarios.hidden = false;
+	}
+	if (botonActualizarUsuarios) botonActualizarUsuarios.disabled = true;
+
+	try {
+		const response = await fetch("../../backend/usuarios_admin.php", {
+			credentials: "same-origin",
+			headers: { Accept: "application/json" }
+		});
+		const resultado = await response.json();
+		if (!response.ok || !resultado.ok || !Array.isArray(resultado.usuarios)) {
+			throw new Error(resultado.mensaje || `La consulta respondió con estado ${response.status}.`);
+		}
+		usuariosAdmin = resultado.usuarios;
+		usuariosCargados = true;
+		document.querySelector("#total-usuarios").textContent = String(usuariosAdmin.length);
+		document.querySelector("#usuarios-activos").textContent = String(usuariosAdmin.filter((usuario) => Number(usuario.activo) === 1).length);
+		document.querySelector("#usuarios-inactivos").textContent = String(usuariosAdmin.filter((usuario) => Number(usuario.activo) !== 1).length);
+		renderizarUsuariosAdmin();
+	} catch (error) {
+		console.error("No se pudieron cargar los usuarios del panel.", error);
+		if (estadoUsuarios) {
+			estadoUsuarios.textContent = "No se pudieron cargar los usuarios. Revisá tu conexión e intentá actualizar.";
+			estadoUsuarios.hidden = false;
+		}
+	} finally {
+		if (botonActualizarUsuarios) botonActualizarUsuarios.disabled = false;
+	}
+};
+
+opcionesMenu.forEach((opcion) => {
+	if (opcion.dataset.seccion === "usuarios") opcion.addEventListener("click", () => cargarUsuariosAdmin());
+});
+
+buscarUsuarios?.addEventListener("input", renderizarUsuariosAdmin);
+botonActualizarUsuarios?.addEventListener("click", () => cargarUsuariosAdmin(true));
+
+botonFiltrosUsuarios?.addEventListener("click", () => {
+	if (!opcionesFiltrosUsuarios) return;
+	const abrir = opcionesFiltrosUsuarios.hidden;
+	opcionesFiltrosUsuarios.hidden = !abrir;
+	botonFiltrosUsuarios.setAttribute("aria-expanded", String(abrir));
+});
+
+opcionesFiltrosUsuarios?.querySelectorAll("[data-estado-filtro]").forEach((opcion) => {
+	opcion.addEventListener("click", () => {
+		estadoFiltroUsuarios = opcion.dataset.estadoFiltro;
+		if (etiquetaFiltroUsuarios) etiquetaFiltroUsuarios.textContent = opcion.textContent.trim();
+		opcionesFiltrosUsuarios.querySelectorAll("[data-estado-filtro]").forEach((otraOpcion) => {
+			const seleccionada = otraOpcion === opcion;
+			otraOpcion.classList.toggle("seleccionada", seleccionada);
+			otraOpcion.setAttribute("aria-pressed", String(seleccionada));
+		});
+		opcionesFiltrosUsuarios.hidden = true;
+		botonFiltrosUsuarios?.setAttribute("aria-expanded", "false");
+		renderizarUsuariosAdmin();
+	});
 });
 
 // Filtro de productos
