@@ -35,9 +35,15 @@
             <button class="opcion-menu seleccionada" type="button" data-seccion="inicio" aria-current="page">
                 <img src="../img/iconos/inicio.jpeg" class="menu-icon" alt="" aria-hidden="true">Inicio
             </button>
-            <button class="opcion-menu" type="button" data-seccion="productos">
+            <button class="opcion-menu" type="button" data-seccion="productos" aria-expanded="false" aria-controls="subsecciones-productos">
                 <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="" aria-hidden="true">Productos
             </button>
+            <div id="subsecciones-productos" class="subopciones-menu" role="group" aria-label="Categorías de productos" hidden>
+                <button type="button" data-categoria-producto="botiquin" aria-pressed="false">Botiquín</button>
+                <button type="button" data-categoria-producto="limpieza" aria-pressed="false">Limpieza</button>
+                <button type="button" data-categoria-producto="ropa" aria-pressed="false">Ropa</button>
+                <button type="button" data-categoria-producto="utiles" aria-pressed="false">Útiles</button>
+            </div>
             <button class="opcion-menu" type="button" data-seccion="analiticas">
                 <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">Analíticas
             </button>
@@ -216,7 +222,7 @@
                 <div class="titulo-seccion">
                     <p class="sobrelinea">CATÁLOGO</p>
                     <h1>Productos</h1>
-                    <p class="bajada">Administrá los artículos de la cooperadora.</p>
+                    <p id="descripcion-categoria-productos" class="bajada" aria-live="polite">Administrá y consultá todos los artículos de la cooperadora.</p>
                 </div>
                 <div class="acciones-catalogo">
                     <label class="buscador-productos">
@@ -224,19 +230,6 @@
                         <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
                         <input id="buscar-productos" type="search" placeholder="Buscar productos..." autocomplete="off">
                     </label>
-                    <div class="filtro-productos-contenedor">
-                        <button id="boton-filtros-productos" class="boton-filtros" type="button" aria-expanded="false" aria-controls="opciones-filtros-productos">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
-                            <span class="etiqueta-filtro-producto">Categorías</span>
-                            <svg class="flecha-filtros" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
-                        </button>
-                        <div id="opciones-filtros-productos" class="opciones-filtros-productos" role="group" aria-label="Filtrar por categoría" hidden>
-                            <button type="button" class="opcion-filtro-producto seleccionada" data-categoria-filtro="todas" aria-pressed="true">Categorías</button>
-                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="ropa" aria-pressed="false">Ropa</button>
-                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="cuadernos" aria-pressed="false">Cuadernos</button>
-                            <button type="button" class="opcion-filtro-producto" data-categoria-filtro="utiles" aria-pressed="false">Útiles</button>
-                        </div>
-                    </div>
                     <button id="abrir-form-producto" class="boton-agregar" type="button">
                         <span class="boton-agregar-icono" aria-hidden="true">+</span>
                         <span>Agregar producto</span>
@@ -312,8 +305,10 @@
                     <label>Stock<input name="stock" type="number" min="0" step="1" placeholder="Sin dato"></label>
                     <label>Categoría
                         <select name="categoria" required>
+                            <option value="botiquin">Botiquín</option>
+                            <option value="limpieza">Limpieza</option>
                             <option value="ropa">Indumentaria</option>
-                            <option value="cuadernos">cuadernos</option>
+                            <option value="cuadernos">Cuadernos</option>
                             <option value="utiles">Útiles escolares</option>
                         </select>
                     </label>
@@ -331,7 +326,8 @@
                     </div>
                 </form>
             </dialog>
-            <div class="tabla-productos-contenedor">
+            <p id="resumen-productos" class="resumen-productos" role="status" aria-live="polite"></p>
+            <div id="tabla-productos-contenedor" class="tabla-productos-contenedor">
                 <table class="tabla-productos">
                     <thead>
                         <tr>
@@ -346,7 +342,7 @@
                         <tr data-producto data-id="cuaderno" data-categoria="cuadernos" data-nombre="Cuaderno de comunicados" data-precio="10000" data-stock="24" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/cuadernoComunicados1.jpeg" alt="cuaderno de comunicados EEST N°1">
+                                    <img src="../img/productos/material_didactico/cuadernoComunicados1.jpeg" alt="cuaderno de comunicados EEST N°1">
                                     <div><h2>Cuaderno de comunicados</h2><span class="producto-tipo">cuadernos</span></div>
                                 </div>
                             </td>
@@ -355,10 +351,58 @@
                             <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
                             <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
                         </tr>
+                        <tr data-producto data-id="cuaderno" data-categoria="utiles" data-nombre="Lapicera EEST N°1" data-precio="5000" data-stock="30" data-disponibilidad="consultar">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/utiles/cuaderno_lengua.png" alt="">
+                                    <div><h2>Cuaderno de lengua y Literatura</h2><span class="producto-tipo">Útiles escolares</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$17.500</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">30 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="goma" data-categoria="utiles" data-nombre="Goma de borrar pizzini" data-precio="3000" data-stock="15" data-disponibilidad="consultar">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/utiles/goma.png" alt="goma">
+                                    <div><h2>Goma de borrar pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 3.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">15 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Agotado</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="lapices_colores" data categoria="utiles" data-nombre="pack de lapices de colores de pizzini" data-precio="8500" data-stock="20" data-disponibilidad="consultar">
+                            <td data-label="producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/utiles/lapiz_colores.png" alt="lapices de colores">
+                                    <div><h2>Pack de lápices de colores de pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-producto data-id="lapiz_mecanico" data-categoria="utiles" data-nombre="Lapiz mecanico pizzini" data-precio="6000" data-stock="10" data-disponibilidad="consultar">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/utiles/lapiz_mecanico.png" alt="lapiz mecanico">
+                                    <div><h2>Lápiz mecánico pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-producto data-id="tablero_tecnico" data-categoria="utiles" data-nombre="tablero tecnico" data-precio="40000" data-stock="25" data-disponibilidad="consultar">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/utiles/tablero_tecnico.png" alt="tablero tecnico pizzini">
+                                    <div><h2>Tablero Tecnico pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
+                                </div>
+                            </td>
+                        </tr>
                         <tr data-producto data-id="remera" data-categoria="ropa" data-nombre="Remera EEST N°1" data-precio="15000" data-stock="18" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/remera1.jpeg" alt="">
+                                    <img src="../img/productos/ropa/remera1.jpeg" alt="">
                                     <div><h2>Remera EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
                                 </div>
                             </td>
@@ -370,7 +414,7 @@
                         <tr data-producto data-id="chomba" data-categoria="ropa" data-nombre="Chomba EEST N°1" data-precio="20000" data-stock="12" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/remeracortazul1.jpeg" alt="">
+                                    <img src="../img/productos/ropa/remeracortazul1.jpeg" alt="">
                                     <div><h2>remera corta azul EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
                                 </div>
                             </td>
@@ -382,7 +426,7 @@
                         <tr data-producto data-id="remera-blanca" data-categoria="ropa" data-nombre="Remera corta blanca EEST N°1" data-precio="20000" data-stock="" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/remeracortablanca1.jpeg" alt="">
+                                    <img src="../img/productos/ropa/remeracortablanca1.jpeg" alt="">
                                     <div><h2>Remera corta blanca EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
                                 </div>
                             </td>
@@ -394,7 +438,7 @@
                         <tr data-producto data-id="buzo" data-categoria="ropa" data-nombre="Buzo EEST N°1" data-precio="30000" data-stock="8" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/Buzo1.jpeg" alt="">
+                                    <img src="../img/productos/ropa/Buzo1.jpeg" alt="">
                                     <div><h2>Buzo EEST N°1</h2><span class="producto-tipo">Indumentaria</span></div>
                                 </div>
                             </td>
@@ -406,7 +450,7 @@
                     </tbody>
                 </table>
             </div>
-            <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No se encontraron productos con esos filtros.</p>
+            <p id="sin-resultados-productos" class="sin-resultados-productos" role="status" hidden>No hay productos en esta categoría o no coinciden con la búsqueda.</p>
         </section>
 
         <section id="usuarios" class="seccion" hidden aria-labelledby="titulo-usuarios">

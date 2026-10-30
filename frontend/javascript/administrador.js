@@ -36,6 +36,8 @@ window.addEventListener("pageshow", (event) => {
 
 const opcionesMenu = document.querySelectorAll(".opcion-menu[data-seccion]");
 const secciones = document.querySelectorAll(".seccion");
+const botonMenuProductos = document.querySelector('.opcion-menu[data-seccion="productos"]');
+const subseccionesMenuProductos = document.querySelector("#subsecciones-productos");
 const alternarMenuLateral = document.querySelector(".alternar-menu-lateral");
 const cerrarMenuLateral = document.querySelector(".cerrar-menu-lateral");
 const fondoMenuLateral = document.querySelector(".fondo-menu-lateral");
@@ -81,11 +83,19 @@ function mostrarSeccion(nombreSeccion) {
 		seccion.classList.toggle("visible", visible);
 		seccion.hidden = !visible;
 	});
+
+	const mostrarSubseccionesProductos = nombreSeccion === "productos";
+	if (subseccionesMenuProductos) subseccionesMenuProductos.hidden = !mostrarSubseccionesProductos;
+	botonMenuProductos?.setAttribute("aria-expanded", String(mostrarSubseccionesProductos));
 }
 
 opcionesMenu.forEach((opcion) => {
 	opcion.addEventListener("click", () => {
 		mostrarSeccion(opcion.dataset.seccion);
+		if (opcion.dataset.seccion === "productos") {
+			if (buscadorProductos) buscadorProductos.value = "";
+			seleccionarCategoriaProductos("todas");
+		}
 	});
 });
 
@@ -229,52 +239,73 @@ opcionesFiltrosUsuarios?.querySelectorAll("[data-estado-filtro]").forEach((opcio
 
 // Filtro de productos
 const buscadorProductos = document.querySelector("#buscar-productos");
-const botonFiltrosProductos = document.querySelector("#boton-filtros-productos");
-const opcionesFiltrosProductos = document.querySelector("#opciones-filtros-productos");
-const etiquetaFiltroProductos = botonFiltrosProductos?.querySelector(".etiqueta-filtro-producto");
+const descripcionCategoriaProductos = document.querySelector("#descripcion-categoria-productos");
+const resumenProductos = document.querySelector("#resumen-productos");
+const tablaProductosContenedor = document.querySelector("#tabla-productos-contenedor");
+const etiquetasCategoriasProductos = {
+    botiquin: "Botiquín",
+    material_didactico: "Material didáctico",
+    limpieza: "Limpieza",
+    ropa: "Ropa",
+    utiles: "Útiles"
+};
+const equivalenciasCategoriasProductos = {
+    botiquin: ["botiquin"],
+    material_didactico: ["material_didactico"],
+    limpieza: ["limpieza"],
+    ropa: ["ropa"],
+    utiles: ["utiles", "cuadernos"]
+};
 let categoriaFiltroProductos = "todas";
 
-if (buscadorProductos && botonFiltrosProductos && etiquetaFiltroProductos && opcionesFiltrosProductos) {
-    const filtrarProductos = () => {
-        const busqueda = buscadorProductos.value.trim().toLocaleLowerCase("es");
-        let productosVisibles = 0;
+const filtrarProductos = () => {
+    const busqueda = buscadorProductos?.value.trim().toLocaleLowerCase("es") || "";
+    let productosVisibles = 0;
 
-        document.querySelectorAll("[data-producto]").forEach((producto) => {
-            const textoProducto = `${producto.dataset.nombre || ""} ${producto.textContent}`.toLocaleLowerCase("es");
-            const coincideBusqueda = textoProducto.includes(busqueda);
-            const coincideCategoria = categoriaFiltroProductos === "todas" || producto.dataset.categoria === categoriaFiltroProductos;
-            producto.hidden = !(coincideBusqueda && coincideCategoria);
-            if (!producto.hidden) productosVisibles += 1;
-        });
+    document.querySelectorAll("[data-producto]").forEach((producto) => {
+        const textoProducto = `${producto.dataset.nombre || ""} ${producto.textContent}`.toLocaleLowerCase("es");
+        const coincideBusqueda = textoProducto.includes(busqueda);
+        const categoriasAceptadas = equivalenciasCategoriasProductos[categoriaFiltroProductos] || [];
+        const coincideCategoria = categoriaFiltroProductos === "todas" || categoriasAceptadas.includes(producto.dataset.categoria);
+        producto.hidden = !(coincideBusqueda && coincideCategoria);
+        if (!producto.hidden) productosVisibles += 1;
+    });
 
-        const avisoSinResultados = document.querySelector("#sin-resultados-productos");
-        if (avisoSinResultados) avisoSinResultados.hidden = productosVisibles > 0;
-    };
+    const avisoSinResultados = document.querySelector("#sin-resultados-productos");
+    const hayProductosVisibles = productosVisibles > 0;
+    if (tablaProductosContenedor) tablaProductosContenedor.hidden = !hayProductosVisibles;
+    if (avisoSinResultados) avisoSinResultados.hidden = hayProductosVisibles;
+    if (resumenProductos) resumenProductos.hidden = !hayProductosVisibles;
+    if (resumenProductos) {
+        const cantidad = productosVisibles === 1 ? "1 producto" : `${productosVisibles} productos`;
+        const categoria = categoriaFiltroProductos === "todas" ? "" : ` en ${etiquetasCategoriasProductos[categoriaFiltroProductos]}`;
+        resumenProductos.textContent = `Mostrando ${cantidad}${categoria}.`;
+    }
+    if (descripcionCategoriaProductos) {
+        descripcionCategoriaProductos.textContent = categoriaFiltroProductos === "todas"
+            ? "Administrá y consultá todos los artículos de la cooperadora."
+            : `Productos de la categoría ${etiquetasCategoriasProductos[categoriaFiltroProductos]}.`;
+    }
+};
 
+function seleccionarCategoriaProductos(categoria) {
+    if (categoria !== "todas" && !Object.hasOwn(equivalenciasCategoriasProductos, categoria)) return;
+    categoriaFiltroProductos = categoria;
+    subseccionesMenuProductos?.querySelectorAll("[data-categoria-producto]").forEach((opcion) => {
+        opcion.setAttribute("aria-pressed", String(opcion.dataset.categoriaProducto === categoria));
+    });
     filtrarProductos();
-
-    buscadorProductos.addEventListener("input", filtrarProductos);
-    botonFiltrosProductos.addEventListener("click", () => {
-        const abrir = opcionesFiltrosProductos.hidden;
-        opcionesFiltrosProductos.hidden = !abrir;
-        botonFiltrosProductos.setAttribute("aria-expanded", String(abrir));
-    });
-
-    opcionesFiltrosProductos.querySelectorAll("[data-categoria-filtro]").forEach((opcion) => {
-        opcion.addEventListener("click", () => {
-            categoriaFiltroProductos = opcion.dataset.categoriaFiltro;
-            etiquetaFiltroProductos.textContent = opcion.textContent.trim();
-            opcionesFiltrosProductos.querySelectorAll("[data-categoria-filtro]").forEach((otraOpcion) => {
-                const seleccionada = otraOpcion === opcion;
-                otraOpcion.classList.toggle("seleccionada", seleccionada);
-                otraOpcion.setAttribute("aria-pressed", String(seleccionada));
-            });
-            opcionesFiltrosProductos.hidden = true;
-            botonFiltrosProductos.setAttribute("aria-expanded", "false");
-            filtrarProductos();
-        });
-    });
 }
+
+subseccionesMenuProductos?.querySelectorAll("[data-categoria-producto]").forEach((opcion) => {
+    opcion.addEventListener("click", () => {
+        mostrarSeccion("productos");
+        seleccionarCategoriaProductos(opcion.dataset.categoriaProducto);
+    });
+});
+
+buscadorProductos?.addEventListener("input", filtrarProductos);
+filtrarProductos();
 
 // Formulario de edición de productos
 const listaProductosAdmin = document.querySelector("#lista-productos-admin");
@@ -283,9 +314,12 @@ const formularioEdicionProducto = document.querySelector("#form-editar-producto"
 const estadoEdicionProducto = document.querySelector("#estado-edicion-producto");
 const claveCatalogoAdmin = "mst-catalogo-admin";
 const nombresCategoriaAdmin = {
-    ropa: "Indumentaria",
+    ropa: "Ropa",
     cuadernos: "Útiles escolares",
-    utiles: "Útiles escolares"
+    utiles: "Útiles escolares",
+    botiquin: "Botiquín",
+    material_didactico: "Material didáctico",
+    limpieza: "Limpieza"
 };
 const nombresDisponibilidadAdmin = {
     consulta: "A consultar",
