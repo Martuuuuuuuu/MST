@@ -39,13 +39,16 @@
                 <img src="../img/iconos/productos.jpeg" class="menu-icon" alt="" aria-hidden="true">Productos
             </button>
             <div id="subsecciones-productos" class="subopciones-menu" role="group" aria-label="Categorías de productos" hidden>
-                <button type="button" data-categoria-producto="botiquin" aria-pressed="false">Botiquín</button>
+                <button type="button" data-categoria-producto="botiquin" aria-pressed="false">Medicina</button>
                 <button type="button" data-categoria-producto="limpieza" aria-pressed="false">Limpieza</button>
                 <button type="button" data-categoria-producto="ropa" aria-pressed="false">Ropa</button>
                 <button type="button" data-categoria-producto="utiles" aria-pressed="false">Útiles</button>
             </div>
             <button class="opcion-menu" type="button" data-seccion="analiticas">
                 <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">Analíticas
+            </button>
+            <button class="opcion-menu" type="button" data-seccion="finanzas">
+                <img src="../img/iconos/finanzas.png" class="menu-icon icono-finanzas" alt="" aria-hidden="true">Finanzas
             </button>
             <button class="opcion-menu" type="button" data-seccion="reservas">
                 <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">Reservas
@@ -256,6 +259,8 @@
                                 <option value="ropa">Ropa</option>
                                 <option value="cuadernos">Cuadernos</option>
                                 <option value="utiles">Útiles</option>
+                                    <option value="botiquin">Medicina</option>
+                                    <option value="limpieza">Limpieza</option>
                             </select>
                         </label>
                     </div>
@@ -305,7 +310,7 @@
                     <label>Stock<input name="stock" type="number" min="0" step="1" placeholder="Sin dato"></label>
                     <label>Categoría
                         <select name="categoria" required>
-                            <option value="botiquin">Botiquín</option>
+                            <option value="botiquin">Medicina</option>
                             <option value="limpieza">Limpieza</option>
                             <option value="ropa">Indumentaria</option>
                             <option value="cuadernos">Cuadernos</option>
@@ -342,7 +347,7 @@
                         <tr data-producto data-id="cuaderno" data-categoria="cuadernos" data-nombre="Cuaderno de comunicados" data-precio="10000" data-stock="24" data-disponibilidad="consulta">
                             <td data-label="Producto">
                                 <div class="producto-tabla">
-                                    <img src="../img/productos/material_didactico/cuadernoComunicados1.jpeg" alt="cuaderno de comunicados EEST N°1">
+                                    <img src="../img/productos/utiles/cuadernoComunicados1.jpeg" alt="cuaderno de comunicados EEST N°1">
                                     <div><h2>Cuaderno de comunicados</h2><span class="producto-tipo">cuadernos</span></div>
                                 </div>
                             </td>
@@ -382,6 +387,10 @@
                                     <div><h2>Pack de lápices de colores de pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
                                 </div>
                             </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 8.500</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">20 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
                         </tr>
                         <tr data-producto data-id="lapiz_mecanico" data-categoria="utiles" data-nombre="Lapiz mecanico pizzini" data-precio="6000" data-stock="10" data-disponibilidad="consultar">
                             <td data-label="Producto">
@@ -390,6 +399,10 @@
                                     <div><h2>Lápiz mecánico pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
                                 </div>
                             </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 6.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">10 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
                         </tr>
                         <tr data-producto data-id="tablero_tecnico" data-categoria="utiles" data-nombre="tablero tecnico" data-precio="40000" data-stock="25" data-disponibilidad="consultar">
                             <td data-label="Producto">
@@ -398,6 +411,10 @@
                                     <div><h2>Tablero Tecnico pizzini</h2><span class="producto-tipo">Útiles escolares</span></div>
                                 </div>
                             </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 40.000</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">25 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
                         </tr>
                         <tr data-producto data-id="remera" data-categoria="ropa" data-nombre="Remera EEST N°1" data-precio="15000" data-stock="18" data-disponibilidad="consulta">
                             <td data-label="Producto">
@@ -445,6 +462,126 @@
                             <td data-label="Precio"><strong class="precio-tabla">$ 30.000</strong></td>
                             <td data-label="Stock"><span class="stock-tabla">8 u.</span></td>
                             <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="medicina-alcohol" data-categoria="botiquin" data-nombre="Alcohol etílico" data-precio="3500" data-stock="20" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/medicina/alcohol_etilico.png" alt="Alcohol etílico">
+                                    <div><h2>Alcohol etílico</h2><span class="producto-tipo">Medicina</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 3.500</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">20 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="medicina-algodon" data-categoria="botiquin" data-nombre="Algodón" data-precio="2500" data-stock="18" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/medicina/algodon.png" alt="Algodón">
+                                    <div><h2>Algodón</h2><span class="producto-tipo">Medicina</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 2.500</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">18 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="medicina-curitas" data-categoria="botiquin" data-nombre="Curitas" data-precio="1800" data-stock="30" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/medicina/curitas.png" alt="Curitas">
+                                    <div><h2>Curitas</h2><span class="producto-tipo">Medicina</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 1.800</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">30 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="medicina-gasa" data-categoria="botiquin" data-nombre="Gasas estériles" data-precio="2200" data-stock="25" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/medicina/gasa.png" alt="Gasas estériles">
+                                    <div><h2>Gasas estériles</h2><span class="producto-tipo">Medicina</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 2.200</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">25 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="medicina-tafirol" data-categoria="botiquin" data-nombre="Tafirol" data-precio="4200" data-stock="16" data-disponibilidad="consulta">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/medicina/tafirol.png" alt="Tafirol">
+                                    <div><h2>Tafirol</h2><span class="producto-tipo">Medicina</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 4.200</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">16 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">A consultar</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="limpieza-cif" data-categoria="limpieza" data-nombre="Detergente CIF" data-precio="5500" data-stock="14" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/limpieza/detergente_cif.png" alt="Detergente CIF">
+                                    <div><h2>Detergente CIF</h2><span class="producto-tipo">Limpieza</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 5.500</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">14 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="limpieza-lavandina" data-categoria="limpieza" data-nombre="Lavandina" data-precio="2800" data-stock="22" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/limpieza/lavandina.png" alt="Lavandina">
+                                    <div><h2>Lavandina</h2><span class="producto-tipo">Limpieza</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 2.800</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">22 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="limpieza-lysoform" data-categoria="limpieza" data-nombre="Lysoform" data-precio="6200" data-stock="12" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/limpieza/lysoform.png" alt="Lysoform">
+                                    <div><h2>Lysoform</h2><span class="producto-tipo">Limpieza</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 6.200</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">12 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="limpieza-papel" data-categoria="limpieza" data-nombre="Papel higiénico Elegante" data-precio="4800" data-stock="26" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/limpieza/papel_elegante .png" alt="Papel higiénico Elegante">
+                                    <div><h2>Papel higiénico Elegante</h2><span class="producto-tipo">Limpieza</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 4.800</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">26 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
+                            <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
+                        </tr>
+                        <tr data-producto data-id="limpieza-trapo" data-categoria="limpieza" data-nombre="Trapo de piso" data-precio="3200" data-stock="19" data-disponibilidad="disponible">
+                            <td data-label="Producto">
+                                <div class="producto-tabla">
+                                    <img src="../img/productos/limpieza/trapo_piso.png" alt="Trapo de piso">
+                                    <div><h2>Trapo de piso</h2><span class="producto-tipo">Limpieza</span></div>
+                                </div>
+                            </td>
+                            <td data-label="Precio"><strong class="precio-tabla">$ 3.200</strong></td>
+                            <td data-label="Stock"><span class="stock-tabla">19 u.</span></td>
+                            <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla">Disponible</span></td>
                             <td data-label="Acciones"><button class="editar-producto" type="button" data-editar-producto>Editar</button></td>
                         </tr>
                     </tbody>
@@ -566,6 +703,21 @@
                 <div>
                     <h2>Gestión de reservas</h2>
                     <p>Acá se podrán consultar y actualizar las reservas realizadas.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="finanzas" class="seccion" hidden>
+            <div class="titulo-seccion">
+                <p class="sobrelinea">INGRESOS Y GASTOS</p>
+                <h1>Finanzas</h1>
+                <p class="bajada">Consultá el movimiento económico de la cooperadora.</p>
+            </div>
+            <article class="tarjeta aviso-seccion">
+                <span>$</span>
+                <div>
+                    <h2>Gestión financiera</h2>
+                    <p>Acá se podrán consultar los ingresos, gastos y balances.</p>
                 </div>
             </article>
         </section>

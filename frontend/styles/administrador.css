@@ -172,6 +172,11 @@ button,a {
     mix-blend-mode: screen;
 }
 
+.menu-icon.icono-finanzas {
+    height: 24px;
+    width: 24px;
+}
+
 .administrador {
     margin-top: auto;
     border-top: 1px solid #29405d;
@@ -1045,6 +1050,7 @@ button,a {
         grid-column: auto;
     }
 }
+
 
 .boton-agregar:focus-visible {
     outline: 3px solid #9bb8ff;

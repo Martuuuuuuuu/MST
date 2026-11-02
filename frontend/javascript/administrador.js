@@ -242,8 +242,8 @@ const buscadorProductos = document.querySelector("#buscar-productos");
 const descripcionCategoriaProductos = document.querySelector("#descripcion-categoria-productos");
 const resumenProductos = document.querySelector("#resumen-productos");
 const tablaProductosContenedor = document.querySelector("#tabla-productos-contenedor");
-const etiquetasCategoriasProductos = {
-    botiquin: "Botiquín",
+git const etiquetasCategoriasProductos = {
+    botiquin: "Medicina",
     material_didactico: "Material didáctico",
     limpieza: "Limpieza",
     ropa: "Ropa",
@@ -255,6 +255,19 @@ const equivalenciasCategoriasProductos = {
     limpieza: ["limpieza"],
     ropa: ["ropa"],
     utiles: ["utiles", "cuadernos"]
+};
+const nombresCategoriaAdmin = {
+    ropa: "Ropa",
+    cuadernos: "Útiles escolares",
+    utiles: "Útiles escolares",
+    botiquin: "Medicina",
+    material_didactico: "Material didáctico",
+    limpieza: "Limpieza"
+};
+const nombresDisponibilidadAdmin = {
+    consulta: "A consultar",
+    disponible: "Disponible",
+    agotado: "Agotado"
 };
 let categoriaFiltroProductos = "todas";
 
@@ -313,19 +326,6 @@ const dialogoEditarProducto = document.querySelector("#dialogo-editar-producto")
 const formularioEdicionProducto = document.querySelector("#form-editar-producto");
 const estadoEdicionProducto = document.querySelector("#estado-edicion-producto");
 const claveCatalogoAdmin = "mst-catalogo-admin";
-const nombresCategoriaAdmin = {
-    ropa: "Ropa",
-    cuadernos: "Útiles escolares",
-    utiles: "Útiles escolares",
-    botiquin: "Botiquín",
-    material_didactico: "Material didáctico",
-    limpieza: "Limpieza"
-};
-const nombresDisponibilidadAdmin = {
-    consulta: "A consultar",
-    disponible: "Disponible",
-    agotado: "Agotado"
-};
 let filaProductoEnEdicion = null;
 let cambiosCatalogoAdmin = [];
 
