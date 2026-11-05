@@ -59,7 +59,8 @@ INSERT INTO `categorias` (`id_categoria`, `nombre`, `descripcion`) VALUES
 (1, 'Remera corta', 'Remera institucional de manga corta'),
 (2, 'Remera larga', 'Remera institucional de manga larga'),
 (3, 'Chomba', 'Chomba institucional'),
-(4, 'Buzo', 'Buzo institucional');
+(4, 'Buzo', 'Buzo institucional'),
+(5, 'Útiles escolares', 'Materiales y útiles escolares');
 
 -- --------------------------------------------------------
 
@@ -188,6 +189,12 @@ CREATE TABLE `productos` (
   `fecha_alta` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+INSERT INTO `productos` (`id_producto`, `id_categoria`, `nombre`, `descripcion`, `activo`) VALUES
+(1, 1, 'Remera EEST1 algodón', 'Remera institucional de algodón', 1),
+(2, 4, 'Buzo EEST N°1', 'Buzo institucional de algodón frisado', 1),
+(3, 1, 'Remera manga corta azul', 'Remera corta institucional azul', 1),
+(4, 5, 'Cuaderno ciclo lectivo 2027', 'Cuaderno de comunicaciones ciclo lectivo 2027', 1);
+
 -- --------------------------------------------------------
 
 --
@@ -267,6 +274,35 @@ CREATE TABLE `variantes_producto` (
   `id_talle` int(11) DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `variantes_producto` (`id_variante`, `id_producto`, `id_material`, `id_color`, `id_talle`, `activo`) VALUES
+(1, 1, 1, 2, 2, 1), (2, 1, 1, 2, 3, 1),
+(3, 1, 1, 2, 4, 1), (4, 1, 1, 2, 5, 1),
+(5, 2, 1, 2, 2, 1), (6, 2, 1, 2, 3, 1),
+(7, 2, 1, 2, 4, 1), (8, 2, 1, 2, 5, 1),
+(9, 3, 1, 2, 2, 1), (10, 3, 1, 2, 3, 1),
+(11, 3, 1, 2, 4, 1), (12, 3, 1, 2, 5, 1),
+(13, 3, 1, 1, 2, 1), (14, 3, 1, 1, 3, 1),
+(15, 3, 1, 1, 4, 1), (16, 3, 1, 1, 5, 1),
+(17, 4, NULL, NULL, NULL, 1);
+
+INSERT INTO `precios` (`id_precio`, `id_variante`, `precio`, `fecha_desde`) VALUES
+(1, 1, 15000, NOW()), (2, 2, 15000, NOW()),
+(3, 3, 15000, NOW()), (4, 4, 15000, NOW()),
+(5, 5, 30000, NOW()), (6, 6, 30000, NOW()),
+(7, 7, 30000, NOW()), (8, 8, 30000, NOW()),
+(9, 9, 20000, NOW()), (10, 10, 20000, NOW()),
+(11, 11, 20000, NOW()), (12, 12, 20000, NOW()),
+(13, 13, 20000, NOW()), (14, 14, 20000, NOW()),
+(15, 15, 20000, NOW()), (16, 16, 20000, NOW()),
+(17, 17, 10000, NOW());
+
+INSERT INTO `stock` (`id_variante`, `cantidad`) VALUES
+(1, 20), (2, 20), (3, 20), (4, 20),
+(5, 10), (6, 10), (7, 10), (8, 10),
+(9, 20), (10, 20), (11, 20), (12, 20),
+(13, 20), (14, 20), (15, 20), (16, 20),
+(17, 50);
 
 --
 -- Indexes for dumped tables
@@ -529,4 +565,3 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-
