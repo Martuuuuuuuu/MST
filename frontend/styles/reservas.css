@@ -1,0 +1,176 @@
+.reservation-cart-button{
+    align-items: center;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    height: 46px;
+    justify-content: center;
+    margin-left: 8px;
+    position: relative;
+    width: 46px;
+}
+
+.catalog-hero{
+    align-items:center;
+    display:flex;
+    justify-content:space-between;
+    max-width:1120px;
+    position:relative;
+    width:100%;
+}
+
+.catalog-hero .reservation-cart-button{
+    background:#fff;
+    border-color:#d7e0e4;
+    box-shadow:0 8px 22px rgba(7,54,94,.12);
+    flex:0 0 auto;
+    margin-left:0;
+}
+
+.catalog-hero .reservation-cart-button img{
+    height:25px;
+    object-fit:contain;
+    width:25px;
+}
+
+.reservation-cart-button:hover,
+.reservation-cart-button:focus-visible{
+    background: rgba(255,255,255,.22);
+}
+
+.reservation-cart-count{
+    align-items: center;
+    background: #d62828;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    color: #fff;
+    display: flex;
+    font-size: 11px;
+    font-weight: 800;
+    height: 20px;
+    justify-content: center;
+    min-width: 20px;
+    padding: 0 4px;
+    position: absolute;
+    right: -5px;
+    top: -5px;
+}
+
+.reservation-cart-count[hidden]{ display:none; }
+.reservation-cart-open{ overflow:hidden; }
+
+.reservation-cart-backdrop{
+    align-items: stretch;
+    background: rgba(7,54,94,.42);
+    display: flex;
+    inset: 0;
+    justify-content: flex-end;
+    position: fixed;
+    z-index: 1000;
+}
+
+.reservation-cart-backdrop[hidden]{ display:none; }
+
+.reservation-cart-panel{
+    background: #fff;
+    box-shadow: -20px 0 50px rgba(7,54,94,.18);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 430px;
+    padding: 26px;
+    width: 100%;
+}
+
+.reservation-cart-header{
+    align-items: flex-start;
+    border-bottom: 1px solid #e2e8ee;
+    display:flex;
+    justify-content:space-between;
+    padding-bottom:18px;
+}
+
+.reservation-cart-eyebrow{
+    color:#93887A;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.reservation-cart-header h2{ color:#07365e; font-family:Georgia,serif; font-size:30px; margin-top:3px; }
+.reservation-cart-close{ background:none;border:0;color:#07365e;cursor:pointer;font-size:32px;line-height:1; }
+.reservation-cart-content{ flex:1; overflow-y:auto; padding:18px 0; }
+.reservation-cart-footer{ border-top:1px solid #e2e8ee; padding-top:18px; }
+.reservation-cart-footer > div{ align-items:center; display:flex; justify-content:space-between; margin-bottom:14px; }
+.reservation-cart-footer span{ color:#637583; }
+.reservation-cart-total{ color:#07365e; font-size:20px; }
+
+.reservation-confirm-button{
+    background:#07365e;
+    border:0;
+    border-radius:8px;
+    color:#fff;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:800;
+    min-height:48px;
+    width:100%;
+}
+.reservation-confirm-button:hover{ background:#165881; }
+.reservation-confirm-button:disabled{ cursor:not-allowed; opacity:.5; }
+
+.reservation-cart-item{
+    align-items:center;
+    border-bottom:1px solid #edf1f4;
+    display:grid;
+    gap:14px;
+    grid-template-columns:82px 1fr auto;
+    padding:14px 0;
+}
+.reservation-cart-item img{ background:#f3f6f7;border-radius:10px;height:82px;object-fit:contain;width:82px; }
+.reservation-cart-item-info h3{ color:#07365e;font-size:16px;margin-bottom:5px; }
+.reservation-cart-item-info p{ color:#637583;font-size:13px;line-height:1.5; }
+.reservation-cart-item-info strong{ color:#07365e;display:block;margin-top:5px; }
+.reservation-item-remove{ align-self:start;background:none;border:0;color:#8b9095;cursor:pointer;font-size:24px; }
+.reservation-cart-unit-price{ color:#637583;display:block;font-size:12px;margin-top:3px; }
+.reservation-cart-empty{ color:#637583;text-align:center;padding:60px 10px; }
+.reservation-cart-empty span{ display:block;font-size:36px;margin-bottom:10px; }
+.reservation-cart-empty h3{ color:#07365e;margin-bottom:8px; }
+
+.reservation-schedule-backdrop{
+    align-items:center;
+    background:rgba(7,54,94,.48);
+    display:flex;
+    inset:0;
+    justify-content:center;
+    padding:20px;
+    position:fixed;
+    z-index:1100;
+}
+.reservation-schedule-backdrop[hidden]{ display:none; }
+.reservation-schedule-dialog{
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 24px 60px rgba(7,54,94,.25);
+    max-width:380px;
+    padding:26px;
+    width:100%;
+}
+.reservation-schedule-dialog h2{ color:#07365e;font-family:Georgia,serif;margin-bottom:8px; }
+.reservation-schedule-dialog p{ color:#637583;margin-bottom:18px; }
+.reservation-schedule-dialog label{ color:#07365e;display:block;font-weight:700;margin-top:12px; }
+.reservation-schedule-dialog input{ border:1px solid #ccd7df;border-radius:8px;font:inherit;margin-top:6px;min-height:42px;padding:8px 10px;width:100%; }
+.reservation-schedule-error{ color:#b42318;display:block;min-height:18px;margin-top:10px; }
+.reservation-schedule-actions{ display:flex;gap:10px;margin-top:18px; }
+.reservation-schedule-actions button{ border-radius:8px;cursor:pointer;font-family:inherit;font-weight:800;min-height:42px;width:50%; }
+.reservation-schedule-cancel{ background:#fff;border:1px solid #ccd7df;color:#07365e; }
+.reservation-schedule-confirm{ background:#07365e;border:1px solid #07365e;color:#fff; }
+
+@media (max-width:720px){
+    .reservation-cart-button{ height:42px; margin-left:auto; width:42px; }
+    .reservation-cart-panel{ max-width:none; padding:20px; }
+}

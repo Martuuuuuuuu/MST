@@ -185,13 +185,7 @@ MST/
 │   │   ├── carpeta_sofia_v1.0.0.pdf
 │   │   ├── carpeta_thiago_v1.0.0.pdf
 │   │   └── carpeta_martina_v1.0.0.pdf
-│   ├──Manuales/
-│   │   ├── Manual_Usuario_v1.0.0.pdf
-│   │   └── Manual_Programador_v1.0.0.pdf
 │   ├── disenos/
-│   │   ├── afiche
-│   │   ├── triptico
-│   │   ├── tech_card
 │   │   ├── diagrama_flujo
 │   │   └── diagrama_gantt
 │   └──CHANGELOG.md

@@ -7,22 +7,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles/producto.css">
-    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/producto.css?v=18">
+    <link rel="stylesheet" href="../styles/perfil.css?v=18">
     <script src="../javascript/carrusel_producto.js" defer></script>
-    <script src="../javascript/Script.js?v=15" defer></script>
+    <script src="../javascript/Script.js?v=22" defer></script>
     <style>
     .carousel {
         position: relative;
-        width: min(380px, 100%);
-        max-width: 350px;
-        height: 430px;
+        width: min(600px, 100%);
+        max-width: 500px;
+        height: 500px;
         margin: 0 auto;
         overflow: hidden;
-        border-radius: 12px;
-        background: #ffffff;
-        border: 1px solid #BDB3A3;
-        box-shadow: 0 0 0 1px rgba(25, 29, 100, 0.08);
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
 
     .carousel-track {
@@ -39,10 +39,10 @@
         height: 100%;
         flex: 0 0 100%;
         display: block;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
         box-sizing: border-box;
-        background: #ffffff;
+        background: transparent;
     }
 
     /* Flechas */
@@ -142,10 +142,10 @@
         <div class="imagen">
             <div class="carousel">
                 <div class="carousel-track" id="track">
-                    <img src="../img/productos/remeracortazul1.jpeg" data-azul="../img/productos/remeracortazul1.jpeg" data-blanco="../img/productos/remeracortablanca1.jpeg" alt="Chomba EEST lado: frente">
-                    <img src="../img/productos/remeracortazul2.jpeg" data-azul="../img/productos/remeracortazul2.jpeg" data-blanco="../img/productos/remeracortablanca2.jpeg" alt="Chomba EEST lado: lateral derecho">
-                    <img src="../img/productos/remeracortazul3.jpeg" data-azul="../img/productos/remeracortazul3.jpeg" data-blanco="../img/productos/remeracortablanca3.jpeg" alt="Chomba EEST lado: lateral izquierdo">
-                    <img src="../img/productos/remeracortazul4.jpeg" data-azul="../img/productos/remeracortazul4.jpeg" data-blanco="../img/productos/remeracortablanca4.jpeg" alt="Chomba EEST lado: atrás">
+                    <img src="../img/productos/ropa/remeracortazul1.jpeg" data-azul="../img/productos/ropa/remeracortazul1.jpeg" data-blanco="../img/productos/ropa/remeracortablanca1.jpeg" alt="Chomba EEST lado: frente">
+                    <img src="../img/productos/ropa/remeracortazul2.jpeg" data-azul="../img/productos/ropa/remeracortazul2.jpeg" data-blanco="../img/productos/ropa/remeracortablanca2.jpeg" alt="Chomba EEST lado: lateral derecho">
+                    <img src="../img/productos/ropa/remeracortazul3.jpeg" data-azul="../img/productos/ropa/remeracortazul3.jpeg" data-blanco="../img/productos/ropa/remeracortablanca3.jpeg" alt="Chomba EEST lado: lateral izquierdo">
+                    <img src="../img/productos/ropa/remeracortazul4.jpeg" data-azul="../img/productos/ropa/remeracortazul4.jpeg" data-blanco="../img/productos/ropa/remeracortablanca4.jpeg" alt="Chomba EEST lado: atrás">
                 </div>
                 <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
                 <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
@@ -154,7 +154,7 @@
     </div>
         <div class="info">
             <span class="categoria">Indumentaria</span>
-            <h1>remera manga corta EEST1 algodón</h1>
+            <h1>remera manga corta </h1>
             <span class="precio">$ 20.000</span>
             <p class="descripcion-producto">
                 remera corta de algodón de la institucion de color azul
@@ -176,10 +176,16 @@
                                 <option>XL</option>
                             </select>
                         </label>
-                        <label for="cantidad-chomba">Cantidad <input id="cantidad-chomba" type="number" min="1" value="1"></label>
+                        <label for="cantidad-chomba">Cantidad <input id="cantidad-chomba" type="number" min="1" max="2" value="1"></label>
                     </div>
                 </div>
             </div>
+            <ul class="detalles">
+                <li><span>Tela</span><span>Algodón frisado</span></li>
+                <li><span>Talles</span><span>S · M · L · XL</span></li>
+                <li><span>Color</span><span>Azul </span></li>
+                <li><span>Entrega</span><span>En la institucion</span></li>
+            </ul>
             <a class="boton-reserva" href="">Reservar</a>
         </div>
     </section>

@@ -68,6 +68,330 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 });
 
+// Limita la cantidad de cada producto en su apartado de la tienda.
+document.addEventListener("DOMContentLoaded", () => {
+	const productQuantityInputs = document.querySelectorAll('input[id^="cantidad-"][type="number"]');
+
+	productQuantityInputs.forEach((input) => {
+		const normalizeQuantity = () => {
+			const parsedValue = Number.parseInt(input.value, 10);
+			const quantity = Number.isFinite(parsedValue) ? parsedValue : 1;
+			input.value = String(Math.min(2, Math.max(1, quantity)));
+		};
+
+		input.addEventListener("input", normalizeQuantity);
+		input.addEventListener("change", normalizeQuantity);
+	});
+});
+
+// Buscador y filtro del catálogo
+document.addEventListener("DOMContentLoaded", () => {
+	const searchInput = document.querySelector("#buscador-catalogo");
+	const categorySelect = document.querySelector("#filtro-catalogo");
+	const products = [...document.querySelectorAll(".los-productos > a")];
+	const status = document.querySelector("#estado-catalogo");
+
+	if (!searchInput || !categorySelect || !products.length) {
+		return;
+	}
+
+	const filterProducts = () => {
+		const query = searchInput.value.trim().toLocaleLowerCase("es");
+		const category = categorySelect.value;
+		let visibleCount = 0;
+
+		products.forEach((product) => {
+			const text = product.textContent.toLocaleLowerCase("es");
+			const productCategory = product.querySelector(".producto-categoria")?.textContent
+				.trim()
+				.toLocaleLowerCase("es") || "";
+			const matchesSearch = !query || text.includes(query);
+			const matchesCategory = category === "todas" || productCategory === category;
+			const isVisible = matchesSearch && matchesCategory;
+			product.hidden = !isVisible;
+			if (isVisible) visibleCount += 1;
+		});
+
+		status.textContent = visibleCount === products.length
+			? ""
+			: `${visibleCount} producto${visibleCount === 1 ? "" : "s"} encontrado${visibleCount === 1 ? "" : "s"}`;
+	};
+
+	searchInput.addEventListener("input", filterProducts);
+	categorySelect.addEventListener("change", filterProducts);
+});
+
+// Reserva y carrito de productos
+(() => {
+	const storageKey = "mst-reserva-carrito";
+	const confirmedKey = "mst-reservas-confirmadas";
+
+	const loadArray = (key) => {
+		try {
+			const value = JSON.parse(localStorage.getItem(key));
+			return Array.isArray(value) ? value : [];
+		} catch {
+			return [];
+		}
+	};
+
+	const saveArray = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+	const currency = new Intl.NumberFormat("es-AR", {
+		style: "currency",
+		currency: "ARS",
+		maximumFractionDigits: 0
+	});
+
+	const parsePrice = (value) => Number(String(value || "").replace(/[^0-9]/g, "")) || 0;
+	let cart = loadArray(storageKey);
+
+	const ensureStyles = () => {
+		if (document.querySelector('link[data-mst-reserva-styles]')) {
+			return;
+		}
+		const stylesheet = document.createElement("link");
+		stylesheet.rel = "stylesheet";
+		stylesheet.href = "../styles/reservas.css?v=17";
+		stylesheet.dataset.mstReservaStyles = "true";
+		document.head.append(stylesheet);
+	};
+
+	const createCartUI = () => {
+		if (!document.querySelector(".site-header")) {
+			return;
+		}
+
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = "reservation-cart-button";
+		button.setAttribute("aria-label", "Abrir carrito de reservas");
+		button.innerHTML = '<img src="../img/iconos/carrito_compra.png" alt="" aria-hidden="true"><span class="reservation-cart-count">0</span>';
+
+		const catalogHero = document.querySelector(".catalog-hero");
+		if (!catalogHero) {
+			return;
+		}
+		catalogHero.append(button);
+
+		const backdrop = document.createElement("div");
+		backdrop.className = "reservation-cart-backdrop";
+		backdrop.hidden = true;
+		backdrop.innerHTML = `
+			<aside class="reservation-cart-panel" role="dialog" aria-modal="true" aria-labelledby="reservation-cart-title">
+				<div class="reservation-cart-header">
+					<div>
+						<span class="reservation-cart-eyebrow">Cooperadora</span>
+						<h2 id="reservation-cart-title">Mis reservas</h2>
+					</div>
+					<button class="reservation-cart-close" type="button" aria-label="Cerrar carrito">&times;</button>
+				</div>
+				<div class="reservation-cart-content"></div>
+				<div class="reservation-cart-footer">
+					<div><span>Total estimado</span><strong class="reservation-cart-total">$ 0</strong></div>
+					<button class="reservation-confirm-button" type="button">Confirmar reserva</button>
+				</div>
+			</aside>`;
+		document.body.append(backdrop);
+		const scheduleBackdrop = document.createElement("div");
+		scheduleBackdrop.className = "reservation-schedule-backdrop";
+		scheduleBackdrop.hidden = true;
+		scheduleBackdrop.innerHTML = `
+			<div class="reservation-schedule-dialog" role="dialog" aria-modal="true" aria-labelledby="reservation-schedule-title">
+				<h2 id="reservation-schedule-title">Fecha de retiro</h2>
+				<p>Elegí cuándo vas a retirar tu pedido.</p>
+				<label>Fecha <input type="date" class="reservation-schedule-date" required></label>
+				<label>Hora <input type="time" class="reservation-schedule-time" required></label>
+				<small class="reservation-schedule-error" role="alert"></small>
+				<div class="reservation-schedule-actions">
+					<button type="button" class="reservation-schedule-cancel">Cancelar</button>
+					<button type="button" class="reservation-schedule-confirm">Confirmar pedido</button>
+				</div>
+			</div>`;
+		document.body.append(scheduleBackdrop);
+
+		const closeSchedule = () => {
+			scheduleBackdrop.hidden = true;
+		};
+		scheduleBackdrop.querySelector(".reservation-schedule-cancel").addEventListener("click", closeSchedule);
+		scheduleBackdrop.addEventListener("click", (event) => {
+			if (event.target === scheduleBackdrop) closeSchedule();
+		});
+
+		button.addEventListener("click", () => {
+			renderCart();
+			backdrop.hidden = false;
+			document.body.classList.add("reservation-cart-open");
+			backdrop.querySelector(".reservation-cart-close").focus();
+		});
+
+		const closeCart = () => {
+			backdrop.hidden = true;
+			document.body.classList.remove("reservation-cart-open");
+			button.focus();
+		};
+		backdrop.querySelector(".reservation-cart-close").addEventListener("click", closeCart);
+		backdrop.addEventListener("click", (event) => {
+			if (event.target === backdrop) closeCart();
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && !backdrop.hidden) closeCart();
+		});
+
+		backdrop.querySelector(".reservation-confirm-button").addEventListener("click", () => {
+			if (!cart.length) return;
+			const dateInput = scheduleBackdrop.querySelector(".reservation-schedule-date");
+			const today = new Date();
+			const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+			dateInput.min = localToday;
+			dateInput.value = dateInput.value || localToday;
+			scheduleBackdrop.querySelector(".reservation-schedule-error").textContent = "";
+			scheduleBackdrop.hidden = false;
+			dateInput.focus();
+		});
+
+		scheduleBackdrop.querySelector(".reservation-schedule-confirm").addEventListener("click", () => {
+			const date = scheduleBackdrop.querySelector(".reservation-schedule-date").value;
+			const time = scheduleBackdrop.querySelector(".reservation-schedule-time").value;
+			const error = scheduleBackdrop.querySelector(".reservation-schedule-error");
+			if (!date || !time) {
+				error.textContent = "Completá la fecha y la hora de retiro.";
+				return;
+			}
+			const confirmed = loadArray(confirmedKey);
+			saveArray(confirmedKey, [...confirmed, ...cart.map((item) => ({
+				...item,
+				reservedAt: new Date().toISOString(),
+				pickupDate: date,
+				pickupTime: time,
+				status: "Pendiente"
+			}))]);
+			cart = [];
+			saveArray(storageKey, cart);
+			renderCart();
+			updateBadge();
+			closeSchedule();
+			const content = backdrop.querySelector(".reservation-cart-content");
+			content.innerHTML = '<div class="reservation-cart-empty"><span>✓</span><h3>Reserva realizada</h3><p>Tu reserva fue registrada correctamente.</p></div>';
+			backdrop.querySelector(".reservation-confirm-button").hidden = true;
+		});
+	};
+
+	const updateBadge = () => {
+		const count = document.querySelector(".reservation-cart-count");
+		const button = document.querySelector(".reservation-cart-button");
+		if (!count || !button) return;
+		count.textContent = String(cart.length);
+		count.hidden = cart.length === 0;
+		button.setAttribute("aria-label", `Abrir carrito de reservas, ${cart.length} producto${cart.length === 1 ? "" : "s"}`);
+	};
+
+	const renderCart = () => {
+		const content = document.querySelector(".reservation-cart-content");
+		const confirm = document.querySelector(".reservation-confirm-button");
+		const total = document.querySelector(".reservation-cart-total");
+		if (!content || !confirm || !total) return;
+		confirm.hidden = false;
+		updateBadge();
+
+		if (!cart.length) {
+			content.innerHTML = '<div class="reservation-cart-empty"><span>🛒</span><h3>Tu carrito está vacío</h3><p>Elegí un producto para realizar una reserva.</p></div>';
+			total.textContent = currency.format(0);
+			confirm.disabled = true;
+			return;
+		}
+
+		confirm.disabled = false;
+		content.innerHTML = "";
+		let sum = 0;
+		cart.forEach((item, index) => {
+			sum += item.price * item.quantity;
+			const row = document.createElement("article");
+			row.className = "reservation-cart-item";
+			const details = [
+				item.talle ? `Talle: ${item.talle}` : "",
+				item.color ? `Color: ${item.color}` : "",
+				`Cantidad: ${item.quantity}`
+		 ].filter(Boolean).join(" · ");
+			row.innerHTML = `
+				<img src="${item.image}" alt="">
+				<div class="reservation-cart-item-info">
+					<h3></h3>
+					<p>${details}</p>
+					<strong class="reservation-cart-item-total">${currency.format(item.price * item.quantity)}</strong>
+				</div>
+				<button type="button" class="reservation-item-remove" aria-label="Eliminar ${item.name}" data-index="${index}">&times;</button>`;
+			row.querySelector("h3").textContent = item.name;
+			if (item.quantity > 1) {
+				const unitPrice = document.createElement("span");
+				unitPrice.className = "reservation-cart-unit-price";
+				unitPrice.textContent = `${currency.format(item.price)} por unidad`;
+				row.querySelector(".reservation-cart-item-total").after(unitPrice);
+			}
+			content.append(row);
+		});
+		total.textContent = currency.format(sum);
+		content.querySelectorAll(".reservation-item-remove").forEach((button) => {
+			button.addEventListener("click", () => {
+				cart.splice(Number(button.dataset.index), 1);
+				saveArray(storageKey, cart);
+				renderCart();
+			});
+		});
+	};
+
+	const getSelectedColor = () => {
+		const activeColor = document.querySelector(".color-btn.activo");
+		if (activeColor?.dataset.color) return activeColor.dataset.color;
+		const details = [...document.querySelectorAll(".detalles li")].find((item) =>
+			item.firstElementChild?.textContent.trim().toLowerCase() === "color"
+		);
+		return details?.lastElementChild?.textContent.trim() || "";
+	};
+
+	const addCurrentProduct = (event) => {
+		event.preventDefault();
+		const ficha = document.querySelector(".ficha-producto");
+		if (!ficha) return;
+
+		const quantityInput = ficha.querySelector('input[id^="cantidad-"]');
+		const sizeSelect = ficha.querySelector('select[id^="talle-"]');
+		const product = {
+			id: `${location.pathname.split("/").pop()}-${Date.now()}`,
+			name: ficha.querySelector("h1")?.textContent.trim() || "Producto",
+			price: parsePrice(ficha.querySelector(".precio")?.textContent),
+			quantity: Math.min(2, Math.max(1, Number.parseInt(quantityInput?.value, 10) || 1)),
+			talle: sizeSelect?.value || "",
+			color: getSelectedColor(),
+			image: ficha.querySelector(".carousel-track img")?.getAttribute("src") || "",
+			page: location.href
+		};
+
+		cart.push(product);
+		saveArray(storageKey, cart);
+		updateBadge();
+		renderCart();
+	};
+
+	document.addEventListener("DOMContentLoaded", () => {
+		ensureStyles();
+		createCartUI();
+		updateBadge();
+		renderCart();
+		document.querySelectorAll(".boton-reserva").forEach((button) => {
+			button.addEventListener("click", addCurrentProduct);
+		});
+		document.querySelectorAll(".color-btn").forEach((button) => {
+			button.addEventListener("click", () => {
+				document.querySelectorAll(".color-btn").forEach((item) => item.classList.remove("activo"));
+				button.classList.add("activo");
+				const label = document.querySelector("#colorSeleccionado");
+				if (label) label.textContent = button.dataset.color;
+			});
+		});
+	});
+})();
+
 // Seccion de opiniones
 const opinionsStorageKey = "mst-opiniones";
 const opinionsResetKey = "mst-opiniones-reset10";

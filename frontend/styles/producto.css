@@ -146,8 +146,10 @@ nav a:focus-visible{
 .site-header.menu-open .menu-toggle span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
 
 .volver{
-    display: inline-block;
-    margin: 24px 6% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 24px max(24px, calc((100% - 1180px) / 2)) 0;
     font-family: 'Nunito', Arial, sans-serif;
     font-weight: 600;
     font-size: 15px;
@@ -160,44 +162,45 @@ nav a:focus-visible{
 .ficha-producto{
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: clamp(28px, 4vw, 48px);
+    align-items: flex-end;
+    gap: clamp(28px, 4vw, 52px);
     max-width: 1180px;
-    margin: 28px auto 70px;
-    padding: clamp(30px, 4vw, 44px);
-    background: #ffffff;
-    border-radius: 16px;
-    border: 1px solid #D7DCE4;
-    box-shadow: 0 14px 34px rgba(14, 20, 28, 0.08);
+    margin: 20px auto 70px;
+    padding: 0 clamp(24px, 4vw, 44px);
 }
 
 .ficha-producto .imagen{
-    flex: 1 1 360px;
-    background: transparent;
-    border-radius: 12px;
-    border: none;
+    flex: 0 1 520px;
+    align-self: flex-start;
     box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
+    height: auto;
+    min-height: 0;
     padding: 0;
+    background: transparent;
 }
 
-.ficha-producto .imagen img{
+.ficha-producto .imagen .carousel-track img{
+    max-width: none;
     width: 100%;
-    max-width: 200px;
-    height: auto;
+    height: 100%;
     object-fit: contain;
+    transform: scale(.92);
+    mix-blend-mode: multiply;
 }
 
 .ficha-producto .info{
     flex: 1 1 320px;
-    background: #ffffff;
-    padding-left: clamp(18px, 2vw, 30px);
-    border-left: 1px solid #D7DCE4;
+    background: transparent;
+    padding-left: clamp(18px, 2vw, 34px);
+    border-left: 1px solid #E4E8EE;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    align-self: flex-start;
+    margin-top: 4px;
 }
 
 .ficha-producto .categoria{
@@ -207,13 +210,15 @@ nav a:focus-visible{
     letter-spacing: 1px;
     text-transform: uppercase;
     color: #93887A;
+    margin-bottom: 2px;
 }
 
 .ficha-producto h1{
     font-family: 'Ubuntu', Arial, sans-serif;
-    font-size: 36px;
+    font-size: clamp(32px, 3vw, 42px);
+    line-height: 1.08;
     color: #191d64;
-    margin: 8px 0 14px;
+    margin: 6px 0 10px;
     text-align: left;
 }
 
@@ -224,23 +229,25 @@ nav a:focus-visible{
     font-size: 20px;
     color: #93887A;
     background: #EFEBE4;
-    padding: 6px 18px;
+    padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     align-self: flex-start;
 }
 
 .ficha-producto p.descripcion-producto{
     color: #5B6478;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.45;
     text-align: left;
-    margin-bottom: 22px;
+    margin-bottom: 12px;
 }
 
 .ficha-producto .detalles{
     list-style: none;
-    margin-bottom: 26px;
+    margin-bottom: 12px;
+    border-top: 1px solid #E4E8EE;
+    padding-top: 4px;
 }
 
 .ficha-producto .detalles li{
@@ -262,22 +269,45 @@ nav a:focus-visible{
 }
 
 .boton-reserva{
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'Nunito', Arial, sans-serif;
     font-weight: 700;
     font-size: 16px;
     color: #FFFFFF;
     background: #191d64;
-    padding: 12px 28px;
-    border-radius: 8px;
+    padding: 10px 24px;
+    border-radius: 10px;
     text-decoration: none;
     transition: background .2s ease;
-    align-self: center;
-    margin-top: 8px;
+    align-self: stretch;
+    margin-top: 4px;
+    box-shadow: 0 10px 24px rgba(25, 29, 100, 0.18);
 }
 
 .boton-reserva:hover{
     background: #93887A;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(25, 29, 100, 0.24);
+}
+
+.seleccion-producto, .seleccion-color{
+    width: 100%;
+}
+
+.opciones-compra{
+    padding: 0 0 10px;
+}
+
+.opciones-compra label{
+    gap: 6px;
+}
+
+.opciones-compra select, .opciones-compra input{
+    min-height: 42px;
+    border-color: #CBD5DF;
+    border-radius: 9px;
 }
 
 .site-footer{
@@ -712,6 +742,13 @@ nav a:focus-visible{
         padding: 20px;
     }
 
+    .ficha-producto .imagen{
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        width: 100%;
+    }
+
     .ficha-producto .info {
         padding-left: 0;
         border-left: none;
@@ -761,4 +798,3 @@ a:focus-visible, button:focus-visible{
     outline: 3px solid #BDB3A3;
     outline-offset: 2px;
 }
-

@@ -7,22 +7,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles/producto.css">
-    <link rel="stylesheet" href="../styles/perfil.css">
+    <link rel="stylesheet" href="../styles/producto.css?v=18">
+    <link rel="stylesheet" href="../styles/perfil.css?v=18">
     <script src="../javascript/carrusel_producto.js" defer></script>
-    <script src="../javascript/Script.js?v=15" defer></script>
+    <script src="../javascript/Script.js?v=22" defer></script>
     <style>
     .carousel {
         position: relative;
-        width: min(380px, 100%);
-        max-width: 380px;
-        height: 380px;
+        width: min(600px, 100%);
+        max-width: 500px;
+        height: 500px;
         margin: 0 auto;
         overflow: hidden;
-        border-radius: 12px;
-        background: #ffffff;
-        border: 1px solid #BDB3A3;
-        box-shadow: 0 0 0 1px rgba(25, 29, 100, 0.08);
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
 
     .carousel-track {
@@ -39,10 +39,10 @@
         height: 100%;
         flex: 0 0 100%;
         display: block;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
         box-sizing: border-box;
-        background: #ffffff;
+        background: transparent;
     }
 
     /* Flechas */
@@ -142,10 +142,10 @@
         <div class="imagen">
             <div class="carousel">
                 <div class="carousel-track" id="track">
-                    <img src="../img/productos/buzo1.jpeg" alt="Buzo EEST lado:frente">
-                    <img src="../img/productos/buzo2.jpeg" alt="Buzo EEST lado: lateral derecho">
-                    <img src="../img/productos/buzo3.jpeg" alt="Buzo EEST lado: lateral izquierdo">
-                    <img src="../img/productos/buzo.jpeg" alt="Buzo EEST lado: atras">
+                    <img src="../img/productos/ropa/Buzo1.jpeg" alt="Buzo EEST lado:frente">
+                    <img src="../img/productos/ropa/Buzo2.jpeg" alt="Buzo EEST lado: lateral derecho">
+                    <img src="../img/productos/ropa/Buzo3.jpeg" alt="Buzo EEST lado: lateral izquierdo">
+                    <img src="../img/productos/ropa/buzo4.jpeg" alt="Buzo EEST lado: atras">
                 </div>
             <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
             <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
@@ -154,12 +154,11 @@
         </div>
     <div class="info">
             <span class="categoria">Indumentaria</span>
-            <h1>Buzo EEST1 algodón</h1>
+            <h1>Buzo  </h1>
             <span class="precio">$ 30.000</span>
             <p class="descripcion-producto">
-                Buzo abrigado de algodón con el logo de la EEST N°1, ideal para los días
-                más fríos del ciclo lectivo. Mantiene la estética institucional sin
-                resignar comodidad.
+                Buzo institucional hecho de algodón , ideal para los días
+                más fríos del ciclo lectivo.
             </p>
             <div class="opciones-compra">
                 <label for="talle-buzo">Talle <select id="talle-buzo"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
@@ -168,7 +167,7 @@
             <ul class="detalles">
                 <li><span>Tela</span><span>Algodón frisado</span></li>
                 <li><span>Talles</span><span>S · M · L · XL</span></li>
-                <li><span>Color</span><span>Azul EEST1</span></li>
+                <li><span>Color</span><span>Azul </span></li>
                 <li><span>Entrega</span><span>En la institucion</span></li>
             </ul>
             <a class="boton-reserva" href="reservas.html">Reservar</a>

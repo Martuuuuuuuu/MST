@@ -242,7 +242,7 @@ const buscadorProductos = document.querySelector("#buscar-productos");
 const descripcionCategoriaProductos = document.querySelector("#descripcion-categoria-productos");
 const resumenProductos = document.querySelector("#resumen-productos");
 const tablaProductosContenedor = document.querySelector("#tabla-productos-contenedor");
-git const etiquetasCategoriasProductos = {
+const etiquetasCategoriasProductos = {
     botiquin: "Medicina",
     material_didactico: "Material didáctico",
     limpieza: "Limpieza",
@@ -412,6 +412,23 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
         dialogoEditarProducto.showModal();
     });
 
+    tarjetasProductosContenedor?.addEventListener("click", (event) => {
+        const botonEditar = event.target.closest("[data-editar-producto]");
+        if (!botonEditar) return;
+
+        filaProductoEnEdicion = [...listaProductosAdmin.querySelectorAll("[data-producto]")]
+            .find((producto) => producto.dataset.id === botonEditar.dataset.productoId);
+        if (!filaProductoEnEdicion) return;
+
+        camposEdicionProducto.namedItem("nombre").value = filaProductoEnEdicion.dataset.nombre;
+        camposEdicionProducto.namedItem("precio").value = filaProductoEnEdicion.dataset.precio;
+        camposEdicionProducto.namedItem("stock").value = filaProductoEnEdicion.dataset.stock;
+        camposEdicionProducto.namedItem("categoria").value = filaProductoEnEdicion.dataset.categoria;
+        camposEdicionProducto.namedItem("disponibilidad").value = filaProductoEnEdicion.dataset.disponibilidad;
+        ocultarErrorEdicion();
+        dialogoEditarProducto.showModal();
+    });
+
     formularioEdicionProducto.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!filaProductoEnEdicion) return;
@@ -529,3 +546,114 @@ if (formularioProducto && dialogoNuevoProducto) {
 
     actualizarCampos();
 }
+
+// reservas
+const buscarReservas = document.querySelector("#buscar-reservas");
+const filtroReservas = document.querySelector("#filtro-reservas");
+const filasReservas = [...document.querySelectorAll("#lista-reservas tr[data-estado]")];
+const contadorReservas = document.querySelector("#cantidad-reservas-visibles");
+const sinResultadosReservas = document.querySelector("#sin-resultados-reservas");
+
+const normalizarReserva = (valor) => String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es")
+    .trim();
+
+const filtrarReservas = () => {
+    const texto = normalizarReserva(buscarReservas?.value);
+    const estado = filtroReservas?.value || "todos";
+    let visibles = 0;
+
+    filasReservas.forEach((fila) => {
+        const coincideTexto = normalizarReserva(fila.dataset.reservaBusqueda).includes(texto);
+        const coincideEstado = estado === "todos" || fila.dataset.estado === estado;
+        const visible = coincideTexto && coincideEstado;
+        fila.hidden = !visible;
+        if (visible) visibles += 1;
+    });
+
+    if (contadorReservas) {
+        contadorReservas.textContent = `${visibles} reserva${visibles === 1 ? "" : "s"}`;
+    }
+    if (sinResultadosReservas) {
+        sinResultadosReservas.hidden = visibles > 0;
+    }
+};
+
+buscarReservas?.addEventListener("input", filtrarReservas);
+filtroReservas?.addEventListener("change", filtrarReservas);
+
+const dialogoReserva = document.querySelector("#dialogo-reserva");
+let filaReservaSeleccionada = null;
+
+const nombresEstadosReserva = {
+    pendiente: "Pendiente",
+    preparando: "Preparando",
+    entregada: "Entregada",
+    cancelada: "Cancelada"
+};
+
+const actualizarResumenEstadosReserva = () => {
+    const resumen = { pendiente: 0, preparando: 0, entregada: 0, cancelada: 0 };
+    filasReservas.forEach((fila) => {
+        if (resumen[fila.dataset.estado] !== undefined) {
+            resumen[fila.dataset.estado] += 1;
+        }
+    });
+
+    const indicadores = document.querySelectorAll(".indicadores-reservas .indicador > strong");
+    if (indicadores.length === 4) {
+        indicadores[0].textContent = String(filasReservas.length);
+        indicadores[1].textContent = String(resumen.pendiente);
+        indicadores[2].textContent = String(resumen.preparando);
+        indicadores[3].textContent = String(resumen.entregada);
+    }
+};
+
+const abrirDetalleReserva = (fila) => {
+    if (!dialogoReserva) return;
+    filaReservaSeleccionada = fila;
+    const celdas = fila.querySelectorAll("td");
+    const cliente = fila.querySelector(".cliente-reserva");
+
+    document.querySelector("#titulo-detalle-reserva").textContent = celdas[0].textContent.trim();
+    document.querySelector("#detalle-cliente-reserva").textContent = cliente.querySelector("strong").textContent.trim();
+    document.querySelector("#detalle-contacto-reserva").textContent = cliente.querySelector("small").textContent.trim();
+    document.querySelector("#detalle-producto-reserva").textContent = celdas[2].textContent.trim();
+    document.querySelector("#detalle-cantidad-reserva").textContent = celdas[3].textContent.trim();
+    document.querySelector("#detalle-total-reserva").textContent = celdas[4].textContent.trim();
+    document.querySelector("#detalle-fecha-reserva").textContent = celdas[5].textContent.trim();
+    document.querySelector("#estado-detalle-reserva").value = fila.dataset.estado;
+    dialogoReserva.showModal();
+};
+
+document.querySelectorAll(".accion-reserva").forEach((boton) => {
+    boton.addEventListener("click", () => abrirDetalleReserva(boton.closest("tr")));
+});
+
+const cerrarDetalleReserva = () => {
+    filaReservaSeleccionada = null;
+    dialogoReserva?.close();
+};
+
+document.querySelector("#cerrar-detalle-reserva")?.addEventListener("click", cerrarDetalleReserva);
+document.querySelector("#cancelar-detalle-reserva")?.addEventListener("click", cerrarDetalleReserva);
+dialogoReserva?.addEventListener("click", (event) => {
+    if (event.target === dialogoReserva) cerrarDetalleReserva();
+});
+
+document.querySelector("#guardar-detalle-reserva")?.addEventListener("click", () => {
+    if (!filaReservaSeleccionada) return;
+    const nuevoEstado = document.querySelector("#estado-detalle-reserva").value;
+    const insignia = filaReservaSeleccionada.querySelector(".estado-reserva");
+    insignia.className = `estado-reserva ${nuevoEstado}`;
+    insignia.textContent = nombresEstadosReserva[nuevoEstado];
+    filaReservaSeleccionada.dataset.estado = nuevoEstado;
+    actualizarResumenEstadosReserva();
+    filtrarReservas();
+    cerrarDetalleReserva();
+});
+
+actualizarResumenEstadosReserva();
+filtrarReservas();

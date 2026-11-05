@@ -251,7 +251,7 @@ h1{
 .catalog-hero {
 	margin: 0 auto;
 	max-width: 1100px;
-	padding: 64px 28px 30px;
+	padding: 70px 28px 14px;
 	text-align: center;
 }
 
@@ -260,7 +260,7 @@ h1{
 	font-family: Georgia, serif;
 	font-size: clamp(32px, 4vw, 48px);
 	font-weight: normal;
-	margin: 0 0 24px;
+	margin: 0;
 	text-align: center;
 }
 
@@ -268,22 +268,48 @@ h1{
 	display: flex;
 	gap: 12px;
 	margin: 0 auto;
-	max-width: 720px;
+	max-width: 1120px;
+	padding: 0 28px;
+}
+
+.catalogo-controles label {
+	color: #183b56;
+	font-size: 18px;
+	font-weight: 600;
 }
 
 .buscador-catalogo {
 	flex: 1 1 400px;
 }
 
+.buscador-catalogo span:not(.sr-only),
+.filtro-catalogo span:not(.sr-only) {
+	display: block;
+	margin-bottom: 8px;
+}
+
 .buscador-catalogo input, .filtro-catalogo select {
 	background: #fff;
 	border: 1px solid #d7e0e4;
-	border-radius: 8px;
+	border-radius: 12px;
 	color: #183b56;
 	font: inherit;
-	min-height: 46px;
+	min-height: 52px;
 	padding: 0 14px;
 	width: 100%;
+}
+
+.buscador-catalogo input {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23758c9a' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E");
+	background-position: 16px center;
+	background-repeat: no-repeat;
+	background-size: 20px;
+	padding-left: 48px;
+}
+
+.buscador-catalogo input::placeholder {
+	color: #9aa3aa;
+	opacity: 1;
 }
 
 .buscador-catalogo input:focus, .filtro-catalogo select:focus {
@@ -293,6 +319,10 @@ h1{
 
 .filtro-catalogo {
 	flex: 0 1 230px;
+}
+
+.sr-only {
+	display: none;
 }
 
 .estado-catalogo {

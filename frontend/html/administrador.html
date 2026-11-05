@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f7fb">
     <title>Panel administrador | Cooperadora EEST1</title>
-    <link rel="stylesheet" href="../styles/administrador.css?v=20">
-    <script src="../javascript/administrador.js?v=12" defer></script>
+    <link rel="stylesheet" href="../styles/administrador.css?v=22">
+    <script src="../javascript/administrador.js?v=14" defer></script>
 </head>
 <body class="panel-pendiente">
     <header class="encabezado-movil">
@@ -47,17 +47,11 @@
             <button class="opcion-menu" type="button" data-seccion="analiticas">
                 <img src="../img/iconos/graficos.jpeg" class="menu-icon" alt="" aria-hidden="true">Analíticas
             </button>
-            <button class="opcion-menu" type="button" data-seccion="finanzas">
-                <img src="../img/iconos/finanzas.png" class="menu-icon icono-finanzas" alt="" aria-hidden="true">Finanzas
-            </button>
             <button class="opcion-menu" type="button" data-seccion="reservas">
                 <img src="../img/iconos/reserva.jpeg" class="menu-icon" alt="" aria-hidden="true">Reservas
             </button>
             <button class="opcion-menu" type="button" data-seccion="usuarios">
                 <img src="../img/iconos/usuarios.png" class="menu-icon" alt="" arial-hidden="true">Usuarios
-            </button>
-            <button class="opcion-menu" type="button" data-seccion="configuracion">
-                <img src="../img/iconos/configuracion.png" class="menu-icon" alt="" arial-hidden="true">Configuracion
             </button>
         </nav>
         <div class="administrador">
@@ -662,49 +656,260 @@
             <p id="sin-resultados-usuarios" class="sin-resultados-productos" role="status" hidden>No se encontraron usuarios con esos filtros.</p>
         </section>
 
-        <section id="configuracion" class="seccion" hidden>
-            <div class="titulo-seccion">
-                <p class="sobrelinea">AJUSTES</p>
-                <h1>Configuración</h1>
-                <p class="bajada">Administrá los ajustes de la cooperadora.</p>
-            </div>
-            <article class="tarjeta aviso-seccion">
-                <span>⚙</span>
-                <div>
-                    <h2>Ajustes generales</h2>
-                    <p>Acá se podrán consultar y actualizar los datos de la cooperadora.</p>
-                </div>
-            </article>
-        </section>
-
         <section id="analiticas" class="seccion" hidden>
             <div class="titulo-seccion">
                 <p class="sobrelinea">DATOS Y MOVIMIENTOS</p>
                 <h1>Analíticas</h1>
                 <p class="bajada">Revisá los ingresos y gastos de la cooperadora.</p>
             </div>
-            <article class="tarjeta aviso-seccion">
-                <span>▤</span>
-                <div>
-                    <h2>Resumen de actividad</h2>
-                    <p>Acá se podrán consultar los reportes y balances por período.</p>
-                </div>
-            </article>
+
+            <div class="indicadores indicadores-analiticas">
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Ingresos del mes</span><span class="icono-tarjeta azul">$</span></div>
+                    <strong>$245.000</strong>
+                    <small class="analitica-variacion positiva">↑ 12,4% respecto al mes anterior</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Gastos del mes</span><span class="icono-tarjeta naranja">↘</span></div>
+                    <strong>$78.500</strong>
+                    <small class="analitica-variacion negativa">↓ 3,8% respecto al mes anterior</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Ganancia neta</span><span class="icono-tarjeta verde">↗</span></div>
+                    <strong>$166.500</strong>
+                    <small>Margen del 67,9%</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Reservas completadas</span><span class="icono-tarjeta violeta">✓</span></div>
+                    <strong>68%</strong>
+                    <small>34 de 50 reservas</small>
+                </article>
+            </div>
+
+            <div class="analiticas-paneles">
+                <article class="tarjeta grafico-panel grafico-ingresos-gastos">
+                    <div class="titulo-tarjeta">
+                        <div><h2>Ingresos y gastos</h2><p>Evolución de los últimos 6 meses</p></div>
+                        <span class="selector-periodo">Últimos 6 meses</span>
+                    </div>
+                    <div class="grafico-lineas" role="img" aria-label="Gráfico de ingresos y gastos de mayo a octubre">
+                        <div class="eje-lineas"><span>$300k</span><span>$200k</span><span>$100k</span><span>$0</span></div>
+                        <div class="area-lineas">
+                            <span class="linea-horizontal linea-1"></span>
+                            <span class="linea-horizontal linea-2"></span>
+                            <span class="linea-horizontal linea-3"></span>
+                            <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline class="linea-grafico ingresos-linea" points="0,132 120,112 240,122 360,68 480,82 600,48"></polyline>
+                                <polyline class="linea-grafico gastos-linea" points="0,154 120,146 240,140 360,126 480,132 600,118"></polyline>
+                                <g class="puntos-ingresos"><circle cx="0" cy="132" r="5"></circle><circle cx="120" cy="112" r="5"></circle><circle cx="240" cy="122" r="5"></circle><circle cx="360" cy="68" r="5"></circle><circle cx="480" cy="82" r="5"></circle><circle cx="600" cy="48" r="5"></circle></g>
+                                <g class="puntos-gastos"><circle cx="0" cy="154" r="4"></circle><circle cx="120" cy="146" r="4"></circle><circle cx="240" cy="140" r="4"></circle><circle cx="360" cy="126" r="4"></circle><circle cx="480" cy="132" r="4"></circle><circle cx="600" cy="118" r="4"></circle></g>
+                            </svg>
+                            <div class="meses-lineas"><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span></div>
+                        </div>
+                    </div>
+                    <div class="leyenda"><span><i class="punto ingresos"></i>Ingresos</span><span><i class="punto gastos"></i>Gastos</span></div>
+                </article>
+
+                <article class="tarjeta grafico-panel">
+                    <div class="titulo-tarjeta">
+                        <div><h2>Ventas por categoría</h2><p>Distribución del mes actual</p></div>
+                    </div>
+                    <div class="grafico-circular-contenido">
+                        <div class="grafico-circular" role="img" aria-label="Gráfico circular de ventas por categoría">
+                            <div><strong>$245k</strong><span>Total</span></div>
+                        </div>
+                        <div class="lista-categorias">
+                            <div><span><i class="categoria-color ropa"></i>Ropa</span><strong>38%</strong></div>
+                            <div><span><i class="categoria-color utiles"></i>Útiles</span><strong>27%</strong></div>
+                            <div><span><i class="categoria-color limpieza"></i>Limpieza</span><strong>20%</strong></div>
+                            <div><span><i class="categoria-color medicina"></i>Medicina</span><strong>15%</strong></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tarjeta grafico-panel">
+                    <div class="titulo-tarjeta">
+                        <div><h2>Productos más vendidos</h2><p>Unidades vendidas este mes</p></div>
+                    </div>
+                    <div class="barras-categorias">
+                        <div class="barra-categoria"><div><span>Remera EEST N°1</span><strong>42</strong></div><i><b style="--progreso:84%"></b></i></div>
+                        <div class="barra-categoria"><div><span>Cuaderno de comunicados</span><strong>36</strong></div><i><b style="--progreso:72%"></b></i></div>
+                        <div class="barra-categoria"><div><span>Buzo EEST N°1</span><strong>29</strong></div><i><b style="--progreso:58%"></b></i></div>
+                        <div class="barra-categoria"><div><span>Alcohol etílico</span><strong>24</strong></div><i><b style="--progreso:48%"></b></i></div>
+                        <div class="barra-categoria"><div><span>Pack de lápices</span><strong>19</strong></div><i><b style="--progreso:38%"></b></i></div>
+                    </div>
+                </article>
+
+                <article class="tarjeta grafico-panel estado-reservas-panel">
+                    <div class="titulo-tarjeta">
+                        <div><h2>Estado de reservas</h2><p>Pedidos registrados</p></div>
+                    </div>
+                    <div class="estado-reservas-grafico">
+                        <div class="grafico-donut" role="img" aria-label="34 completadas, 10 pendientes y 6 canceladas">
+                            <div><strong>50</strong><span>Total</span></div>
+                        </div>
+                        <div class="lista-estados">
+                            <div><span><i class="estado-completada"></i>Completadas</span><strong>34</strong></div>
+                            <div><span><i class="estado-pendiente"></i>Pendientes</span><strong>10</strong></div>
+                            <div><span><i class="estado-cancelada"></i>Canceladas</span><strong>6</strong></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <section id="reservas" class="seccion" hidden>
-            <div class="titulo-seccion">
-                <p class="sobrelinea">PEDIDOS</p>
-                <h1>Reservas</h1>
-                <p class="bajada">Organizá los pedidos y su estado de entrega.</p>
-            </div>
-            <article class="tarjeta aviso-seccion">
-                <span>▣</span>
-                <div>
-                    <h2>Gestión de reservas</h2>
-                    <p>Acá se podrán consultar y actualizar las reservas realizadas.</p>
+            <div class="productos-encabezado reservas-encabezado">
+                <div class="titulo-seccion">
+                    <p class="sobrelinea">PEDIDOS</p>
+                    <h1>Reservas</h1>
+                    <p class="bajada">Organizá los pedidos y su estado de entrega.</p>
                 </div>
+                <div class="acciones-catalogo acciones-reservas">
+                    <label class="buscador-productos">
+                        <span class="sr-only">Buscar reservas</span>
+                        <svg class="icono-busqueda" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+                        <input id="buscar-reservas" type="search" placeholder="Buscar por cliente, producto o código..." autocomplete="off">
+                    </label>
+                    <label class="filtro-reservas">
+                        <span class="sr-only">Filtrar reservas por estado</span>
+                        <select id="filtro-reservas">
+                            <option value="todos">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="preparando">Preparando</option>
+                            <option value="entregada">Entregadas</option>
+                            <option value="cancelada">Canceladas</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="indicadores indicadores-reservas" aria-label="Resumen de reservas">
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Reservas totales</span><span class="icono-tarjeta azul">▣</span></div>
+                    <strong>24</strong>
+                    <small>Pedidos registrados</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Pendientes</span><span class="icono-tarjeta naranja">◷</span></div>
+                    <strong>6</strong>
+                    <small>Esperando preparación</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Preparando</span><span class="icono-tarjeta violeta">✓</span></div>
+                    <strong>4</strong>
+                    <small>Pedidos en proceso</small>
+                </article>
+                <article class="tarjeta indicador">
+                    <div class="indicador-cabecera"><span>Entregadas</span><span class="icono-tarjeta verde">✓</span></div>
+                    <strong>12</strong>
+                    <small>Este mes</small>
+                </article>
+            </div>
+
+            <article class="tarjeta tabla-reservas-contenedor">
+                <div class="cabecera-reservas">
+                    <div>
+                        <h2>Últimas reservas</h2>
+                        <p>Vista de ejemplo con datos ficticios</p>
+                    </div>
+                    <span id="cantidad-reservas-visibles" class="contador-reservas">6 reservas</span>
+                </div>
+                <div class="contenedor-tabla-reservas">
+                    <table class="tabla-reservas">
+                        <thead>
+                            <tr>
+                                <th>Reserva</th>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th><span class="sr-only">Acciones</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-reservas">
+                            <tr data-reserva-busqueda="res-1024 sofia martinez remera eesti 1" data-estado="pendiente">
+                                <td><strong>#RES-1024</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-lila">SM</span><div><strong>Sofía Martínez</strong><small>sofiamartinez@gmail.com</small></div></div></td>
+                                <td>Remera EEST N.º 1</td><td>2</td><td><strong>$31.800</strong></td><td>04 Nov 2026</td>
+                                <td><span class="estado-reserva pendiente">Pendiente</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1024">Ver</button></td>
+                            </tr>
+                            <tr data-reserva-busqueda="res-1023 mateo gomez buzo azul cooperadora" data-estado="preparando">
+                                <td><strong>#RES-1023</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-verde">MG</span><div><strong>Mateo Gómez</strong><small>mateo.gomez@gmail.com</small></div></div></td>
+                                <td>Buzo azul cooperadora</td><td>1</td><td><strong>$28.500</strong></td><td>03 Nov 2026</td>
+                                <td><span class="estado-reserva preparando">Preparando</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1023">Ver</button></td>
+                            </tr>
+                            <tr data-reserva-busqueda="res-1022 valentina rojas cuaderno comunicados utiles" data-estado="entregada">
+                                <td><strong>#RES-1022</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-azul">VR</span><div><strong>Valentina Rojas</strong><small>valen.rojas@gmail.com</small></div></div></td>
+                                <td>Cuaderno de comunicados</td><td>3</td><td><strong>$7.200</strong></td><td>02 Nov 2026</td>
+                                <td><span class="estado-reserva entregada">Entregada</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1022">Ver</button></td>
+                            </tr>
+                            <tr data-reserva-busqueda="res-1021 tomas fernandez alcohol etilico botiquin" data-estado="pendiente">
+                                <td><strong>#RES-1021</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-naranja">TF</span><div><strong>Tomás Fernández</strong><small>tomasf@gmail.com</small></div></div></td>
+                                <td>Alcohol etílico 250 ml</td><td>4</td><td><strong>$6.800</strong></td><td>01 Nov 2026</td>
+                                <td><span class="estado-reserva pendiente">Pendiente</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1021">Ver</button></td>
+                            </tr>
+                            <tr data-reserva-busqueda="res-1020 camila lopez pack lapices utiles" data-estado="preparando">
+                                <td><strong>#RES-1020</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-rosa">CL</span><div><strong>Camila López</strong><small>camila.lopez@gmail.com</small></div></div></td>
+                                <td>Pack de lápices</td><td>2</td><td><strong>$5.400</strong></td><td>31 Oct 2026</td>
+                                <td><span class="estado-reserva preparando">Preparando</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1020">Ver</button></td>
+                            </tr>
+                            <tr data-reserva-busqueda="res-1019 bautista pereyra remera gris cooperadora" data-estado="cancelada">
+                                <td><strong>#RES-1019</strong></td>
+                                <td><div class="cliente-reserva"><span class="avatar-reserva avatar-celeste">BP</span><div><strong>Bautista Pereyra</strong><small>bauti.pereyra@gmail.com</small></div></div></td>
+                                <td>Remera gris cooperadora</td><td>1</td><td><strong>$15.900</strong></td><td>30 Oct 2026</td>
+                                <td><span class="estado-reserva cancelada">Cancelada</span></td>
+                                <td><button class="accion-reserva" type="button" aria-label="Ver reserva RES-1019">Ver</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p id="sin-resultados-reservas" class="sin-resultados-reservas" hidden>No se encontraron reservas con esos filtros.</p>
             </article>
+
+            <dialog id="dialogo-reserva" class="dialogo-reserva">
+                <form method="dialog" class="formulario-detalle-reserva">
+                    <div class="cabecera-dialogo-reserva">
+                        <div>
+                            <p class="sobrelinea">DETALLE DEL PEDIDO</p>
+                            <h2 id="titulo-detalle-reserva">Reserva</h2>
+                        </div>
+                        <button id="cerrar-detalle-reserva" class="cerrar-dialogo-reserva" type="button" aria-label="Cerrar">×</button>
+                    </div>
+                    <div class="datos-detalle-reserva">
+                        <div><span>Cliente</span><strong id="detalle-cliente-reserva">—</strong></div>
+                        <div><span>Contacto</span><strong id="detalle-contacto-reserva">—</strong></div>
+                        <div><span>Producto</span><strong id="detalle-producto-reserva">—</strong></div>
+                        <div><span>Cantidad</span><strong id="detalle-cantidad-reserva">—</strong></div>
+                        <div><span>Total</span><strong id="detalle-total-reserva">—</strong></div>
+                        <div><span>Fecha</span><strong id="detalle-fecha-reserva">—</strong></div>
+                    </div>
+                    <label class="estado-detalle-reserva" for="estado-detalle-reserva">
+                        <span>Estado de la reserva</span>
+                        <select id="estado-detalle-reserva">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="preparando">Preparando</option>
+                            <option value="entregada">Entregada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </label>
+                    <div class="acciones-dialogo-reserva">
+                        <button id="cancelar-detalle-reserva" class="boton-cancelar-reserva" type="button">Cancelar</button>
+                        <button id="guardar-detalle-reserva" class="boton-guardar-reserva" type="button">Guardar cambios</button>
+                    </div>
+                </form>
+            </dialog>
         </section>
 
         <section id="finanzas" class="seccion" hidden>
