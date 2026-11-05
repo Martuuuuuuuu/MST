@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", () => {
 	const searchInput = document.querySelector("#buscador-catalogo");
 	const categorySelect = document.querySelector("#filtro-catalogo");
-	const products = [...document.querySelectorAll(".los-productos > a")];
+	let products = [...document.querySelectorAll(".los-productos > a")];
 	const status = document.querySelector("#estado-catalogo");
 
 	if (!searchInput || !categorySelect || !products.length) {
@@ -96,6 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 
 	const filterProducts = () => {
+		products = [...document.querySelectorAll(".los-productos > a")];
 		const query = searchInput.value.trim().toLocaleLowerCase("es");
 		const category = categorySelect.value;
 		let visibleCount = 0;
@@ -119,6 +120,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	searchInput.addEventListener("input", filterProducts);
 	categorySelect.addEventListener("change", filterProducts);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+	const contenedorCatalogo = document.querySelector(".los-productos");
+	if (!contenedorCatalogo) return;
+
+	let catalogo;
+	try {
+		catalogo = JSON.parse(localStorage.getItem("mst-catalogo-admin") || "[]");
+	} catch {
+		catalogo = [];
+	}
+	if (!Array.isArray(catalogo)) return;
+
+	const categoriasCatalogo = {
+		ropa: "Indumentaria escolar",
+		cuadernos: "Material escolar",
+		utiles: "Material escolar",
+		botiquin: "Botiquín",
+		limpieza: "Limpieza",
+		material_didactico: "Material didáctico"
+	};
+
+	const formatoPrecio = new Intl.NumberFormat("es-AR", {
+		style: "currency",
+		currency: "ARS",
+		maximumFractionDigits: 0
+	});
+
+	catalogo.forEach((producto) => {
+		if (!producto?.id || !producto.nombre || !Number.isSafeInteger(producto.precio)) return;
+		const existente = contenedorCatalogo.querySelector(`[data-producto-id="${CSS.escape(producto.id)}"]`);
+		if (existente) {
+			const nombre = existente.querySelector(".producto-nombre");
+			const precio = existente.querySelector(".producto-precio");
+			if (nombre) nombre.textContent = producto.nombre;
+			if (precio) precio.textContent = formatoPrecio.format(producto.precio);
+			return;
+		}
+		if (!producto.id.startsWith("producto-")) return;
+		if (!contenedorCatalogo.querySelector(`[data-producto-id="${CSS.escape(producto.id)}"]`)) {
+			const enlace = document.createElement("a");
+			enlace.href = "javascript:void(0)";
+			enlace.dataset.productoId = producto.id;
+			enlace.innerHTML = `
+				<div class="producto">
+					<div class="producto-imagen">
+						<img src="${producto.imagen || "../img/iconos/productos.jpeg"}" alt="">
+					</div>
+					<div class="producto-detalle">
+						<p class="producto-nombre"></p>
+						<p class="producto-categoria"></p>
+						<div class="producto-pie">
+							<p class="producto-precio"></p>
+							<span class="producto-accion">Ver producto</span>
+						</div>
+					</div>
+				</div>`;
+			enlace.querySelector(".producto-nombre").textContent = producto.nombre;
+			enlace.querySelector(".producto-categoria").textContent = categoriasCatalogo[producto.categoria] || "Productos";
+			enlace.querySelector(".producto-precio").textContent = formatoPrecio.format(producto.precio);
+			contenedorCatalogo.append(enlace);
+		}
+	});
+	document.querySelector("#buscador-catalogo")?.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
 // Reserva y carrito de productos

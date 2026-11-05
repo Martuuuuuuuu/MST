@@ -342,6 +342,36 @@ const actualizarFilaProducto = (fila) => {
 
 };
 
+const crearFilaProductoAdmin = (producto) => {
+    if (!listaProductosAdmin) return null;
+    const filaExistente = [...listaProductosAdmin.querySelectorAll("[data-producto]")]
+        .find((fila) => fila.dataset.id === producto.id);
+    if (filaExistente) return filaExistente;
+
+    const fila = document.createElement("tr");
+    fila.dataset.producto = "";
+    fila.dataset.id = producto.id;
+    fila.dataset.categoria = producto.categoria;
+    fila.dataset.nombre = producto.nombre;
+    fila.dataset.precio = String(producto.precio);
+    fila.dataset.stock = producto.stock === null ? "" : String(producto.stock);
+    fila.dataset.disponibilidad = producto.disponibilidad;
+    fila.innerHTML = `
+        <td data-label="Producto">
+            <div class="producto-tabla">
+                <img src="${producto.imagen || "../img/iconos/productos.jpeg"}" alt="">
+                <div><h2></h2><span class="producto-tipo"></span></div>
+            </div>
+        </td>
+        <td data-label="Precio"><strong class="precio-tabla"></strong></td>
+        <td data-label="Stock"><span class="stock-tabla"></span></td>
+        <td data-label="Disponibilidad"><span class="etiqueta-tabla disponibilidad-tabla"></span></td>
+        <td><button class="accion-tabla" type="button" data-editar-producto>Editar</button></td>`;
+    listaProductosAdmin.append(fila);
+    actualizarFilaProducto(fila);
+    return fila;
+};
+
 if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
     const camposEdicionProducto = formularioEdicionProducto.elements;
     const mostrarErrorEdicion = (mensaje) => {
@@ -379,7 +409,10 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
             }));
             productosGuardados.forEach((productoGuardado) => {
                 const fila = [...listaProductosAdmin.querySelectorAll("[data-producto]")].find((producto) => producto.dataset.id === productoGuardado.id);
-                if (!fila) return;
+                if (!fila) {
+                    crearFilaProductoAdmin(productoGuardado);
+                    return;
+                }
 
                 fila.dataset.nombre = productoGuardado.nombre;
                 fila.dataset.categoria = productoGuardado.categoria;
@@ -506,14 +539,17 @@ if (formularioProducto && dialogoNuevoProducto) {
     const botonCancelar = document.querySelector("#cancelar-form-producto");
     const tipoProducto = document.querySelector("#tipo-producto");
     const camposRopa = document.querySelector("#campos-ropa");
+    const camposCuadernos = document.querySelector("#campos-cuadernos");
     const camposUtiles = document.querySelector("#campos-utiles");
 
     const actualizarCampos = () => {
         const tipoSeleccionado = tipoProducto.value;
         const esRopa = tipoSeleccionado === "ropa";
+        const sonCuadernos = tipoSeleccionado === "cuadernos";
         const sonUtiles = tipoSeleccionado === "utiles";
 
         camposRopa.hidden = !esRopa;
+        camposCuadernos.hidden = !sonCuadernos;
         camposUtiles.hidden = !sonUtiles;
 
         camposRopa.querySelectorAll("input").forEach(campo => {
@@ -522,6 +558,10 @@ if (formularioProducto && dialogoNuevoProducto) {
 
         camposUtiles.querySelectorAll("input").forEach(campo => {
             campo.required = sonUtiles;
+        });
+
+        camposCuadernos.querySelectorAll("input").forEach(campo => {
+            campo.required = sonCuadernos;
         });
     };
 
@@ -544,13 +584,79 @@ if (formularioProducto && dialogoNuevoProducto) {
     });
     tipoProducto.addEventListener("change", actualizarCampos);
 
+    formularioProducto.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const estadoProducto = document.querySelector("#estado-producto");
+        const datos = new FormData(formularioProducto);
+        const nombre = String(datos.get("nombre") || "").trim();
+        const precio = Number(datos.get("precio"));
+        const stock = Number(datos.get("stock"));
+        const categoria = String(datos.get("tipo_producto"));
+        const imagen = datos.get("imagen");
+
+        if (!nombre || !Number.isSafeInteger(precio) || precio < 0 ||
+            !Number.isSafeInteger(stock) || stock < 0 || !Object.hasOwn(nombresCategoriaAdmin, categoria)) {
+            estadoProducto.textContent = "Revisá el nombre, el precio, el stock y el tipo de producto.";
+            return;
+        }
+
+        const leerImagen = (archivo) => new Promise((resolve) => {
+            if (!archivo || !archivo.name) {
+                resolve("");
+                return;
+            }
+            const lector = new FileReader();
+            lector.onload = () => resolve(String(lector.result || ""));
+            lector.onerror = () => resolve("");
+            lector.readAsDataURL(archivo);
+        });
+
+        const imagenGuardada = await leerImagen(imagen);
+        const nuevoProducto = {
+            id: `producto-${Date.now()}`,
+            nombre,
+            descripcion: String(datos.get("descripcion") || ""),
+            categoria,
+            precio,
+            stock,
+            disponibilidad: stock > 0 ? "disponible" : "agotado",
+            imagen: imagenGuardada
+        };
+
+        let catalogoGuardado = [];
+        try {
+            const guardado = JSON.parse(localStorage.getItem(claveCatalogoAdmin) || "[]");
+            catalogoGuardado = Array.isArray(guardado) ? guardado : [];
+        } catch {
+            catalogoGuardado = [];
+        }
+
+        const catalogoActualizado = [...catalogoGuardado, nuevoProducto];
+        try {
+            localStorage.setItem(claveCatalogoAdmin, JSON.stringify(catalogoActualizado));
+        } catch (error) {
+            console.error("No se pudo guardar el nuevo producto.", error);
+            estadoProducto.textContent = "La imagen o el catálogo son demasiado grandes para guardarlos en este navegador.";
+            return;
+        }
+
+        crearFilaProductoAdmin(nuevoProducto);
+        cambiosCatalogoAdmin = catalogoActualizado;
+        estadoProducto.textContent = "Producto agregado correctamente.";
+        formularioProducto.reset();
+        actualizarCampos();
+        filtrarProductos();
+        setTimeout(cerrarFormulario, 800);
+    });
+
     actualizarCampos();
 }
 
 // reservas
 const buscarReservas = document.querySelector("#buscar-reservas");
 const filtroReservas = document.querySelector("#filtro-reservas");
-const filasReservas = [...document.querySelectorAll("#lista-reservas tr[data-estado]")];
+let filasReservas = [];
 const contadorReservas = document.querySelector("#cantidad-reservas-visibles");
 const sinResultadosReservas = document.querySelector("#sin-resultados-reservas");
 
@@ -643,17 +749,91 @@ dialogoReserva?.addEventListener("click", (event) => {
     if (event.target === dialogoReserva) cerrarDetalleReserva();
 });
 
-document.querySelector("#guardar-detalle-reserva")?.addEventListener("click", () => {
+document.querySelector("#guardar-detalle-reserva")?.addEventListener("click", async () => {
     if (!filaReservaSeleccionada) return;
     const nuevoEstado = document.querySelector("#estado-detalle-reserva").value;
+    try {
+        const respuesta = await fetch("../../backend/reservas.php", {
+            method: "PATCH",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+                id_reserva: Number(filaReservaSeleccionada.dataset.idReserva),
+                estado: nuevoEstado
+            })
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudo actualizar la reserva.");
+    } catch (error) {
+        window.alert(error.message);
+        return;
+    }
     const insignia = filaReservaSeleccionada.querySelector(".estado-reserva");
     insignia.className = `estado-reserva ${nuevoEstado}`;
     insignia.textContent = nombresEstadosReserva[nuevoEstado];
     filaReservaSeleccionada.dataset.estado = nuevoEstado;
     actualizarResumenEstadosReserva();
     filtrarReservas();
+    cargarReservasAdministrador();
+
+    document.querySelectorAll('.opcion-menu[data-seccion="reservas"]').forEach((opcion) => {
+        opcion.addEventListener("click", cargarReservasAdministrador);
+    });
+
+    window.addEventListener("pageshow", cargarReservasAdministrador);
     cerrarDetalleReserva();
 });
 
+const cargarReservasAdministrador = async () => {
+    const tabla = document.querySelector("#lista-reservas");
+    if (!tabla) return;
+    try {
+        const respuesta = await fetch(`../../backend/reservas.php?v=${Date.now()}`, {
+            credentials: "same-origin",
+            headers: { Accept: "application/json" }
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron cargar las reservas.");
+
+        tabla.replaceChildren();
+        datos.reservas.forEach((reserva) => {
+            const fila = document.createElement("tr");
+            const fecha = new Date(reserva.fecha_reserva.replace(" ", "T"));
+            const nombres = reserva.cliente.split(" ");
+            const iniciales = `${nombres.shift()?.charAt(0) || ""}${nombres.pop()?.charAt(0) || ""}`.toUpperCase();
+            fila.dataset.idReserva = reserva.id_reserva;
+            fila.dataset.estado = reserva.estado;
+            fila.dataset.reservaBusqueda = `${reserva.codigo} ${reserva.cliente} ${reserva.productos} ${reserva.email}`.toLocaleLowerCase("es");
+            fila.innerHTML = `
+                <td><strong>#${reserva.codigo}</strong></td>
+                <td><div class="cliente-reserva"><span class="avatar-reserva">${iniciales}</span><div><strong></strong><small></small></div></div></td>
+                <td></td><td></td><td><strong></strong></td><td></td>
+                <td><span class="estado-reserva"></span></td>
+                <td><button class="accion-reserva" type="button">Ver</button></td>`;
+            fila.querySelector(".cliente-reserva strong").textContent = reserva.cliente;
+            fila.querySelector(".cliente-reserva small").textContent = reserva.email;
+            fila.children[2].textContent = reserva.productos;
+            fila.children[3].textContent = reserva.cantidad;
+            fila.children[4].textContent = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(reserva.total);
+            fila.children[5].textContent = Number.isNaN(fecha.getTime())
+                ? reserva.fecha_reserva
+                : new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short" }).format(fecha);
+            const insignia = fila.querySelector(".estado-reserva");
+            insignia.classList.add(reserva.estado);
+            insignia.textContent = nombresEstadosReserva[reserva.estado] || reserva.estado;
+            fila.querySelector(".accion-reserva").addEventListener("click", () => abrirDetalleReserva(fila));
+            tabla.append(fila);
+        });
+
+        filasReservas = [...tabla.querySelectorAll("tr[data-estado]")];
+        actualizarResumenEstadosReserva();
+        filtrarReservas();
+    } catch (error) {
+        tabla.innerHTML = '<tr><td colspan="8">No se pudieron cargar las reservas.</td></tr>';
+        console.error(error);
+    }
+};
+
 actualizarResumenEstadosReserva();
 filtrarReservas();
+cargarReservasAdministrador();
