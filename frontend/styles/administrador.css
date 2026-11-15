@@ -207,11 +207,17 @@ button,a {
 
 .informacion-administrador strong {
     font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .informacion-administrador span {
     font-size: 11px;
     color: #9fb1c8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .salir {
@@ -1521,7 +1527,7 @@ button,a {
 
 .tabla-reservas {
     border-collapse: collapse;
-    min-width: 980px;
+    min-width: 860px;
     width: 100%;
 }
 
@@ -1646,7 +1652,13 @@ button,a {
 
 /* Reservas: estilos de la vista principal */
 .acciones-reservas {
-    grid-template-columns: minmax(280px, 1fr) 220px;
+    grid-template-columns: minmax(280px, 1fr) repeat(2, minmax(180px, 220px));
+}
+
+@media (max-width: 1050px) {
+    .acciones-reservas {
+        grid-template-columns: 1fr;
+    }
 }
 
 .reservas-encabezado {
@@ -1697,11 +1709,9 @@ button,a {
 .tabla-reservas th:nth-child(1) { width: 105px; }
 .tabla-reservas th:nth-child(2) { width: 245px; }
 .tabla-reservas th:nth-child(3) { width: 190px; }
-.tabla-reservas th:nth-child(4) { width: 75px; }
-.tabla-reservas th:nth-child(5) { width: 95px; }
-.tabla-reservas th:nth-child(6) { width: 105px; }
-.tabla-reservas th:nth-child(7) { width: 105px; }
-.tabla-reservas th:nth-child(8) { width: 55px; }
+.tabla-reservas th:nth-child(4) { width: 105px; }
+.tabla-reservas th:nth-child(5) { width: 105px; }
+.tabla-reservas th:nth-child(6) { width: 55px; }
 
 .tabla-reservas td {
     height: 66px;
@@ -1739,10 +1749,13 @@ button,a {
 }
 
 .dialogo-reserva {
-    border: 0;
-    border-radius: 16px;
-    box-shadow: 0 24px 70px rgba(11, 31, 58, .28);
-    max-width: 620px;
+    background: #fff;
+    border: 1px solid #e4eaf2;
+    border-radius: 18px;
+    box-shadow: 0 28px 80px rgba(11, 31, 58, .3);
+    max-height: min(90vh, 760px);
+    max-width: 680px;
+    overflow: hidden;
     padding: 0;
     width: calc(100% - 32px);
 }
@@ -1752,60 +1765,204 @@ button,a {
 }
 
 .formulario-detalle-reserva {
-    padding: 24px;
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    padding: clamp(22px, 4vw, 32px);
 }
 
 .cabecera-dialogo-reserva {
-    align-items: flex-start;
-    border-bottom: 1px solid #edf0f4;
+    align-items: center;
+    border-bottom: 1px solid #e8edf4;
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
 }
 
 .cabecera-dialogo-reserva h2 {
+    color: #172f4d;
     font-family: Manrope, sans-serif;
-    font-size: 22px;
-    margin: 4px 0 0;
+    font-size: clamp(21px, 4vw, 26px);
+    margin: 5px 0 9px;
+}
+
+.cabecera-dialogo-reserva .sobrelinea {
+    color: #54708e;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-bottom: 0;
+}
+
+.etiqueta-factura-reserva {
+    background: #eaf2fc;
+    border-radius: 999px;
+    color: #366392;
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 10px;
 }
 
 .cerrar-dialogo-reserva {
-    background: #f1f4f8;
-    border: 0;
+    background: #f2f5f9;
+    border: 1px solid #e7edf4;
     border-radius: 50%;
-    color: #64748b;
+    color: #52677e;
     cursor: pointer;
     font-size: 22px;
-    height: 34px;
-    line-height: 34px;
+    height: 38px;
+    line-height: 36px;
     padding: 0;
-    width: 34px;
+    transition: background .18s ease, color .18s ease;
+    width: 38px;
 }
 
-.datos-detalle-reserva {
+.cerrar-dialogo-reserva:hover {
+    background: #e5edf7;
+    color: #173b61;
+}
+
+.datos-factura-reserva {
     display: grid;
-    gap: 12px;
-    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.datos-detalle-reserva div {
+.datos-factura-reserva div {
     background: #f7f9fc;
-    border-radius: 10px;
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
     display: grid;
-    gap: 5px;
-    padding: 12px 14px;
+    gap: 7px;
+    min-width: 0;
+    padding: 13px 14px;
 }
 
-.datos-detalle-reserva span,
+.datos-factura-reserva span,
 .estado-detalle-reserva span {
-    color: #87909d;
-    font-size: 11px;
+    color: #7b8ba0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .35px;
+    text-transform: uppercase;
 }
 
-.datos-detalle-reserva strong {
-    color: #334155;
-    font-size: 13px;
+.datos-factura-reserva strong {
+    color: #243b53;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.tabla-factura-reserva {
+    border: 1px solid #e6ecf3;
+    border-radius: 13px;
+    margin-top: 18px;
+    overflow-x: auto;
+}
+
+.tabla-factura-reserva table {
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.tabla-factura-reserva th:first-child,
+.tabla-factura-reserva td:first-child {
+    width: 46%;
+}
+
+.tabla-factura-reserva th:nth-child(2),
+.tabla-factura-reserva td:nth-child(2) {
+    width: 12%;
+}
+
+.tabla-factura-reserva th:nth-child(3),
+.tabla-factura-reserva td:nth-child(3) {
+    width: 21%;
+}
+
+.tabla-factura-reserva th:nth-child(4),
+.tabla-factura-reserva td:nth-child(4) {
+    width: 21%;
+}
+
+.tabla-factura-reserva th,
+.tabla-factura-reserva td {
+    border-bottom: 1px solid #edf1f6;
+    padding: 12px 11px;
+}
+
+.tabla-factura-reserva thead {
+    background: #f4f7fb;
+    color: #647992;
+    font-size: 10px;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+}
+
+.tabla-factura-reserva tbody td:first-child {
+    color: #2b4058;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.tabla-factura-reserva th:not(:first-child),
+.tabla-factura-reserva td:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabla-factura-reserva tfoot {
+    background: #edf4fd;
+}
+
+.tabla-factura-reserva tfoot th {
+    color: #486482;
+    text-align: right;
+}
+
+.tabla-factura-reserva tfoot th,
+.tabla-factura-reserva tfoot td {
+    border-bottom: 0;
+    color: #173b61;
+    font-size: 14px;
+    font-weight: 800;
+    padding-bottom: 14px;
+    padding-top: 14px;
+}
+
+.nota-factura-reserva {
+    background: #f8fafc;
+    border-left: 3px solid #cbd8e8;
+    border-radius: 0 7px 7px 0;
+    color: #7b8998;
+    font-size: 11px;
+    line-height: 1.45;
+    margin: 12px 0 0;
+    padding: 8px 10px;
+}
+
+@media (max-width: 600px) {
+    .datos-factura-reserva {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .formulario-detalle-reserva {
+        padding: 20px 16px;
+    }
+
+    .cabecera-dialogo-reserva {
+        margin-bottom: 16px;
+    }
+
+    .tabla-factura-reserva table {
+        min-width: 520px;
+        table-layout: auto;
+    }
 }
 
 .estado-detalle-reserva {
@@ -1925,7 +2082,8 @@ button,a {
 }
 
 .form-edicion-producto input,
-.form-edicion-producto select {
+.form-edicion-producto select,
+.form-edicion-producto textarea {
     background: #fff;
     border: 1px solid #d4deea;
     border-radius: 8px;
@@ -1937,7 +2095,8 @@ button,a {
 }
 
 .form-edicion-producto input:focus,
-.form-edicion-producto select:focus {
+.form-edicion-producto select:focus,
+.form-edicion-producto textarea:focus {
     border-color: #4778ee;
     outline: 3px solid rgba(71, 120, 238, .14);
 }
@@ -1949,6 +2108,18 @@ button,a {
 }
 
 .estado-edicion-producto[hidden] {
+    display: none;
+}
+
+.form-edicion-producto .grupo-especifico label {
+    color: #40566f;
+    display: grid;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 7px;
+}
+
+.form-edicion-producto .grupo-especifico[hidden] {
     display: none;
 }
 

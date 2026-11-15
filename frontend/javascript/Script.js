@@ -133,6 +133,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		catalogo = [];
 	}
 	if (!Array.isArray(catalogo)) return;
+	catalogo.forEach((producto) => {
+		if (producto?.id === "cuaderno" && producto.categoria === "utiles") {
+			producto.id = "lapicera";
+		}
+		if (producto?.id === "chomba" && producto.categoria === "ropa" && producto.nombre === "Chomba EEST N°1") {
+			producto.nombre = "Remera manga corta EEST N°1";
+		}
+	});
 
 	const categoriasCatalogo = {
 		ropa: "Indumentaria escolar",
@@ -151,12 +159,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	catalogo.forEach((producto) => {
 		if (!producto?.id || !producto.nombre || !Number.isSafeInteger(producto.precio)) return;
+		const informacionAdicional = [
+			producto.descripcion,
+			...Object.values(producto.detalles || {})
+		].filter((valor) => typeof valor === "string" && valor.trim()).join(" · ");
 		const existente = contenedorCatalogo.querySelector(`[data-producto-id="${CSS.escape(producto.id)}"]`);
 		if (existente) {
 			const nombre = existente.querySelector(".producto-nombre");
 			const precio = existente.querySelector(".producto-precio");
+			const categoria = existente.querySelector(".producto-categoria");
+			const imagen = existente.querySelector(".producto-imagen img");
+			let descripcion = existente.querySelector(".producto-descripcion");
 			if (nombre) nombre.textContent = producto.nombre;
 			if (precio) precio.textContent = formatoPrecio.format(producto.precio);
+			if (categoria) categoria.textContent = categoriasCatalogo[producto.categoria] || "Productos";
+			if (imagen) {
+				imagen.alt = producto.nombre;
+				if (producto.imagen) imagen.src = producto.imagen;
+			}
+			if (informacionAdicional) {
+				if (!descripcion) {
+					descripcion = document.createElement("p");
+					descripcion.className = "producto-descripcion";
+					nombre?.after(descripcion);
+				}
+				if (descripcion) descripcion.textContent = informacionAdicional;
+			} else {
+				descripcion?.remove();
+			}
 			return;
 		}
 		if (!producto.id.startsWith("producto-")) return;
@@ -171,6 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					</div>
 					<div class="producto-detalle">
 						<p class="producto-nombre"></p>
+						<p class="producto-descripcion"></p>
 						<p class="producto-categoria"></p>
 						<div class="producto-pie">
 							<p class="producto-precio"></p>
@@ -179,6 +210,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</div>
 				</div>`;
 			enlace.querySelector(".producto-nombre").textContent = producto.nombre;
+			const descripcion = enlace.querySelector(".producto-descripcion");
+			descripcion.textContent = informacionAdicional;
+			descripcion.hidden = !informacionAdicional;
 			enlace.querySelector(".producto-categoria").textContent = categoriasCatalogo[producto.categoria] || "Productos";
 			enlace.querySelector(".producto-precio").textContent = formatoPrecio.format(producto.precio);
 			contenedorCatalogo.append(enlace);
@@ -190,7 +224,12 @@ document.addEventListener("DOMContentLoaded", () => {
 // Reserva y carrito de productos
 (() => {
 	const storageKey = "mst-reserva-carrito";
-	const confirmedKey = "mst-reservas-confirmadas";
+	const productKeyByPage = {
+		"remera.html": "remera-algodon",
+		"remeracortazul.html": "remera-manga-corta",
+		"cuadernillos.html": "cuaderno-comunicados",
+		"buzo.html": "buzo"
+	};
 
 	const loadArray = (key) => {
 		try {
@@ -316,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			dateInput.focus();
 		});
 
-		scheduleBackdrop.querySelector(".reservation-schedule-confirm").addEventListener("click", () => {
+		scheduleBackdrop.querySelector(".reservation-schedule-confirm").addEventListener("click", async (event) => {
 			const date = scheduleBackdrop.querySelector(".reservation-schedule-date").value;
 			const time = scheduleBackdrop.querySelector(".reservation-schedule-time").value;
 			const error = scheduleBackdrop.querySelector(".reservation-schedule-error");
@@ -324,22 +363,54 @@ document.addEventListener("DOMContentLoaded", () => {
 				error.textContent = "Completá la fecha y la hora de retiro.";
 				return;
 			}
-			const confirmed = loadArray(confirmedKey);
-			saveArray(confirmedKey, [...confirmed, ...cart.map((item) => ({
-				...item,
-				reservedAt: new Date().toISOString(),
-				pickupDate: date,
-				pickupTime: time,
-				status: "Pendiente"
-			}))]);
-			cart = [];
-			saveArray(storageKey, cart);
-			renderCart();
-			updateBadge();
-			closeSchedule();
-			const content = backdrop.querySelector(".reservation-cart-content");
-			content.innerHTML = '<div class="reservation-cart-empty"><span>✓</span><h3>Reserva realizada</h3><p>Tu reserva fue registrada correctamente.</p></div>';
-			backdrop.querySelector(".reservation-confirm-button").hidden = true;
+			const confirmButton = event.currentTarget;
+			confirmButton.disabled = true;
+			error.textContent = "";
+			try {
+				const response = await fetch("../../backend/reservas.php", {
+					method: "POST",
+					credentials: "same-origin",
+					headers: { "Content-Type": "application/json", Accept: "application/json" },
+					body: JSON.stringify({
+						fecha_retiro: date,
+						hora_retiro: time,
+						items: cart.map((item) => {
+							const pagina = String(item.page || "").split("?")[0].split("/").pop().toLowerCase();
+							return {
+								productKey: item.productKey || productKeyByPage[pagina] || "",
+								quantity: Number(item.quantity),
+								talle: item.talle || "",
+								color: item.color || ""
+							};
+						})
+					})
+				});
+				const tipoContenido = response.headers.get("content-type") || "";
+				if (!tipoContenido.includes("application/json")) {
+					throw new Error("El servidor no devolvió una respuesta válida. Intentá nuevamente.");
+				}
+				const datos = await response.json();
+				if (!response.ok) {
+					throw new Error(datos.mensaje || "No se pudo registrar la reserva.");
+				}
+				if (!datos.reserva?.codigo) {
+					throw new Error("El servidor no confirmó el registro de la reserva.");
+				}
+
+				cart = [];
+				saveArray(storageKey, cart);
+				renderCart();
+				updateBadge();
+				closeSchedule();
+				const content = backdrop.querySelector(".reservation-cart-content");
+				content.innerHTML = '<div class="reservation-cart-empty"><span>✓</span><h3>Reserva realizada</h3><p></p></div>';
+				content.querySelector("p").textContent = `${datos.mensaje} Código: ${datos.reserva.codigo}.`;
+				backdrop.querySelector(".reservation-confirm-button").hidden = true;
+			} catch (requestError) {
+				error.textContent = requestError.message || "No se pudo registrar la reserva.";
+			} finally {
+				confirmButton.disabled = false;
+			}
 		});
 	};
 
@@ -424,6 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		const sizeSelect = ficha.querySelector('select[id^="talle-"]');
 		const product = {
 			id: `${location.pathname.split("/").pop()}-${Date.now()}`,
+			productKey: ficha.dataset.productKey || productKeyByPage[location.pathname.split("/").pop().toLowerCase()] || "",
 			name: ficha.querySelector("h1")?.textContent.trim() || "Producto",
 			price: parsePrice(ficha.querySelector(".precio")?.textContent),
 			quantity: Math.min(2, Math.max(1, Number.parseInt(quantityInput?.value, 10) || 1)),
@@ -460,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Seccion de opiniones
 const opinionsStorageKey = "mst-opiniones";
-const opinionsResetKey = "mst-opiniones-reset10";
+const opinionsResetKey = "mst-opiniones-reset11";
 const readOpinions = () => {
 	try {
 		const savedOpinions = JSON.parse(localStorage.getItem(opinionsStorageKey));

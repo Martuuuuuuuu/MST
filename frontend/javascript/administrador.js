@@ -15,6 +15,14 @@ const autenticarPanel = async () => {
 			return;
 		}
 
+		const administrador = session.administrador || {};
+		const nombreAdministrador = [administrador.nombre, administrador.apellido]
+			.filter((parte) => typeof parte === "string" && parte.trim())
+			.map((parte) => parte.trim())
+			.join(" ");
+		document.querySelector("#nombre-administrador").textContent = nombreAdministrador || administrador.email || "Administrador";
+		document.querySelector("#email-administrador").textContent = administrador.email || "Panel de gestión";
+		document.querySelector(".administrador .avatar").textContent = (nombreAdministrador || "A").charAt(0).toLocaleUpperCase("es");
 		document.body.classList.remove("panel-pendiente");
 	} catch (error) {
 		console.error("No se pudo validar la sesión para mostrar el panel.", error);
@@ -328,6 +336,16 @@ const estadoEdicionProducto = document.querySelector("#estado-edicion-producto")
 const claveCatalogoAdmin = "mst-catalogo-admin";
 let filaProductoEnEdicion = null;
 let cambiosCatalogoAdmin = [];
+const leerImagenProducto = (archivo) => new Promise((resolve, reject) => {
+    if (!archivo || !archivo.name) {
+        resolve("");
+        return;
+    }
+    const lector = new FileReader();
+    lector.onload = () => resolve(String(lector.result || ""));
+    lector.onerror = () => reject(new Error("No se pudo leer la imagen seleccionada."));
+    lector.readAsDataURL(archivo);
+});
 
 const actualizarFilaProducto = (fila) => {
     fila.dataset.nombre = fila.dataset.nombre.trim();
@@ -386,7 +404,38 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
     try {
         const catalogoGuardado = localStorage.getItem(claveCatalogoAdmin);
         if (catalogoGuardado !== null) {
-            const productosGuardados = JSON.parse(catalogoGuardado);
+            let productosGuardados = JSON.parse(catalogoGuardado);
+            let catalogoMigrado = false;
+            productosGuardados.forEach((producto) => {
+                if (producto?.id === "chomba" && producto.categoria === "ropa" && producto.nombre === "Chomba EEST N°1") {
+                    producto.nombre = "Remera manga corta EEST N°1";
+                    catalogoMigrado = true;
+                }
+            });
+            const filaCuadernoBase = listaProductosAdmin.querySelector('[data-id="cuaderno"]');
+            if (filaCuadernoBase) {
+                const nombreCuaderno = filaCuadernoBase.dataset.nombre.trim().toLocaleLowerCase("es");
+                for (let indice = productosGuardados.length - 1; indice >= 0; indice -= 1) {
+                    const producto = productosGuardados[indice];
+                    const nombreProducto = String(producto?.nombre || "").trim().toLocaleLowerCase("es");
+                    const esLapiceraResidual = producto?.categoria === "utiles" && (
+                        producto.id === "lapicera" ||
+                        producto.id === "cuaderno" ||
+                        nombreProducto === "lapicera eest n°1"
+                    );
+                    if (
+                        esLapiceraResidual ||
+                        (
+                            producto?.id !== filaCuadernoBase.dataset.id &&
+                            nombreProducto === nombreCuaderno
+                        )
+                    ) {
+                        productosGuardados.splice(indice, 1);
+                        catalogoMigrado = true;
+                        break;
+                    }
+                }
+            }
             const datosInvalidos = !Array.isArray(productosGuardados) || productosGuardados.some((producto) => (
                 !producto ||
                 typeof producto.id !== "string" ||
@@ -398,15 +447,9 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
                 !Object.hasOwn(nombresDisponibilidadAdmin, producto.disponibilidad)
             ));
             if (datosInvalidos) throw new Error("Los datos guardados del catálogo no tienen un formato válido.");
+            if (catalogoMigrado) localStorage.setItem(claveCatalogoAdmin, JSON.stringify(productosGuardados));
 
-            cambiosCatalogoAdmin = productosGuardados.map((producto) => ({
-                id: producto.id,
-                nombre: producto.nombre,
-                categoria: producto.categoria,
-                precio: producto.precio,
-                stock: producto.stock,
-                disponibilidad: producto.disponibilidad
-            }));
+            cambiosCatalogoAdmin = productosGuardados.map((producto) => ({ ...producto }));
             productosGuardados.forEach((productoGuardado) => {
                 const fila = [...listaProductosAdmin.querySelectorAll("[data-producto]")].find((producto) => producto.dataset.id === productoGuardado.id);
                 if (!fila) {
@@ -439,39 +482,26 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
         camposEdicionProducto.namedItem("nombre").value = filaProductoEnEdicion.dataset.nombre;
         camposEdicionProducto.namedItem("precio").value = filaProductoEnEdicion.dataset.precio;
         camposEdicionProducto.namedItem("stock").value = filaProductoEnEdicion.dataset.stock;
-        camposEdicionProducto.namedItem("categoria").value = filaProductoEnEdicion.dataset.categoria;
         camposEdicionProducto.namedItem("disponibilidad").value = filaProductoEnEdicion.dataset.disponibilidad;
+        const productoGuardado = cambiosCatalogoAdmin.find((producto) => producto.id === filaProductoEnEdicion.dataset.id) || {};
+        camposEdicionProducto.namedItem("descripcion").value = productoGuardado.descripcion || "";
+        camposEdicionProducto.namedItem("imagen").value = "";
         ocultarErrorEdicion();
         dialogoEditarProducto.showModal();
     });
 
-    tarjetasProductosContenedor?.addEventListener("click", (event) => {
-        const botonEditar = event.target.closest("[data-editar-producto]");
-        if (!botonEditar) return;
-
-        filaProductoEnEdicion = [...listaProductosAdmin.querySelectorAll("[data-producto]")]
-            .find((producto) => producto.dataset.id === botonEditar.dataset.productoId);
-        if (!filaProductoEnEdicion) return;
-
-        camposEdicionProducto.namedItem("nombre").value = filaProductoEnEdicion.dataset.nombre;
-        camposEdicionProducto.namedItem("precio").value = filaProductoEnEdicion.dataset.precio;
-        camposEdicionProducto.namedItem("stock").value = filaProductoEnEdicion.dataset.stock;
-        camposEdicionProducto.namedItem("categoria").value = filaProductoEnEdicion.dataset.categoria;
-        camposEdicionProducto.namedItem("disponibilidad").value = filaProductoEnEdicion.dataset.disponibilidad;
-        ocultarErrorEdicion();
-        dialogoEditarProducto.showModal();
-    });
-
-    formularioEdicionProducto.addEventListener("submit", (event) => {
+    formularioEdicionProducto.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!filaProductoEnEdicion) return;
 
+        const datos = new FormData(formularioEdicionProducto);
         const nombre = camposEdicionProducto.namedItem("nombre").value.trim();
         const precio = Number(camposEdicionProducto.namedItem("precio").value);
         const stockIngresado = camposEdicionProducto.namedItem("stock").value;
         const stock = stockIngresado === "" ? null : Number(stockIngresado);
-        const categoria = camposEdicionProducto.namedItem("categoria").value;
+        const categoria = filaProductoEnEdicion.dataset.categoria;
         const disponibilidad = camposEdicionProducto.namedItem("disponibilidad").value;
+        const imagen = datos.get("imagen");
         if (
             !nombre ||
             !Number.isSafeInteger(precio) ||
@@ -480,14 +510,38 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
             !Object.hasOwn(nombresCategoriaAdmin, categoria) ||
             !Object.hasOwn(nombresDisponibilidadAdmin, disponibilidad)
         ) {
-            mostrarErrorEdicion("Revisá el nombre, el precio, el stock, la categoría y la disponibilidad.");
+            mostrarErrorEdicion("Revisá los datos del producto.");
             return;
         }
 
+        if (imagen?.size > 5 * 1024 * 1024) {
+            mostrarErrorEdicion("La imagen debe pesar 5 MB o menos.");
+            return;
+        }
+        if (imagen?.name && !["image/jpeg", "image/png", "image/webp"].includes(imagen.type)) {
+            mostrarErrorEdicion("La imagen debe estar en formato JPG, PNG o WebP.");
+            return;
+        }
+
+        const productoExistente = cambiosCatalogoAdmin.find((producto) => producto.id === filaProductoEnEdicion.dataset.id) || {};
+        let imagenGuardada = productoExistente.imagen || filaProductoEnEdicion.querySelector("img")?.getAttribute("src") || "";
+        if (imagen?.name) {
+            try {
+                imagenGuardada = await leerImagenProducto(imagen);
+            } catch (error) {
+                console.error("No se pudo leer la imagen del producto.", error);
+                mostrarErrorEdicion("No se pudo leer la imagen seleccionada.");
+                return;
+            }
+        }
         const productoActualizado = {
+            ...productoExistente,
             id: filaProductoEnEdicion.dataset.id,
             nombre,
+            descripcion: String(datos.get("descripcion") || "").trim(),
             categoria,
+            detalles: productoExistente.detalles || {},
+            imagen: imagenGuardada,
             precio,
             stock,
             disponibilidad
@@ -511,10 +565,15 @@ if (listaProductosAdmin && dialogoEditarProducto && formularioEdicionProducto) {
         filaProductoEnEdicion.dataset.precio = String(precio);
         filaProductoEnEdicion.dataset.stock = stock === null ? "" : String(stock);
         filaProductoEnEdicion.dataset.disponibilidad = disponibilidad;
+        const imagenFila = filaProductoEnEdicion.querySelector("img");
+        if (imagenFila) {
+            imagenFila.src = imagenGuardada;
+            imagenFila.alt = nombre;
+        }
         actualizarFilaProducto(filaProductoEnEdicion);
         filaProductoEnEdicion = null;
         dialogoEditarProducto.close();
-        buscadorProductos?.dispatchEvent(new Event("input", { bubbles: true }));
+        seleccionarCategoriaProductos(categoria === "cuadernos" ? "utiles" : categoria);
     });
 
     const cerrarEdicionProducto = () => {
@@ -539,33 +598,33 @@ if (formularioProducto && dialogoNuevoProducto) {
     const botonCancelar = document.querySelector("#cancelar-form-producto");
     const tipoProducto = document.querySelector("#tipo-producto");
     const camposRopa = document.querySelector("#campos-ropa");
-    const camposCuadernos = document.querySelector("#campos-cuadernos");
     const camposUtiles = document.querySelector("#campos-utiles");
+    const camposBotiquin = document.querySelector("#campos-botiquin");
+    const camposLimpieza = document.querySelector("#campos-limpieza");
+    const gruposPorCategoria = {
+        ropa: camposRopa,
+        utiles: camposUtiles,
+        botiquin: camposBotiquin,
+        limpieza: camposLimpieza
+    };
 
     const actualizarCampos = () => {
         const tipoSeleccionado = tipoProducto.value;
-        const esRopa = tipoSeleccionado === "ropa";
-        const sonCuadernos = tipoSeleccionado === "cuadernos";
-        const sonUtiles = tipoSeleccionado === "utiles";
-
-        camposRopa.hidden = !esRopa;
-        camposCuadernos.hidden = !sonCuadernos;
-        camposUtiles.hidden = !sonUtiles;
-
-        camposRopa.querySelectorAll("input").forEach(campo => {
-            campo.required = esRopa;
-        });
-
-        camposUtiles.querySelectorAll("input").forEach(campo => {
-            campo.required = sonUtiles;
-        });
-
-        camposCuadernos.querySelectorAll("input").forEach(campo => {
-            campo.required = sonCuadernos;
+        Object.entries(gruposPorCategoria).forEach(([categoria, grupo]) => {
+            if (!grupo) return;
+            const activo = categoria === tipoSeleccionado;
+            grupo.hidden = !activo;
+            grupo.querySelectorAll("input").forEach((campo) => {
+                const requiereDatosCompletos = grupo.id !== "campos-botiquin" && grupo.id !== "campos-limpieza";
+                campo.required = activo && (requiereDatosCompletos || campo.hasAttribute("data-requerido"));
+            });
         });
     };
 
     botonAbrir.addEventListener("click", () => {
+        const categoriaFijada = categoriaFiltroProductos !== "todas";
+        tipoProducto.disabled = categoriaFijada;
+        tipoProducto.value = categoriaFijada ? categoriaFiltroProductos : "";
         actualizarCampos();
         dialogoNuevoProducto.showModal();
     });
@@ -574,7 +633,9 @@ if (formularioProducto && dialogoNuevoProducto) {
 
     dialogoNuevoProducto.addEventListener("close", () => {
         formularioProducto.reset();
+        tipoProducto.disabled = false;
         actualizarCampos();
+        document.querySelector("#estado-producto").textContent = "";
     });
 
     botonCerrar.addEventListener("click", cerrarFormulario);
@@ -592,7 +653,7 @@ if (formularioProducto && dialogoNuevoProducto) {
         const nombre = String(datos.get("nombre") || "").trim();
         const precio = Number(datos.get("precio"));
         const stock = Number(datos.get("stock"));
-        const categoria = String(datos.get("tipo_producto"));
+        const categoria = tipoProducto.value;
         const imagen = datos.get("imagen");
 
         if (!nombre || !Number.isSafeInteger(precio) || precio < 0 ||
@@ -601,23 +662,33 @@ if (formularioProducto && dialogoNuevoProducto) {
             return;
         }
 
-        const leerImagen = (archivo) => new Promise((resolve) => {
-            if (!archivo || !archivo.name) {
-                resolve("");
-                return;
-            }
-            const lector = new FileReader();
-            lector.onload = () => resolve(String(lector.result || ""));
-            lector.onerror = () => resolve("");
-            lector.readAsDataURL(archivo);
-        });
+        if (imagen?.size > 5 * 1024 * 1024) {
+            estadoProducto.textContent = "La imagen debe pesar 5 MB o menos.";
+            return;
+        }
+        if (imagen?.name && !["image/jpeg", "image/png", "image/webp"].includes(imagen.type)) {
+            estadoProducto.textContent = "La imagen debe estar en formato JPG, PNG o WebP.";
+            return;
+        }
 
-        const imagenGuardada = await leerImagen(imagen);
+        let imagenGuardada;
+        try {
+            imagenGuardada = await leerImagenProducto(imagen);
+        } catch (error) {
+            console.error("No se pudo leer la imagen del producto.", error);
+            estadoProducto.textContent = "No se pudo leer la imagen seleccionada.";
+            return;
+        }
+        const detalles = {};
+        gruposPorCategoria[categoria]?.querySelectorAll("input").forEach((campo) => {
+            if (campo.value.trim()) detalles[campo.name] = campo.value.trim();
+        });
         const nuevoProducto = {
-            id: `producto-${Date.now()}`,
+            id: `producto-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
             nombre,
             descripcion: String(datos.get("descripcion") || ""),
             categoria,
+            detalles,
             precio,
             stock,
             disponibilidad: stock > 0 ? "disponible" : "agotado",
@@ -627,9 +698,12 @@ if (formularioProducto && dialogoNuevoProducto) {
         let catalogoGuardado = [];
         try {
             const guardado = JSON.parse(localStorage.getItem(claveCatalogoAdmin) || "[]");
-            catalogoGuardado = Array.isArray(guardado) ? guardado : [];
-        } catch {
-            catalogoGuardado = [];
+            if (!Array.isArray(guardado)) throw new Error("El catálogo guardado no tiene un formato válido.");
+            catalogoGuardado = guardado;
+        } catch (error) {
+            console.error("No se pudo leer el catálogo antes de agregar un producto.", error);
+            estadoProducto.textContent = "No se pudo leer el catálogo guardado. Recargá el panel e intentá nuevamente.";
+            return;
         }
 
         const catalogoActualizado = [...catalogoGuardado, nuevoProducto];
@@ -645,8 +719,9 @@ if (formularioProducto && dialogoNuevoProducto) {
         cambiosCatalogoAdmin = catalogoActualizado;
         estadoProducto.textContent = "Producto agregado correctamente.";
         formularioProducto.reset();
+        tipoProducto.value = categoria;
         actualizarCampos();
-        filtrarProductos();
+        seleccionarCategoriaProductos(categoria === "cuadernos" ? "utiles" : categoria);
         setTimeout(cerrarFormulario, 800);
     });
 
@@ -656,9 +731,11 @@ if (formularioProducto && dialogoNuevoProducto) {
 // reservas
 const buscarReservas = document.querySelector("#buscar-reservas");
 const filtroReservas = document.querySelector("#filtro-reservas");
-let filasReservas = [];
+const filtroMesReservas = document.querySelector("#filtro-mes-reservas");
+let filasReservas = [...document.querySelectorAll("#lista-reservas tr[data-estado]")];
 const contadorReservas = document.querySelector("#cantidad-reservas-visibles");
 const sinResultadosReservas = document.querySelector("#sin-resultados-reservas");
+let errorCargaReservas = "";
 
 const normalizarReserva = (valor) => String(valor ?? "")
     .normalize("NFD")
@@ -669,12 +746,14 @@ const normalizarReserva = (valor) => String(valor ?? "")
 const filtrarReservas = () => {
     const texto = normalizarReserva(buscarReservas?.value);
     const estado = filtroReservas?.value || "todos";
+    const mes = filtroMesReservas?.value || "todos";
     let visibles = 0;
 
     filasReservas.forEach((fila) => {
         const coincideTexto = normalizarReserva(fila.dataset.reservaBusqueda).includes(texto);
         const coincideEstado = estado === "todos" || fila.dataset.estado === estado;
-        const visible = coincideTexto && coincideEstado;
+        const coincideMes = mes === "todos" || fila.dataset.mesReserva === mes;
+        const visible = coincideTexto && coincideEstado && coincideMes;
         fila.hidden = !visible;
         if (visible) visibles += 1;
     });
@@ -684,11 +763,14 @@ const filtrarReservas = () => {
     }
     if (sinResultadosReservas) {
         sinResultadosReservas.hidden = visibles > 0;
+        sinResultadosReservas.textContent = errorCargaReservas
+            || (filasReservas.length === 0 ? "Todavía no hay reservas registradas." : "No se encontraron reservas con esos filtros.");
     }
 };
 
 buscarReservas?.addEventListener("input", filtrarReservas);
 filtroReservas?.addEventListener("change", filtrarReservas);
+filtroMesReservas?.addEventListener("change", filtrarReservas);
 
 const dialogoReserva = document.querySelector("#dialogo-reserva");
 let filaReservaSeleccionada = null;
@@ -698,6 +780,13 @@ const nombresEstadosReserva = {
     preparando: "Preparando",
     entregada: "Entregada",
     cancelada: "Cancelada"
+};
+
+const aplicarEstadoReserva = (fila, estado) => {
+    const insignia = fila.querySelector(".estado-reserva");
+    insignia.className = `estado-reserva ${estado}`;
+    insignia.textContent = nombresEstadosReserva[estado];
+    fila.dataset.estado = estado;
 };
 
 const actualizarResumenEstadosReserva = () => {
@@ -717,19 +806,58 @@ const actualizarResumenEstadosReserva = () => {
     }
 };
 
-const abrirDetalleReserva = (fila) => {
+const abrirDetalleReserva = (fila, productos = []) => {
     if (!dialogoReserva) return;
     filaReservaSeleccionada = fila;
     const celdas = fila.querySelectorAll("td");
     const cliente = fila.querySelector(".cliente-reserva");
+    const parsearMontoReserva = (valor) => {
+        if (typeof valor === "number") return Number.isFinite(valor) ? valor : 0;
+        return Number(String(valor || "").replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")) || 0;
+    };
+    const total = parsearMontoReserva(fila.dataset.totalReserva);
+    const cantidadFila = Number(fila.dataset.cantidadReserva) || 1;
+    const productosFactura = Array.isArray(productos) && productos.length
+        ? productos.map((producto) => {
+            const cantidad = Number(producto.cantidad) || 1;
+            const precioUnitario = parsearMontoReserva(producto.precio_unitario ?? producto.precio);
+            const subtotalIngresado = parsearMontoReserva(producto.subtotal);
+            return {
+                nombre: String(producto.producto || producto.nombre || producto.name || "Producto"),
+                cantidad,
+                precioUnitario,
+                subtotal: subtotalIngresado || precioUnitario * cantidad
+            };
+        })
+        : [{
+            nombre: celdas[2].textContent.trim(),
+            cantidad: cantidadFila,
+            precioUnitario: total / cantidadFila,
+            subtotal: total
+        }];
+    const formatoMoneda = new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        maximumFractionDigits: 0
+    });
+    const lineasProductosReserva = document.querySelector("#lineas-productos-reserva");
+    lineasProductosReserva.replaceChildren();
+    productosFactura.forEach((producto) => {
+        const filaProducto = document.createElement("tr");
+        [producto.nombre, String(producto.cantidad), formatoMoneda.format(producto.precioUnitario), formatoMoneda.format(producto.subtotal)]
+            .forEach((valor) => {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                filaProducto.append(celda);
+            });
+        lineasProductosReserva.append(filaProducto);
+    });
 
-    document.querySelector("#titulo-detalle-reserva").textContent = celdas[0].textContent.trim();
+    document.querySelector("#titulo-detalle-reserva").textContent = `Comprobante ${celdas[0].textContent.trim()}`;
     document.querySelector("#detalle-cliente-reserva").textContent = cliente.querySelector("strong").textContent.trim();
     document.querySelector("#detalle-contacto-reserva").textContent = cliente.querySelector("small").textContent.trim();
-    document.querySelector("#detalle-producto-reserva").textContent = celdas[2].textContent.trim();
-    document.querySelector("#detalle-cantidad-reserva").textContent = celdas[3].textContent.trim();
-    document.querySelector("#detalle-total-reserva").textContent = celdas[4].textContent.trim();
-    document.querySelector("#detalle-fecha-reserva").textContent = celdas[5].textContent.trim();
+    document.querySelector("#detalle-total-reserva").textContent = formatoMoneda.format(total);
+    document.querySelector("#detalle-fecha-reserva").textContent = celdas[3].textContent.trim();
     document.querySelector("#estado-detalle-reserva").value = fila.dataset.estado;
     dialogoReserva.showModal();
 };
@@ -752,6 +880,11 @@ dialogoReserva?.addEventListener("click", (event) => {
 document.querySelector("#guardar-detalle-reserva")?.addEventListener("click", async () => {
     if (!filaReservaSeleccionada) return;
     const nuevoEstado = document.querySelector("#estado-detalle-reserva").value;
+    if (!Object.hasOwn(nombresEstadosReserva, nuevoEstado)) {
+        window.alert("Seleccioná un estado válido para la reserva.");
+        return;
+    }
+
     try {
         const respuesta = await fetch("../../backend/reservas.php", {
             method: "PATCH",
@@ -762,66 +895,71 @@ document.querySelector("#guardar-detalle-reserva")?.addEventListener("click", as
                 estado: nuevoEstado
             })
         });
+        const tipoContenido = respuesta.headers.get("content-type") || "";
+        if (!tipoContenido.includes("application/json")) {
+            throw new Error("El servidor no devolvió JSON. Verificá que reservas.php esté disponible.");
+        }
         const datos = await respuesta.json();
         if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudo actualizar la reserva.");
     } catch (error) {
         window.alert(error.message);
         return;
     }
-    const insignia = filaReservaSeleccionada.querySelector(".estado-reserva");
-    insignia.className = `estado-reserva ${nuevoEstado}`;
-    insignia.textContent = nombresEstadosReserva[nuevoEstado];
-    filaReservaSeleccionada.dataset.estado = nuevoEstado;
+
+    aplicarEstadoReserva(filaReservaSeleccionada, nuevoEstado);
     actualizarResumenEstadosReserva();
     filtrarReservas();
-    cargarReservasAdministrador();
-
-    document.querySelectorAll('.opcion-menu[data-seccion="reservas"]').forEach((opcion) => {
-        opcion.addEventListener("click", cargarReservasAdministrador);
-    });
-
-    window.addEventListener("pageshow", cargarReservasAdministrador);
     cerrarDetalleReserva();
 });
 
 const cargarReservasAdministrador = async () => {
     const tabla = document.querySelector("#lista-reservas");
     if (!tabla) return;
+    tabla.replaceChildren();
+    errorCargaReservas = "";
     try {
         const respuesta = await fetch(`../../backend/reservas.php?v=${Date.now()}`, {
             credentials: "same-origin",
             headers: { Accept: "application/json" }
         });
+        const tipoContenido = respuesta.headers.get("content-type") || "";
+        if (!tipoContenido.includes("application/json")) {
+            throw new Error("El servidor no devolvió JSON. Verificá que reservas.php esté disponible.");
+        }
         const datos = await respuesta.json();
         if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron cargar las reservas.");
 
-        tabla.replaceChildren();
         datos.reservas.forEach((reserva) => {
             const fila = document.createElement("tr");
-            const fecha = new Date(reserva.fecha_reserva.replace(" ", "T"));
+            const mesISO = String(reserva.fecha_reserva).match(/^\d{4}-(\d{2})-\d{2}/)?.[1];
+            const fechaCreacion = new Date(String(reserva.fecha_reserva).replace(" ", "T"));
             const nombres = reserva.cliente.split(" ");
             const iniciales = `${nombres.shift()?.charAt(0) || ""}${nombres.pop()?.charAt(0) || ""}`.toUpperCase();
             fila.dataset.idReserva = reserva.id_reserva;
+            fila.dataset.codigoReserva = String(reserva.codigo || "");
+            fila.dataset.cantidadReserva = String(reserva.cantidad || 1);
+            fila.dataset.totalReserva = String(reserva.total || 0);
             fila.dataset.estado = reserva.estado;
-            fila.dataset.reservaBusqueda = `${reserva.codigo} ${reserva.cliente} ${reserva.productos} ${reserva.email}`.toLocaleLowerCase("es");
+            fila.dataset.mesReserva = mesISO
+                ? String(Number(mesISO))
+                : Number.isNaN(fechaCreacion.getTime()) ? "" : String(fechaCreacion.getMonth() + 1);
+            fila.dataset.reservaBusqueda = `${reserva.codigo} ${reserva.cliente} ${reserva.productos} ${reserva.email} ${reserva.telefono || ""}`.toLocaleLowerCase("es");
             fila.innerHTML = `
                 <td><strong>#${reserva.codigo}</strong></td>
                 <td><div class="cliente-reserva"><span class="avatar-reserva">${iniciales}</span><div><strong></strong><small></small></div></div></td>
-                <td></td><td></td><td><strong></strong></td><td></td>
-                <td><span class="estado-reserva"></span></td>
+                <td></td><td></td><td><span class="estado-reserva"></span></td>
                 <td><button class="accion-reserva" type="button">Ver</button></td>`;
             fila.querySelector(".cliente-reserva strong").textContent = reserva.cliente;
-            fila.querySelector(".cliente-reserva small").textContent = reserva.email;
+            fila.querySelector(".cliente-reserva small").textContent = [reserva.email, reserva.telefono].filter(Boolean).join(" · ");
             fila.children[2].textContent = reserva.productos;
-            fila.children[3].textContent = reserva.cantidad;
-            fila.children[4].textContent = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(reserva.total);
-            fila.children[5].textContent = Number.isNaN(fecha.getTime())
-                ? reserva.fecha_reserva
-                : new Intl.DateTimeFormat("es-AR", { dateStyle: "medium", timeStyle: "short" }).format(fecha);
+            const fechaRetiro = String(reserva.fecha_retiro || "");
+            const partesFecha = fechaRetiro.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            const fechaFormateada = partesFecha ? `${partesFecha[3]}/${partesFecha[2]}/${partesFecha[1]}` : reserva.fecha_reserva;
+            fila.children[3].textContent = [fechaFormateada, reserva.hora_retiro].filter(Boolean).join(" ");
             const insignia = fila.querySelector(".estado-reserva");
             insignia.classList.add(reserva.estado);
             insignia.textContent = nombresEstadosReserva[reserva.estado] || reserva.estado;
-            fila.querySelector(".accion-reserva").addEventListener("click", () => abrirDetalleReserva(fila));
+            fila.querySelector(".accion-reserva").addEventListener("click", () => abrirDetalleReserva(fila, reserva.items));
             tabla.append(fila);
         });
 
@@ -829,10 +967,19 @@ const cargarReservasAdministrador = async () => {
         actualizarResumenEstadosReserva();
         filtrarReservas();
     } catch (error) {
-        tabla.innerHTML = '<tr><td colspan="8">No se pudieron cargar las reservas.</td></tr>';
-        console.error(error);
+        errorCargaReservas = "No se pudieron cargar las reservas. Recargá la página o intentá más tarde.";
+        console.error("No se pudieron cargar las reservas desde el servidor.", error);
+        filasReservas = [];
+        actualizarResumenEstadosReserva();
+        filtrarReservas();
     }
 };
+
+document.querySelectorAll('.opcion-menu[data-seccion="reservas"]').forEach((opcion) => {
+    opcion.addEventListener("click", cargarReservasAdministrador);
+});
+
+window.addEventListener("pageshow", cargarReservasAdministrador);
 
 actualizarResumenEstadosReserva();
 filtrarReservas();
