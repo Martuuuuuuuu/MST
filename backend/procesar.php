@@ -31,8 +31,11 @@ if ($nombre === '' || $apellido === '' || $email === '' || $dni === '' || $telef
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errores[] = 'El email ingresado no es válido.';
 }
-if (strlen($password) < 6) {
-    $errores[] = 'La contraseña debe tener al menos 6 caracteres.';
+if (!preg_match('/^.{8,}$/us', $password)) {
+    $errores[] = 'La contraseña debe tener al menos 8 caracteres.';
+}
+if (!preg_match('/\p{Lu}/u', $password) || !preg_match('/[0-9]/', $password)) {
+    $errores[] = 'La contraseña debe incluir al menos una mayúscula y al menos un número.';
 }
 if ($password !== $password2) {
     $errores[] = 'Las contraseñas no coinciden.';
