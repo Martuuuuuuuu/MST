@@ -167,90 +167,139 @@ Usuario intenta comprar
 
 <pre>
 MST/
+│
 ├── backend/
-│   ├── conexio.php
+│   ├── conexion.php
 │   ├── cooperadora.sql
+│   ├── iniciar_sesion.php
 │   ├── login.php
 │   ├── logout.php
 │   ├── perfil.php
 │   ├── procesar.php
-│   ├── productos.php
+│   ├── producto.php
+│   ├── reservas.php
 │   ├── sesion.php
-│   └── setup.php
-├──docs/
-│   ├──Informe/
-│   │   └──Informe_MST_v1.0.0.pdf
-│   ├── Carpetas_campo/
-│   │   ├── carpeta_general_v1.0.0.pdf
-│   │   ├── carpeta_sofia_v1.0.0.pdf
-│   │   ├── carpeta_thiago_v1.0.0.pdf
-│   │   └── carpeta_martina_v1.0.0.pdf
+│   ├── tienda.php
+│   └── usuarios_admin.php
+│
+├── docs/
+│   ├── carpetas_campo/
+│   │   ├── Carpeta_campo_Sofia_v2.0.0.pdf
+│   │   ├── Carpeta_campo_Goya_v2.0.0.pdf
+│   │   └── Carpeta_campo_Martina_v2.0.0.pdf
+│   ├── diagramas/
+│   │   └── interaccion_usuario.jpg
 │   ├── disenos/
-│   │   ├── diagrama_flujo
-│   │   └── diagrama_gantt
-│   └──CHANGELOG.md
+│   ├── informe/
+│   │   └──Informe_MST_v2.0.0.pdf  
+│   ├── manuales   
+│   │   ├── Manual_usuario_MST_v2.0.0.pdf
+│   │   ├── Manual_usuario_MST_v2.0.0.md
+│   │   ├── Manual_programador_MST_v2.0.0.pdf
+│   │   └── Manual_programador_MST_v2.0.0.md  
+│   └── CHANGELOG.md
+│
 ├── frontend/
-      ├── html/
-      │   ├── administrador.html
-      │   ├── buzo.html
-      │   ├── cuadernillo.html
-      │   ├── formulario.html
-      │   ├── inicio.html
-      │   ├── registrarse.html
-      │   ├── registro.html
-      │   ├── remera.html
-      │   ├── remera_corta_blanca.html
-      │   ├── remera_corta_azul.html
-      │   ├── reservas.html
-      │   └── tienda.html
-      ├── img/
-      │   ├── fondo
-      │   │   └── fondo.png  
-      │   ├── iconos
-      │   │   ├── cerrarSesion.jpeg
-      │   │   ├── configuracion.png
-      │   │   ├── grafico.jpeg
-      │   │   ├── inicio.jpeg
-      │   │   ├── productos.jpeg
-      │   │   ├── reserva.jpeg
-      │   │   └── usuarios.png
-      │   ├── logos
-      │   │   ├── Cooperadora.png
-      │   │   ├── eest1.webp
-      │   │   ├── facebook.png
-      │   │   ├── gmail.png
-      │   │   ├── instagram.png
-      │   │   └── telegram.png
-      │   └── productos
-      │   │   ├── buzo1.jpeg
-      │   │   ├── buzo2.jpeg
-      │   │   ├── buzo3.jpeg
-      │   │   ├── buzo4.jpeg
-      │   │   ├── cuadernoComunicados1.jpeg
-      │   │   ├── cuadernoComunicados2.jpeg
-      │   │   ├── remera1.jpeg
-      │   │   ├── remera2.jpeg
-      │   │   ├── remera3.jpeg
-      │   │   ├── remera4.jpeg
-      │   │   ├── remeracortazul1.jpeg
-      │   │   ├── remeracortazul2.jpeg
-      │   │   ├── remeracortazul3.jpeg
-      │   │   ├── remeracortazul4.jpeg
-      │   │   ├── remeracortblanca1.jpeg
-      │   │   ├── remeracortblanca2.jpeg
-      │   │   ├── remeracortblanca3.jpeg
-      │   │   └── remeracortblanca4.jpeg
-      ├── css/
-      │   ├── administrador.css
-      │   ├── inicio.css
-      │   ├── perfil.css
-      │   ├── producto.css
-      │   ├── sesion.css
-      │   └── tienda.css
-      └── js/
-           ├── administrador.js
-           ├── carrusel_producto.js
-           └── script.js
+│   │
+│   ├── html/
+│   │   ├── administrador.html
+│   │   ├── buzo.html
+│   │   ├── cuadernillos.html
+│   │   ├── formulario.html
+│   │   ├── inicio.html
+│   │   ├── registro.html
+│   │   ├── remera.html
+│   │   ├── remeracortazul.html
+│   │   ├── sesion.html
+│   │   └── tienda.html
+│   │
+│   ├── img/
+│   │   │
+│   │   ├── fondo/
+│   │   │   └── fondo.png
+│   │   │
+│   │   ├── iconos/
+│   │   │   ├── botiquin_ayuda.png
+│   │   │   ├── carrito_compra.png
+│   │   │   ├── cerrar_sesion.jpeg
+│   │   │   ├── configuracion.png
+│   │   │   ├── finanzas.png
+│   │   │   ├── graficos.jpeg
+│   │   │   ├── inicio.jpeg
+│   │   │   ├── limpieza.png
+│   │   │   ├── productos.jpeg
+│   │   │   ├── reserva.jpeg
+│   │   │   └── usuarios.png
+│   │   │
+│   │   ├── logos/
+│   │   │   ├── Cooperadora.png
+│   │   │   ├── eest1.webp
+│   │   │   ├── facebook.png
+│   │   │   ├── Gmail.png
+│   │   │   ├── Instagram.png
+│   │   │   └── telegram.png
+│   │   │
+│   │   └── productos/
+│   │       │
+│   │       ├── limpieza/
+│   │       │   ├── detergente_cif.png
+│   │       │   ├── lavandina.png
+│   │       │   ├── lysoform.png
+│   │       │   ├── papel_elegante .png
+│   │       │   └── trapo_piso.png
+│   │       │
+│   │       ├── medicina/
+│   │       │   ├── alcohol_etilico.png
+│   │       │   ├── algodon.png
+│   │       │   ├── curitas.png
+│   │       │   ├── gasa.png
+│   │       │   └── tafirol.png
+│   │       │
+│   │       ├── ropa/
+│   │       │   ├── Buzo1.jpeg
+│   │       │   ├── Buzo2.jpeg
+│   │       │   ├── Buzo3.jpeg
+│   │       │   ├── buzo4.jpeg
+│   │       │   ├── remera1.jpeg
+│   │       │   ├── remera2.jpeg
+│   │       │   ├── remera3.jpeg
+│   │       │   ├── remera4.jpeg
+│   │       │   ├── remeracortablanca1.jpeg
+│   │       │   ├── remeracortablanca2.jpeg
+│   │       │   ├── remeracortablanca3.jpeg
+│   │       │   ├── remeracortablanca4.jpeg
+│   │       │   ├── remeracortazul1.jpeg
+│   │       │   ├── remeracortazul2.jpeg
+│   │       │   ├── remeracortazul3.jpeg
+│   │       │   └── remeracortazul4.jpeg
+│   │       │
+│   │       └── utiles/
+│   │           ├── cuadernoComunicados1.jpeg
+│   │           ├── cuadernoComunicados2.jpeg
+│   │           ├── cuaderno_lengua.png
+│   │           ├── goma.png
+│   │           ├── lapiz_colores.png
+│   │           ├── lapiz_mecanico.png
+│   │           └── tablero_tecnico.png
+│   │
+│   ├── javascript/
+│   │   ├── administrador.js
+│   │   ├── carrusel_producto.js
+│   │   └── Script.js
+│   │
+│   └── styles/
+│       ├── administrador.css
+│       ├── inicio.css
+│       ├── perfil.css
+│       ├── producto.css
+│       ├── reservas.css
+│       ├── sesion.css
+│       └── tienda.css
+│
+├── .gitattributes
+├── .gitignore
+├── LICENSE
+└── README.md
 </pre>
 
 # Estructura de la base de datos
@@ -274,6 +323,11 @@ MST/
 - `password_hash` - Contraseña encriptada del usuario
 - `fecha_registro` - Fecha en la que el administrador se registro en el sitio web
 - `activo` - Indica si es que el administrador esta activo
+
+**Tabla: Comentarios**
+- `id_comentario` - ID único del comemntario
+- `id_usuario` - ID único del usuarios
+- `comentario` - registro de comentarios hechos por los usuarios 
 
 **tabla: Productos**
 - `id_producto` - ID único del producto

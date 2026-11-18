@@ -313,8 +313,8 @@ h1{
 }
 
 .buscador-catalogo input:focus, .filtro-catalogo select:focus {
-	border-color: #7cbd42;
-	outline: 3px solid rgba(124, 189, 66, .2);
+	border-color: #d7e0e4;
+	outline: 3px solid rgb(139, 214, 247);
 }
 
 .filtro-catalogo {
@@ -407,7 +407,7 @@ h1{
 }
 
 .los-productos > a > div:focus-within {
-	border-color: #7cbd42;
+	border-color: #d7e0e4;
 	box-shadow: 0 0 0 3px rgba(124, 189, 66, .2);
 }
 
