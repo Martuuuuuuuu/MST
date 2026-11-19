@@ -356,6 +356,7 @@ MST/
 - `id_materiales` - ID único del material de la ropa
 - `nombre` - nombre del material utilizado
 - `descripcion` - descripcion de la calidad del material
+- `gasto_Produccion` - Registra los gastos de materiales e insumos utilizados en la producción de los productos 
 
 **tabla: Precios**
 - `id_precios` - ID único de los precios
